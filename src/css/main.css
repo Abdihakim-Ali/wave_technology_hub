@@ -3,7 +3,7 @@
 @import "./typography.css";
 @import "./utilities.css";
 @import "./animations.css";
-@import "./responsive.css";
+
 @import "../sections/navbar/navbar.css";
 
 @import "../sections/hero/hero.css";
@@ -11,4 +11,8 @@
 @import "../sections/products/products.css";
 @import "../sections/training/training.css";
 @import "../sections/why-choose-wave/why-choose-wave.css";
+@import "../sections/newsletter/newsletter.css";
 @import "../sections/footer/footer.css";
+
+/* Responsive styles should come last */
+@import "./responsive.css";

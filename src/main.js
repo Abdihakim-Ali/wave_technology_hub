@@ -11,6 +11,7 @@ import footerHtml from "./sections/footer/footer.html?raw";
 import { initProducts } from "./sections/products/products.js";
 import { initTraining } from "./sections/training/training.js";
 import { initWhyChooseWave } from "./sections/why-choose-wave/why-choose-wave.js";
+import newsletterHtml from "./sections/newsletter/newsletter.html?raw";
 import { initFooter } from "./sections/footer/footer.js";
 
 /* ==========================================
@@ -40,6 +41,7 @@ loadSection("services", servicesHtml);
 loadSection("products", productsHtml);
 loadSection("training-section", trainingHtml);
 loadSection("why-choose-wave", whyChooseWaveHtml);
+loadSection("newsletter-container", newsletterHtml);
 loadSection("footer-container", footerHtml);
 /*
    All section HTML has now been inserted.
@@ -284,6 +286,8 @@ initProducts();
 initTraining();
 
 initWhyChooseWave();
+
+initNewsletter();
 
 initFooter();
 
