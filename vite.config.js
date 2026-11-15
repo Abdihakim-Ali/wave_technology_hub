@@ -1,19 +1,22 @@
-// import { defineConfig } from "vite";
-
-// export default defineConfig(({ command }) => ({
-//     base: command === "build" ? "/WAVE-CYBER-CAFE/" : "/"
-// }));
-
-// import { defineConfig } from "vite";
-
-// export default defineConfig({
-//     base: process.env.VITE_BASE || "/"
-// });
-
 import { defineConfig } from "vite";
+import { fileURLToPath } from "node:url";
 
 export default defineConfig(({ command }) => ({
     base: command === "build"
         ? process.env.VITE_BASE || "/wave_technology_hub/"
-        : "/"
+        : "/",
+
+    build: {
+        rollupOptions: {
+            input: {
+                main: fileURLToPath(
+                    new URL("./index.html", import.meta.url)
+                ),
+
+                about: fileURLToPath(
+                    new URL("./about.html", import.meta.url)
+                )
+            }
+        }
+    }
 }));
