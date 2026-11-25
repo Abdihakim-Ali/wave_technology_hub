@@ -1,322 +1,434 @@
-<!-- =========================
-     NAVBAR
-========================= -->
-
-<header class="navbar">
+<!-- ==========================================
+     WAVE TECHNOLOGY HUB
+     MAIN NAVIGATION
+=========================================== -->
+<header class="navbar" id="site-navbar">
     <div class="navbar-container">
-        <!-- =========================
-             BRAND
-        ========================== -->
-        <a href="#home" class="navbar-brand">
-            <img
-                src="assets/images/wave-logo.png"
-                alt="Wave Technology Hub"
-                class="navbar-brand-logo"
-            >
+<!-- ================================== BRAND / LOGO =================================== -->
+        <a href="#home" class="navbar-brand" aria-label="WAVE Technology Hub Home">
+            <img src="assets/images/wave-logo.png" alt="" class="navbar-brand-logo">
             <span class="navbar-brand-text">
                 <span class="navbar-brand-name">
                     W A V E
                 </span>
-                <!-- <span class="navbar-brand-subtitle">
-                    CYBER CAFÉ
-                </span> -->
                 <span class="navbar-brand-subtitle">
                     TECHNOLOGY HUB
-                </span> 
+                </span>
             </span>
         </a>
 
-
-        <!-- =========================
-             NAVIGATION
-        ========================== -->
-
-        <nav class="navbar-navigation" aria-label="Main navigation">
-            <a href="#home" class="navbar-link active">
+<!-- ==================================  MAIN NAVIGATION  =================================== -->
+        <nav class="navbar-navigation" id="primary-navigation" aria-label="Main navigation">
+    <!--------- HOME --------->
+            <a href="#home"
+               class="navbar-link active"
+               aria-current="page">
                 Home
             </a>
-<!-------------------- ABOUT SECTION -------------------------------->
-            <div class="navbar-dropdown">
 
-                <button
-                    class="navbar-link navbar-dropdown-toggle"
-                    type="button"
-                    aria-expanded="false"
-                    aria-controls="about-menu"
-                >
-                    <span>About</span>
-                    <span class="navbar-dropdown-arrow" aria-hidden="true"></span>
-                </button>
-
-                <div
-                    class="navbar-dropdown-menu"
-                    id="about-menu"
-                >
-
-                    <a href="./about.html" class="navbar-dropdown-item">
-                         <span class="navbar-dropdown-item-title">About WAVE</span>
-                    </a>
-
-                    <a href="./about.html#our-story" class="navbar-dropdown-item">
-                         <span class="navbar-dropdown-item-title">Our Story</span>
-                    </a>
-
-                    <a href="./about.html#why-wave" class="navbar-dropdown-item">
-                        <span class="navbar-dropdown-item-title">Why WAVE</span>
-                    </a>
-
-                </div>
-
-            </div>
-<!-------------------- PRODUCTS SECTION -------------------------------->
+<!-- ==================================  ABOUT DROPDOWN  =================================== -->
             <div class="navbar-dropdown">
                 <button
-                    class="navbar-link navbar-dropdown-toggle"
-                    type="button"
-                    aria-expanded="false"
-                    aria-controls="products-menu"
-                >
-                    <span>Products</span>
-                    <span class="navbar-dropdown-arrow" aria-hidden="true"></span>
+                    class="navbar-link navbar-dropdown-toggle" type="button"  aria-expanded="false"  aria-controls="about-menu">
+                    <span>About us</span>
+                    <svg class="navbar-dropdown-arrow" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                        <path
+                            d="M2.5 4.5L6 8L9.5 4.5"
+                            stroke="currentColor"
+                            stroke-width="1.5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        />
+                    </svg>
                 </button>
-
-                <div
-                    class="navbar-dropdown-menu"
-                    id="products-menu"
-                >
-
-                    <a href="#products" class="navbar-dropdown-item">
+                <div class="navbar-dropdown-menu" id="about-menu">
+                    <div class="navbar-dropdown-heading">
+                        GET TO KNOW WAVE
+                    </div>
+                    <a href="./about.html"
+                       class="navbar-dropdown-item">
                         <span class="navbar-dropdown-item-title">
-                            Laptops
+                            About WAVE
+                        </span>
+                        <span class="navbar-dropdown-item-description">
+                            Who we are and what we do
                         </span>
                     </a>
 
-                    <a href="#products" class="navbar-dropdown-item">
+                    <a href="./about.html#our-story"
+                       class="navbar-dropdown-item">
                         <span class="navbar-dropdown-item-title">
-                            Desktops
+                            Our Story
+                        </span>
+                        <span class="navbar-dropdown-item-description">
+                            Our journey and vision
                         </span>
                     </a>
 
-                    <a href="#products" class="navbar-dropdown-item">
+                    <a href="./about.html#why-wave"
+                       class="navbar-dropdown-item">
                         <span class="navbar-dropdown-item-title">
-                            Networking
+                            Why WAVE
                         </span>
-                    </a>
-
-                    <a href="#products" class="navbar-dropdown-item">
-                        <span class="navbar-dropdown-item-title">
-                            Accessories
+                        <span class="navbar-dropdown-item-description">
+                            What makes us different
                         </span>
-                    </a>
-
-                    <a href="#products" class="navbar-dropdown-item">
-                        <span class="navbar-dropdown-item-title">
-                            UPS & Power
-                        </span>
-                    </a>
-
-                    <div class="navbar-dropdown-divider"></div>
-
-                    <a href="#products" class="navbar-dropdown-view-all">
-                        <span>View All Products</span>
-                        <span aria-hidden="true">→</span>
                     </a>
                 </div>
             </div>
-<!-------------------- SERVICES SECTION -------------------------------->
+
+ <!-- ==================================  SERVICES DROPDOWN  =================================== -->
+
             <div class="navbar-dropdown">
-                <button
-                    class="navbar-link navbar-dropdown-toggle"
-                    type="button"
-                    aria-expanded="false"
-                    aria-controls="services-menu"
-                >
+                <button class="navbar-link navbar-dropdown-toggle" type="button" aria-expanded="false" aria-controls="services-menu">
                     <span>Services</span>
-                    <span class="navbar-dropdown-arrow" aria-hidden="true"></span>
+                    <svgn class="navbar-dropdown-arrow" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                        <path
+                            d="M2.5 4.5L6 8L9.5 4.5"
+                            stroke="currentColor"
+                            stroke-width="1.5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        />
+                    </svg>
                 </button>
-
-                <div
-                    class="navbar-dropdown-menu"
-                    id="services-menu"
-                >
-
-                    <a href="#services" class="navbar-dropdown-item">
+                <div class="navbar-dropdown-menu" id="services-menu">
+                    <div class="navbar-dropdown-heading">
+                        OUR SERVICES
+                    </div>
+                    <a href="#services"
+                       class="navbar-dropdown-item">
                         <span class="navbar-dropdown-item-title">
-                            Cyber Café Services
+                            Digital Services
+                        </span>
+                        <span class="navbar-dropdown-item-description">
+                            Everyday digital solutions
                         </span>
                     </a>
 
-                    <a href="#services" class="navbar-dropdown-item">
+                    <a href="#services"
+                       class="navbar-dropdown-item">
                         <span class="navbar-dropdown-item-title">
-                            Internet Services
+                            Connectivity
+                        </span>
+                        <span class="navbar-dropdown-item-description">
+                            Internet and connectivity solutions
                         </span>
                     </a>
 
-                    <a href="#services" class="navbar-dropdown-item">
+                    <a href="#services"
+                       class="navbar-dropdown-item">
                         <span class="navbar-dropdown-item-title">
-                            Printing & Scanning
+                            Computing Services
+                        </span>
+                        <span class="navbar-dropdown-item-description">
+                            Computer-related services
                         </span>
                     </a>
 
-                    <a href="#services" class="navbar-dropdown-item">
-                        <span class="navbar-dropdown-item-title">
-                            Computer Services
-                        </span>
-                    </a>
-
-                    <a href="#services" class="navbar-dropdown-item">
-                        <span class="navbar-dropdown-item-title">
-                            Networking
-                        </span>
-                    </a>
-
-                    <a href="#services" class="navbar-dropdown-item">
+                    <a href="#services"
+                       class="navbar-dropdown-item">
                         <span class="navbar-dropdown-item-title">
                             Technical Support
                         </span>
+                        <span class="navbar-dropdown-item-description">
+                            Technology assistance
+                        </span>
                     </a>
-
-                    <div class="navbar-dropdown-divider"></div>
-
-                    <a href="#services" class="navbar-dropdown-view-all">
-                        <span>View All Services</span>
+                    <a href="#services"
+                       class="navbar-dropdown-view-all">
+                        Explore All Services
                         <span aria-hidden="true">→</span>
                     </a>
                 </div>
             </div>
-<!-------------------- GAMING SECTION -------------------------------->
-            <a href="#gaming" class="navbar-link navbar-group-start">
-                <svg
-                    class="navbar-gaming-icon"
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                >
-                    <path
-                        d="M7.5 8h9a4.5 4.5 0 0 1 4.32 3.25l1.08 3.75
-                        a2.5 2.5 0 0 1-4.63 1.67l-1.15-1.92
-                        H7.88l-1.15 1.92A2.5 2.5 0 0 1 2.1 15l1.08-3.75
-                        A4.5 4.5 0 0 1 7.5 8Z"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.5"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                    />
 
-                    <path
-                        d="M7 11v4M5 13h4"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.5"
-                        stroke-linecap="round"
-                    />
+<!-- ==================================  PRODUCTS DROPDOWN  =================================== -->
 
-                    <circle cx="16.5" cy="12" r="0.8" fill="currentColor"/>
-                    <circle cx="18.5" cy="14" r="0.8" fill="currentColor"/>
-                </svg>
-            <span>Gaming</span>
+            <div class="navbar-dropdown">
+                <button
+                    class="navbar-link navbar-dropdown-toggle" type="button" aria-expanded="false" aria-controls="products-menu">
+                    <span>Products</span>
+                    <svg
+                        class="navbar-dropdown-arrow" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                        <path
+                            d="M2.5 4.5L6 8L9.5 4.5"
+                            stroke="currentColor"
+                            stroke-width="1.5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        />
+                    </svg>
+                </button>
+                <div class="navbar-dropdown-menu" id="products-menu">
+                    <div class="navbar-dropdown-heading">
+                        TECHNOLOGY PRODUCTS
+                    </div>
+                    <a href="#products"
+                       class="navbar-dropdown-item">
+                        <span class="navbar-dropdown-item-title">
+                            Laptops
+                        </span>
+                        <span class="navbar-dropdown-item-description">
+                            Computing on the move
+                        </span>
+                    </a>
 
-        </a>
-<!-------------------- TRAINING SECTION -------------------------------->
-            <a href="#training" class="navbar-link navbar-training-link">
-                <svg
-                    class="navbar-training-icon"
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                >
-                    <path
-                        d="M3 9.5 12 5l9 4.5-9 4.5L3 9.5Z"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.5"
-                        stroke-linejoin="round"
-                    />
-                    <path
-                        d="M6 11.5V16c3.5 2.5 8.5 2.5 12 0v-4.5"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.5"
-                        stroke-linecap="round"
-                    />
-                    <path
-                        d="M21 10v5"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.5"
-                        stroke-linecap="round"
-                    />
-                </svg>
-                <span>Training</span>
+                    <a href="#products"
+                       class="navbar-dropdown-item">
+                        <span class="navbar-dropdown-item-title">
+                            Desktops & Workstations
+                        </span>
+                        <span class="navbar-dropdown-item-description">
+                            Powerful computing systems
+                        </span>
+                    </a>
 
+                    <a href="#products"
+                       class="navbar-dropdown-item">
+                        <span class="navbar-dropdown-item-title">
+                            Monitors & Displays
+                        </span>
+                        <span class="navbar-dropdown-item-description">
+                            Professional displays
+                        </span>
+                    </a>
+
+                    <a href="#products"
+                       class="navbar-dropdown-item">
+                        <span class="navbar-dropdown-item-title">
+                            Computer Accessories
+                        </span>
+                        <span class="navbar-dropdown-item-description">
+                            Keyboards, mice and peripherals
+                        </span>
+                    </a>
+
+                    <a href="#products"
+                       class="navbar-dropdown-item">
+                        <span class="navbar-dropdown-item-title">
+                            Gaming Products
+                        </span>
+                        <span class="navbar-dropdown-item-description">
+                            Gaming hardware and accessories
+                        </span>
+                    </a>
+
+                    <a href="#products"
+                       class="navbar-dropdown-item">
+                        <span class="navbar-dropdown-item-title">
+                            UPS & Power Solutions
+                        </span>
+                        <span class="navbar-dropdown-item-description">
+                            Power protection equipment
+                        </span>
+                    </a>
+
+                    <a href="#products"
+                       class="navbar-dropdown-view-all">
+                        Explore All Products
+                        <span aria-hidden="true">→</span>
+                    </a>
+                </div>
+            </div>
+ <!-- ================================== NETWORKING DROPDOWN =================================== -->
+
+            <div class="navbar-dropdown">
+                <button
+                    class="navbar-link navbar-dropdown-toggle" type="button" aria-expanded="false" aria-controls="networking-menu">
+                    <span>Networking</span>
+                    <svg
+                        class="navbar-dropdown-arrow" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                        <path
+                            d="M2.5 4.5L6 8L9.5 4.5"
+                            stroke="currentColor"
+                            stroke-width="1.5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        />
+                    </svg>
+                </button>
+                <div class="navbar-dropdown-menu" id="networking-menu">
+                    <div class="navbar-dropdown-heading">
+                        NETWORKING SOLUTIONS
+                    </div>
+                    <a href="#products"
+                       class="navbar-dropdown-item">
+                        <span class="navbar-dropdown-item-title">
+                            Routers
+                        </span>
+                        <span class="navbar-dropdown-item-description">
+                            Network routing equipment
+                        </span>
+                    </a>
+
+                    <a href="#products"
+                       class="navbar-dropdown-item">
+                        <span class="navbar-dropdown-item-title">
+                            Network Switches
+                        </span>
+                        <span class="navbar-dropdown-item-description">
+                            Wired network connectivity
+                        </span>
+                    </a>
+
+                    <a href="#products"
+                       class="navbar-dropdown-item">
+                        <span class="navbar-dropdown-item-title">
+                            Wireless Access Points
+                        </span>
+                        <span class="navbar-dropdown-item-description">
+                            Wireless network equipment
+                        </span>
+                    </a>
+
+                    <a href="#products"
+                       class="navbar-dropdown-item">
+                        <span class="navbar-dropdown-item-title">
+                            Network Accessories
+                        </span>
+                        <span class="navbar-dropdown-item-description">
+                            Cables and network components
+                        </span>
+                    </a>
+
+                    <a href="#products"
+                       class="navbar-dropdown-view-all">
+                        Explore Networking
+                        <span aria-hidden="true">→</span>
+                    </a>
+                </div>
+            </div>
+
+ <!------------------------ TRAINING ------------------------->
+
+            <a href="#training-section"
+               class="navbar-link">
+                Blog
             </a>
-<!-------------------- CONTACT SECTION -------------------------------->
-            <a href="#contact" class="navbar-link">
+
+<!----------------------- CONTACT --------------------------->
+
+            <a href="#contact"
+               class="navbar-link">
                 Contact
             </a>
         </nav>
 
-<!-- ========================= THEME TOGGLE========================== -->
+<!-- ==================================  NAVBAR ACTIONS  =================================== -->
+
+        <div class="navbar-actions">
+            <!-- SEARCH BUTTON -->
             <button
-                class="theme-toggle"
-                type="button"
-                aria-label="Switch to light mode"
-                aria-pressed="false"
-            >
-                <span
-                    class="theme-toggle-icon theme-toggle-sun"
-                    aria-hidden="true"
-                >
-                    <svg
-                        viewBox="0 0 24 24"
-                        role="presentation"
-                    >
-                        <circle
-                            cx="12"
-                            cy="12"
-                            r="4"
-                        />
-
-                        <path d="M12 2v2.2" />
-                        <path d="M12 19.8V22" />
-                        <path d="m4.93 4.93 1.56 1.56" />
-                        <path d="m17.51 17.51 1.56 1.56" />
-                        <path d="M2 12h2.2" />
-                        <path d="M19.8 12H22" />
-                        <path d="m4.93 19.07 1.56-1.56" />
-                        <path d="m17.51 6.49 1.56-1.56" />
-                    </svg>
-                </span>
-
-                <span
-                    class="theme-toggle-indicator"
-                    aria-hidden="true"
-                ></span>
-
-                <span
-                    class="theme-toggle-icon theme-toggle-moon"
-                    aria-hidden="true"
-                >
-                    <svg
-                        viewBox="0 0 24 24"
-                        role="presentation"
-                    >
-                        <path
-                            d="M20.5 15.3A8.5 8.5 0 0 1 8.7 3.5
-                            A8.5 8.5 0 1 0 20.5 15.3Z"
-                        />
-                    </svg>
-                </span>
+                class="navbar-search-toggle" type="button" aria-label="Open website search" aria-expanded="false" aria-controls="navbar-search">
+                <svg
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"  stroke-linecap="round" stroke-linejoin="round"  aria-hidden="true">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <path d="m16 16 4 4"></path>
+                </svg>
             </button>
+ <!-- ================================== SEARCH PANEL =================================== -->
+            <div class="navbar-search-panel" id="navbar-search" aria-hidden="true" inert >
+                <form
+                    id="navbar-search-form" class="navbar-search-form" role="search">
+                    <input
+                        type="search"
+                        id="navbar-search-input"
+                        placeholder="Search WAVE..."
+                        autocomplete="off"
+                        aria-label="Search website"
+                    >
+                    <button type="submit" aria-label="Submit search">
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+                            <circle cx="11" cy="11" r="7"></circle>
+                            <path d="m16 16 4 4"></path>
+                        </svg>
+                    </button>
+                </form>
+            </div>
 
-        <!-- =========================
-             NAVBAR ACTION
-        ========================== -->
+ <!-- ================================== THEME TOGGLE  =================================== -->
+            <button
+                class="navbar-icon-button theme-toggle" type="button" aria-label="Switch to light mode"aria-pressed="false">
+                <!-- SUN ICON -->
+                <svg
+                    class="theme-icon theme-icon-sun"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    aria-hidden="true"
+                >
+                    <circle
+                        cx="12"
+                        cy="12"
+                        r="4"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                    />
 
-        <a href="#contact" class="navbar-cta">
-            <span>Get a Quote</span>
-            <span class="navbar-cta-arrow" aria-hidden="true">→</span>
-        </a>
+                    <path
+                        d="M12 2V4M12 20V22M4.93 4.93L6.34 6.34M17.66 17.66L19.07 19.07M2 12H4M20 12H22M4.93 19.07L6.34 17.66M17.66 6.34L19.07 4.93"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                    />
+                </svg>
 
+                <!-- MOON ICON -->
+                <svg
+                    class="theme-icon theme-icon-moon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    aria-hidden="true"
+                >
+                    <path
+                        d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5A8.5 8.5 0 1 0 20.5 14.2Z"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    />
+                </svg>
+            </button>
+ <!-- ================================== GET A QUOTE =================================== -->
+
+            <a href="#contact"
+               class="navbar-cta">
+                <span>Get a Quote</span>
+                <svg
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    aria-hidden="true"
+                >
+                    <path
+                        d="M4 10H16M10 4L16 10L10 16"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    />
+                </svg>
+            </a>
+
+ <!-- ================================== MOBILE MENU BUTTON  =================================== -->
+            <button
+                class="navbar-mobile-toggle"
+                type="button"
+                aria-label="Open navigation"
+                aria-expanded="false"
+                aria-controls="primary-navigation"
+            >
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
     </div>
-
 </header>

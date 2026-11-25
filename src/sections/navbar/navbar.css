@@ -1,1423 +1,1688 @@
-/* =========================
-   NAVBAR
-========================= */
+:root {
+    --navy-deep: #071B33;
+    --navy-main: #0B2D50;
+    --navy-light: #123D68;
+    --wave-blue: #176BFF;
+    --wave-blue-hover: #3685FF;
+    --wave-blue-light: #70B7FF;
+    --wave-blue-dark: #104FCC;
+    --wave-blue-soft: rgba(23, 107, 255, 0.09);
+    --wave-blue-glow: rgba(23, 107, 255, 0.22);
+    --navbar-height: 86px;
+    --navbar-container: 1440px;
+    --navbar-transition: 0.28s ease;
+    --navbar-radius: 12px;
+    --navbar-font: "Inter", sans-serif;
+    --navbar-heading-font: "Orbitron", sans-serif;
+}
 
+/* =========================================================
+   02. DARK THEME
+========================================================= */
+:root,
+[data-theme="dark"] {
+    --nav-bg: rgba(7, 27, 51, 0.94);
+    --nav-bg-solid: #071B33;
+    --nav-text: #FFFFFF;
+    --nav-text-secondary: #B8C9DC;
+    --nav-border: rgba(255, 255, 255, 0.09);
+    --nav-hover: rgba(255, 255, 255, 0.07);
+    --nav-active: rgba(23, 107, 255, 0.16);
+    --nav-dropdown-bg: #0B1F38;
+    --nav-dropdown-text: #FFFFFF;
+    --nav-dropdown-muted: #9FB1C8;
+    --nav-dropdown-border: rgba(255, 255, 255, 0.09);
+    --nav-dropdown-hover: rgba(23, 107, 255, 0.13);
+    --nav-search-bg: #0B1F38;
+    --nav-search-input: #071B33;
+    --nav-shadow: 0 12px 35px rgba(0, 0, 0, 0.20);
+    --nav-dropdown-shadow: 0 22px 55px rgba(0, 0, 0, 0.30);
+    --nav-icon-color: #FFFFFF;
+}
+
+/* =========================================================
+   03. LIGHT THEME
+========================================================= */
+[data-theme="light"] {
+    --nav-bg: rgba(255, 255, 255, 0.96);
+    --nav-bg-solid: #FFFFFF;
+    --nav-text: #111827;
+    --nav-text-secondary: #64748B;
+    --nav-border: rgba(15, 23, 42, 0.09);
+    --nav-hover: rgba(23, 107, 255, 0.06);
+    --nav-active: rgba(23, 107, 255, 0.09);
+    --nav-dropdown-bg: #FFFFFF;
+    --nav-dropdown-text: #111827;
+    --nav-dropdown-muted: #718096;
+    --nav-dropdown-border: rgba(15, 23, 42, 0.09);
+    --nav-dropdown-hover: #F0F5FF;
+    --nav-search-bg: #FFFFFF;
+    --nav-search-input: #F5F7FA;
+    --nav-shadow: 0 10px 35px rgba(15, 23, 42, 0.08);
+    --nav-dropdown-shadow:  0 22px 55px rgba(15, 23, 42, 0.13);
+    --nav-icon-color: #111827;
+}
+
+/* =========================================================
+   04. MAIN NAVBAR
+========================================================= */
 .navbar {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
-    height: 80px;
-    z-index: 1000;
-    background: rgba(5, 10, 20, 0.88);
-    border-bottom:
-        1px solid rgba(0, 200, 255, 0.08);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    height: var(--navbar-height);
+    z-index: 1500;
+    background: var(--nav-bg);
+    border-bottom: 1px solid var(--nav-border);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    transition:
+        background var(--navbar-transition),
+        box-shadow var(--navbar-transition),
+        border-color var(--navbar-transition);
 }
 
-/* =========================
-   NAVBAR CONTAINER
-========================= */
+/* Scrolled navbar */
+.navbar.is-scrolled {
+    background: var(--nav-bg-solid);
+    box-shadow: var(--nav-shadow);
+    border-bottom-color: var(--nav-border);
+}
+
+/* Navbar container */
 
 .navbar-container {
-    width: min(1400px, 92%);
+    width: min(
+        var(--navbar-container),
+        calc(100% - 64px)
+    );
     height: 100%;
     margin: 0 auto;
     display: flex;
     align-items: center;
-    gap: 24px;
+    justify-content: space-between;
+    gap: 30px;
 }
 
-/* =========================
-   NAVBAR BRAND
-========================= */
-
+/* =========================================================
+   05. BRAND / LOGO
+======================================================== */
 .navbar-brand {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     gap: 12px;
-    color: var(--clr-white);
-    text-decoration: none;
     flex-shrink: 0;
+    text-decoration: none;
+    color: var(--nav-text);
+    transition: opacity var(--navbar-transition);
 }
 
-/* =========================
-   BRAND LOGO
-========================= */
+.navbar-brand:hover {
+    opacity: 0.88;
 
+}
+
+/* Logo image */
 .navbar-brand-logo {
-    width: 50px;
-    height: 50px;
+    width: 46px;
+    height: 46px;
     object-fit: contain;
     flex-shrink: 0;
-    transition:
-        transform 0.35s ease,
-        filter 0.35s ease;
 }
 
-.navbar-brand:hover .navbar-brand-logo {
-    transform: scale(1.08);
-    filter:
-        drop-shadow(0 0 5px rgba(0, 200, 255, 0.55))
-        drop-shadow(0 0 14px rgba(0, 200, 255, 0.25));
-}
-
-/* =========================
-   BRAND TEXT
-========================= */
+/* Brand text */
 
 .navbar-brand-text {
     display: flex;
     flex-direction: column;
     justify-content: center;
+    gap: 5px;
 }
 
-/* =========================
-   BRAND HOVER
-========================= */
-
-.navbar-brand:hover .navbar-brand-name {
-    color: var(--clr-primary);
-    letter-spacing: 0.27em;
-    text-shadow:
-        0 0 6px rgba(0, 200, 255, 0.35),
-        0 0 18px rgba(0, 200, 255, 0.18);
-    transform: translateY(-1px);
-}
-
-/* =========================
-   WAVE
-========================= */
-
+/* =========================================
+   WAVE | PREMIUM BRAND TYPOGRAPHY
+========================================= */
 .navbar-brand-name {
-    color: var(--clr-white);
-    font-family: var(--font-heading);
-    font-size: 1.25rem;
-    font-weight: 800;
+    font-family: "Orbitron", var(--navbar-heading-font), sans-serif;
+    font-size: clamp(1.5rem, 1.8vw, 1.85rem);
+    font-weight: 900;
+    font-style: normal;
+    letter-spacing: 0.13em;
     line-height: 1;
-    letter-spacing: 0.28em;
-    white-space: nowrap;
-}
-
-/* =========================
-   TECH HUB
-========================= */
-
-.navbar-brand-subtitle {
-    margin-top: 4px;
-    color: var(--clr-primary);
-    font-size: 1rem;
-    font-weight: 700;
-    line-height: 1;
-    letter-spacing: 0.28em;
     text-transform: uppercase;
-    white-space: nowrap;
-}
-
-/* =========================
-   NAVIGATION
-========================= */
-
-.navbar-navigation {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex: 1;
-    min-width: 0;
-    gap: clamp(18px, 1.7vw, 26px);
-    margin-left: 0;
-}
-
-/* =========================
-   NAVIGATION LINK
-========================= */
-
-.navbar-link {
-    position: relative;
-    padding: 8px 0;
-    color: var(--clr-white);
-    font-family: var(--font-body);
-    font-size: 0.82rem;
-    font-weight: 600;
-    text-decoration: none;
-    white-space: nowrap;
-    transition:
-        color 0.25s ease;
-}
-
-/* =========================
-   LINK HOVER
-========================= */
-
-.navbar-link:hover {
-    color: var(--clr-primary);
-    text-shadow:
-        0 0 8px rgba(0, 200, 255, 0.22);
-}
-
-/* =========================
-   ACTIVE LINK
-========================= */
-
-.navbar-link.active {
-    color: var(--clr-primary);
-    text-shadow:
-        0 0 8px rgba(0, 200, 255, 0.3);
-}
-
-/* =========================
-   NAVIGATION INDICATOR
-========================= */
-
-.navbar-link::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    bottom: 1px;
-    width: 0;
-    height: 1px;
-    transform: translateX(-50%);
-    background: var(--clr-primary);
-    box-shadow:
-        0 0 8px rgba(0, 200, 255, 0.25);
-    transition:
-        width 0.25s ease;
-}
-
-/* =========================
-   NAVIGATION GROUP DIVIDER
-========================= */
-
-.navbar-group-start {
-    margin-left: 8px;
-    padding-left: 20px;
-    border-left: 1px solid rgba(255, 255, 255, 0.07);
-    transition:
-        border-color 0.3s ease;
-}
-
-.navbar-group-start:hover {
-    border-left-color:
-        rgba(0, 200, 255, 0.22);
-}
-
-/* =========================
-   NAVBAR CTA
-========================= */
-
-.navbar-cta {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    min-height: 40px;
-    padding: 0 17px;
-    color: var(--clr-white);
-    background: rgba(0, 200, 255, 0.05);
-    border: 1px solid rgba(0, 200, 255, 0.32);
-    border-radius: var(--radius-sm);
-    font-family: var(--font-body);
-    font-size: 0.84rem;
-    font-weight: 600;
-    text-decoration: none;
-    white-space: nowrap;
-    overflow: hidden;
-    transition:
-        color 0.3s ease,
-        background-color 0.3s ease,
-        border-color 0.3s ease,
-        box-shadow 0.3s ease,
-        transform 0.3s ease;
-}
-
-/* =========================
-   CTA LIGHT SWEEP
-========================= */
-
-.navbar-cta::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: -120%;
-    width: 70%;
-    height: 100%;
-    background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(0, 200, 255, 0.16),
-        transparent
-    );
-    transform: skewX(-20deg);
-    transition:
-        left 0.55s ease;
-}
-
-/* =========================
-   CTA HOVER
-========================= */
-
-.navbar-cta:hover {
-    color: var(--clr-white);
-    background: rgba(0, 200, 255, 0.10);
-    border-color: rgba(0, 200, 255, 0.70);
-    box-shadow:
-        0 0 12px rgba(0, 200, 255, 0.12),
-        0 0 28px rgba(0, 200, 255, 0.08);
-    transform: translateY(-2px);
-}
-
-/* =========================
-   LIGHT SWEEP ACTIVE
-========================= */
-
-.navbar-cta:hover::before {
-    left: 140%;
-}
-
-/* =========================
-   CTA ARROW
-========================= */
-
-.navbar-cta-arrow {
-    position: relative;
-    z-index: 1;
+    color: var(--nav-text);
     display: inline-block;
-    margin-left: 8px;
-    font-size: 1rem;
-    line-height: 1;
-    transition:
-        transform 0.3s ease;
-}
-
-/* =========================
-   CTA TEXT
-========================= */
-
-.navbar-cta span:first-child {
-    position: relative;
-    z-index: 1;
-}
-
-/* =========================
-   CTA ARROW HOVER
-========================= */
-
-.navbar-cta:hover .navbar-cta-arrow {
-    transform: translateX(5px);
-}
-
-/* =========================
-   NAVBAR DROPDOWN
-========================= */
-
-.navbar-dropdown {
-    position: relative;
-}
-
-/* =========================
-   DROPDOWN TOGGLE
-========================= */
-
-.navbar-dropdown-toggle {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    border: 0;
-    background: transparent;
-    cursor: pointer;
-    font-family: var(--font-body);
-}
-
-/* =========================
-   DROPDOWN ARROW
-========================= */
-
-.navbar-dropdown-arrow {
-    display: inline-block;
-    width: 6px;
-    height: 6px;
-    margin-left: 3px;
-    border-top: 1.5px solid rgba(255, 255, 255, 0.65);
-    border-right: 1.5px solid rgba(255, 255, 255, 0.65);
-    transform: rotate(45deg);
-    opacity: 0.9;
-    transition:
-        transform 0.3s ease,
-        border-color 0.3s ease,
-        opacity 0.3s ease;
-}
-
-/* =========================
-   DROPDOWN ARROW ACTIVE
-========================= */
-
-.navbar-dropdown:hover .navbar-dropdown-arrow,
-.navbar-dropdown:focus-within .navbar-dropdown-arrow {
-    transform: rotate(135deg);
-    border-color: var(--clr-primary);    
-    opacity: 1;
-}
-
-.navbar-dropdown-menu {
-    position: absolute;
-    top: calc(100% + 14px);
-    left: 50%;
-    width: 190px;
-    transform:
-        translateX(-50%)
-        translateY(-6px);
-    padding: 7px;
-    background:
-        linear-gradient(
-            145deg,
-            rgba(10, 18, 32, 0.98),
-            rgba(5, 10, 20, 0.98)
-        );
-    border:
-        1px solid rgba(0, 200, 255, 0.18);
-    border-radius: 8px;
-    box-shadow:
-        0 14px 35px rgba(0, 0, 0, 0.38),
-        0 0 25px rgba(0, 200, 255, 0.04);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transition:
-        opacity 0.22s ease,
-        transform 0.22s ease,
-        visibility 0.22s ease;
-    overflow: hidden;
-}
-
-.navbar-dropdown-menu::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 12px;
-    right: 12px;
-    height: 1px;
-    background:
-        linear-gradient(
-            90deg,
-            transparent,
-            var(--clr-primary),
-            transparent
-        );
-    opacity: 0.7;
-}
-
-/* =========================
-   DROPDOWN OPEN
-========================= */
-
-.navbar-dropdown:hover .navbar-dropdown-menu,
-.navbar-dropdown:focus-within .navbar-dropdown-menu {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    transform:
-        translateX(-50%)
-        translateY(0);
-}
-
-/* =========================
-   DROPDOWN ITEM
-========================= */
-
-.navbar-dropdown-item {
-    position: relative;
-    display: flex;
-    align-items: center;
-    padding: 10px 11px;
-    color: var(--clr-text);
-    text-decoration: none;
-    border-radius: 5px;
-    transition:
-        color 0.2s ease,
-        background-color 0.2s ease,
-        padding-left 0.2s ease;
-}
-
-/* =========================
-   ITEM HOVER
-========================= */
-
-.navbar-dropdown-item:hover {
-    color: var(--clr-white);
-    background:
-        linear-gradient(
-            90deg,
-            rgba(0, 200, 255, 0.09),
-            rgba(0, 200, 255, 0.025)
-        );
-    padding-left: 15px;
-}
-
-.navbar-dropdown-item::before {
-    content: "";
-    position: absolute;
-    left: 5px;
-    width: 2px;
-    height: 0;
-    border-radius: 2px;
-    background: var(--clr-primary);
-    box-shadow:
-        0 0 7px rgba(0, 200, 255, 0.45);
-    transition:
-        height 0.2s ease;
-}
-
-.navbar-dropdown-item:hover::before {
-    height: 14px;
-}
-
-/* =========================
-   ITEM TITLE
-========================= */
-
-.navbar-dropdown-item-title {
-    font-family: var(--font-body);
-    font-size: 0.76rem;
-    font-weight: 500;
-    line-height: 1.2;
-}
-
-/* =========================
-   DROPDOWN DIVIDER
-========================= */
-
-.navbar-dropdown-divider {
-    height: 1px;
-    margin: 5px 7px;
-    background: rgba(255, 255, 255, 0.08);
-}
-
-/* =========================
-   VIEW ALL PRODUCTS
-========================= */
-
-.navbar-dropdown-view-all {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 10px 11px;
-    color: var(--clr-primary);
-    font-family: var(--font-body);
-    font-size: 0.72rem;
-    font-weight: 600;
-    text-decoration: none;
-    border-radius: 5px;
-    transition:
-        background-color 0.2s ease,
-        padding-left 0.2s ease;
-}
-.navbar-dropdown-view-all span:last-child {
-    transition:
-        transform 0.2s ease;
-}
-
-.navbar-dropdown-view-all:hover span:last-child {
-    transform: translateX(4px);
-}
-
-/* =========================
-   GAMING DIVIDER HOVER
-========================= */
-
-.navbar-group-start:hover {
-    border-left-color:
-        rgba(0, 200, 255, 0.22);
-}
-
-
-/* =========================
-   GAMING ICON
-========================= */
-
-.navbar-gaming-icon {
-    width: 0;
-    height: 14px;
-    margin-right: 0;
-    flex-shrink: 0;
-    color: var(--clr-primary);
-    opacity: 0;
-    transform:
-        translateX(-5px)
-        scale(0.8);
-    transition:
-        width 0.25s ease,
-        margin-right 0.25s ease,
-        opacity 0.25s ease,
-        transform 0.25s ease;
-}
-
-/* =========================
-   GAMING ICON HOVER
-========================= */
-
-.navbar-group-start:hover .navbar-gaming-icon {
-    width: 16px;
-    margin-right: 5px;
-    opacity: 1;
-    transform:
-        translateX(0)
-        scale(1);
-}
-
-/* =========================
-   TRAINING NAVIGATION
-========================= */
-
-.navbar-training-link {
-    display: inline-flex;
-    align-items: center;
-}
-
-/* =========================
-   TRAINING ICON
-========================= */
-
-.navbar-training-icon {
-    width: 0;
-    height: 14px;
-    margin-right: 0;
-    flex-shrink: 0;
-    color: var(--clr-primary);
-    opacity: 0;
-    transform:
-        translateX(-5px)
-        scale(0.8);
-    transition:
-        width 0.25s ease,
-        margin-right 0.25s ease,
-        opacity 0.25s ease,
-        transform 0.25s ease;
-}
-
-/* =========================
-   TRAINING HOVER
-========================= */
-
-.navbar-training-link:hover .navbar-training-icon {
-    width: 16px;
-    margin-right: 5px;
-    opacity: 1;
-    transform:
-        translateX(0)
-        scale(1);
-}
-
-/* =========================
-   CONTACT NAVIGATION
-========================= */
-
-.navbar-link[href="#contact"] {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    /* Adds visible weight without distorting the letterforms. */
+    -webkit-text-stroke: 0.55px currentColor;
+    paint-order: stroke fill;
+    text-rendering: geometricPrecision;
     transition:
         color 0.25s ease,
         text-shadow 0.25s ease;
 }
 
-.navbar-link[href="#contact"]:hover {
-    color: var(--clr-primary);
-    text-shadow:
-        0 0 8px rgba(0, 200, 255, 0.25);
+.navbar-brand-name:hover {
+    color: var(--wave-blue-hover);
+    text-shadow: 0 0 12px var(--wave-blue-glow);
 }
 
-/* =================================================
-   ☀️ LIGHT MODE NAVBAR
-   Clean • Premium • Interactive
-================================================= */
-
-[data-theme="light"] {
-
-    /* =========================
-       NAVBAR GLASS
-    ========================= */
-
-    .navbar {
-        background: rgba(248, 251, 254, 0.94);
-        border-bottom:
-            1px solid rgba(15, 23, 42, 0.09);
-        box-shadow:
-            0 8px 30px rgba(15, 23, 42, 0.045);
-    }
-
-    /* =========================
-       BRAND
-    ========================= */
-
-    .navbar-brand-name {
-        color: var(--clr-white);
-    }
-
-    .navbar-brand-subtitle {
-        color: var(--clr-primary);
-    }
-
-    /* =========================
-       BRAND HOVER
-    ========================= */
-
-    .navbar-brand:hover .navbar-brand-name {
-        color: #0f3b5f;
-        text-shadow: none;
-    }
-
-    .navbar-brand:hover .navbar-brand-logo {
-        filter:
-            drop-shadow(0 0 4px rgba(0, 200, 255, 0.30))
-            drop-shadow(0 0 9px rgba(0, 200, 255, 0.10));
-    }
-
-    /* =========================
-    NAVIGATION LINK
-    ========================= */
-
-    .navbar-link {
-        position: relative;
-        color: var(--clr-white);
-        font-family: var(--font-body);
-        font-size: 0.84rem;
-        font-weight: 600;
-        text-decoration: none;
-        white-space: nowrap;
-        transition:
-            color 0.25s ease;
-    }
-
-    /* =========================
-       HOVER
-       Dark Blue
-    ========================= */
-
-    .navbar-link:hover {
-        color: #0f3b5f !important;
-        text-shadow: none !important;
-    }
-
-    /* =========================
-       HOVER UNDERLINE
-       Dark Blue + Animated
-    ========================= */
-
-    .navbar-link:hover::after {
-        width: 100%;
-        background: #0f3b5f;
-        box-shadow:
-            0 2px 6px rgba(15, 59, 95, 0.18);
-    }
-
-    /* =========================
-       ACTIVE LINK
-       Cyan
-    ========================= */
-
-    .navbar-link.active {
-        color: var(--clr-primary);
-        text-shadow: none;
-    }
-
-    /* =========================
-       ACTIVE UNDERLINE
-       Cyan
-    ========================= */
-
-    .navbar-link.active::after {
-        width: 100%;
-        background: var(--clr-primary);
-        box-shadow:
-            0 2px 6px rgba(0, 200, 255, 0.18);
-    }
-
-    /* =========================
-       GROUP DIVIDER
-    ========================= */
-
-    .navbar-group-start {
-        border-left-color:
-            rgba(15, 23, 42, 0.09);
-    }
-    .navbar-group-start:hover {
-        border-left-color:
-            rgba(15, 23, 42, 0.18);
-    }
-
-    /* =========================
-       CTA
-    ========================= */
-
-    .navbar-cta {
-        color: var(--clr-text);
-        background:
-            rgba(0, 200, 255, 0.035);
-        border-color:
-            rgba(0, 157, 214, 0.30);
-    }
-
-    /* =========================
-       CTA HOVER
-    ========================= */
-
-    .navbar-cta:hover {
-        color: #0f3b5f;
-        background:
-            rgba(0, 200, 255, 0.065);
-        border-color:
-            rgba(0, 157, 214, 0.48);
-        box-shadow:
-            0 5px 16px rgba(15, 59, 95, 0.08);
-        transform: translateY(-2px);
-    }
-
-    /* =========================
-       CTA LIGHT SWEEP
-    ========================= */
-
-    .navbar-cta::before {
-        background:
-            linear-gradient(
-                90deg,
-                transparent,
-                rgba(0, 200, 255, 0.075),
-                transparent
-            );
-    }
-
-    /* =========================
-       DROPDOWN ARROW
-    ========================= */
-
-    .navbar-dropdown-arrow {
-        border-top-color:
-            rgba(15, 23, 42, 0.55);
-        border-right-color:
-            rgba(15, 23, 42, 0.55);
-    }
-
-    .navbar-dropdown:hover .navbar-dropdown-arrow,
-    .navbar-dropdown:focus-within .navbar-dropdown-arrow {
-        border-color: #0f3b5f;
-    }
-
-    /* =========================
-       DROPDOWN MENU
-    ========================= */
-
-    .navbar-dropdown-menu {
-        background:
-            linear-gradient(
-                145deg,
-                rgba(255, 255, 255, 0.985),
-                rgba(244, 248, 252, 0.985)
-            );
-        border-color:
-            rgba(15, 23, 42, 0.10);
-        box-shadow:
-            0 14px 35px rgba(15, 23, 42, 0.12),
-            0 0 25px rgba(0, 200, 255, 0.035);
-    }
-
-    /* =========================
-       DROPDOWN TOP ACCENT
-    ========================= */
-
-    .navbar-dropdown-menu::before {
-        background:
-            linear-gradient(
-                90deg,
-                transparent,
-                var(--clr-primary),
-                transparent
-            );
-        opacity: 0.45;
-    }
-
-    /* =========================
-       DROPDOWN ITEMS
-    ========================= */
-
-    .navbar-dropdown-item {
-        color: var(--clr-text-secondary);
-    }
-
-    /* =========================
-       DROPDOWN HOVER
-    ========================= */
-
-    .navbar-dropdown-item:hover {
-        color: var(--clr-primary);
-        background:
-            linear-gradient(
-                90deg,
-                rgba(15, 59, 95, 0.055),
-                rgba(15, 59, 95, 0.018)
-            );
-        padding-left: 15px;
-    }
-
-    /* =========================
-       DROPDOWN ACTIVE BAR
-    ========================= */
-
-    .navbar-dropdown-item::before {
-        background: #0f3b5f;
-        box-shadow:
-            0 0 5px rgba(15, 59, 95, 0.20);
-    }
-
-    /* =========================
-       DROPDOWN DIVIDER
-    ========================= */
-
-    .navbar-dropdown-divider {
-        background:
-            rgba(15, 23, 42, 0.08);
-    }
-
-    /* =========================
-       VIEW ALL PRODUCTS
-    ========================= */
-
-    .navbar-dropdown-view-all {
-        color: var(--clr-primary);
-    }
-
-    .navbar-dropdown-view-all:hover {
-        color: #0f3b5f;
-        background:
-            rgba(15, 59, 95, 0.035);
-    }
-
-    /* =========================
-       GAMING / TRAINING ICONS
-    ========================= */
-
-    .navbar-gaming-icon,
-    .navbar-training-icon {
-        color: var(--clr-primary);
-    }
-
-    /* =========================
-       CONTACT HOVER
-    ========================= */
-
-    .navbar-link[href="#contact"]:hover {
-        color: #0f3b5f !important;
-        text-shadow: none !important;
-    }
-
-    .navbar-link[href="#contact"]:hover::after {
-        width: 100%;
-        background: #0f3b5f;
-    }
+/* TECHNOLOGY HUB */
+.navbar-brand-subtitle {
+    font-family: var(--navbar-heading-font);
+    display: block;
+    font-size: 0.93rem !important;
+    font-weight: 900 !important;
+    letter-spacing: 0.16em !important;
+    line-height: 1.2;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--wave-blue-light);
 }
 
-/* =========================================
-   THEME TOGGLE
-========================================= */
+/* Light theme brand */
+[data-theme="light"] .navbar-brand-subtitle {
+    color: var(--wave-blue);
 
-.theme-toggle {
+}
+
+/* =========================================================
+   06. MAIN NAVIGATION
+========================================================= */
+.navbar-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    height: 100%;
+    flex: 1;
+    min-width: 0;
+}
+
+/* Navigation links */
+.navbar-link {
     position: relative;
-
     display: inline-flex;
     align-items: center;
+    justify-content: center;
+    gap: 9px;
+    height: 44px;
+    padding: 0 12px;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--nav-text-secondary);
+    font-family: var(--navbar-font);
+    font-size: 0.92rem;
+    font-weight: 750 !important;
+    letter-spacing: 0.015em;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+        color var(--navbar-transition),
+        background var(--navbar-transition);
+}
+
+/* Light theme */
+[data-theme="light"] .navbar-link,
+[data-theme="light"] .navbar-dropdown-toggle {
+    color: #071B33;
+}
+
+/* Dark theme */
+[data-theme="dark"] .navbar-link,
+[data-theme="dark"] .navbar-dropdown-toggle {
+    color: #FFFFFF;
+}
+/* Hover emphasis */
+.navbar-link:hover,
+.navbar-dropdown-toggle:hover {
+    font-weight: 800;
+}
+
+/* Hover */
+.navbar-link:hover {
+    color: var(--wave-blue-hover);
+    background: var(--nav-hover);
+}
+
+/* Active navigation */
+.navbar-link.active {
+    color: var(--nav-text);
+}
+
+/* Active underline */
+.navbar-link.active::after {
+    content: "";
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 3px;
+    height: 2px;
+    border-radius: 5px;
+    background: var(--wave-blue);
+}
+
+/* Dropdown buttons */
+.navbar-dropdown-toggle {
+    appearance: none;
+    -webkit-appearance: none;
+    font-weight: 750 !important;
+    font-size: 0.92rem;
+    letter-spacing: 0.015em;
+}
+
+/* Dropdown arrow */
+.navbar-dropdown-arrow {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+    transition: transform var(--navbar-transition);
+}
+
+/* Rotate arrow when dropdown opens */
+.navbar-dropdown.is-open .navbar-dropdown-arrow {
+    transform: rotate(180deg);
+}
+
+/* =========================================================
+   07. DROPDOWN STRUCTURE
+========================================================= */
+.navbar-dropdown {
+    position: relative;
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+
+/* Dropdown panel */
+.navbar-dropdown-menu {
+    position: absolute;
+    top: calc(100% - 5px);
+    left: 0;
+    width: 290px;
+    padding: 12px;
+    background: var(--nav-dropdown-bg);
+    border: 1px solid var(--nav-dropdown-border);
+    border-radius: 12px;
+    box-shadow: var(--nav-dropdown-shadow);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(10px);
+    transition:
+        opacity 0.22s ease,
+        visibility 0.22s ease,
+        transform 0.22s ease;
+    z-index: 1600;
+}
+
+/* Open dropdown */
+.navbar-dropdown:hover .navbar-dropdown-menu,
+.navbar-dropdown:focus-within .navbar-dropdown-menu,
+.navbar-dropdown.is-open .navbar-dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+/* Dropdown heading */
+.navbar-dropdown-heading {
+    padding: 10px 12px 12px;
+    color: var(--wave-blue);
+    font-family: var(--navbar-heading-font);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    border-bottom: 1px solid var(--nav-dropdown-border);
+    margin-bottom: 7px;
+}
+
+/* Dropdown item */
+.navbar-dropdown-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 11px 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition:
+        background var(--navbar-transition),
+        transform var(--navbar-transition);
+}
+
+/* Dropdown item hover */
+.navbar-dropdown-item:hover {
+    background: var(--nav-dropdown-hover);
+    transform: translateX(3px);
+}
+
+/* Dropdown item title */
+.navbar-dropdown-item-title {
+    color: var(--nav-dropdown-text);
+    font-family: var(--navbar-font);
+    font-size: 0.85rem;
+    font-weight: 650;
+    transition: color var(--navbar-transition);
+}
+
+.navbar-dropdown-item:hover .navbar-dropdown-item-title {
+    color: var(--wave-blue-hover);
+
+}
+
+/* Dropdown description */
+
+.navbar-dropdown-item-description {
+    color: var(--nav-dropdown-muted);
+    font-family: var(--navbar-font);
+    font-size: 0.73rem;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+/* View all link */
+.navbar-dropdown-view-all {
+    display: flex;
+    align-items: center;
     justify-content: space-between;
+    margin-top: 8px;
+    padding: 12px;
+    border-top: 1px solid var(--nav-dropdown-border);
+    color: var(--wave-blue);
+    font-size: 0.79rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition:
+        color var(--navbar-transition),
+        padding var(--navbar-transition);
+}
 
-    width: 72px;
-    height: 38px;
+.navbar-dropdown-view-all:hover {
+    color: var(--wave-blue-hover);
+    padding-left: 16px;
+}
 
-    padding: 0 7px;
-    margin-left: 26px;
-    margin-right: 10px;
+/* =========================================================
+   08. NAVBAR ACTIONS
+========================================================= */
+.navbar-actions {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-shrink: 0;
+}
 
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 999px;
-
-    background: rgba(255, 255, 255, 0.055);
-
-    color: var(--clr-text-secondary);
-
+/* =========================================================
+   09. SEARCH BUTTON
+======================================================== */
+.navbar-search-toggle,
+.navbar-icon-button {
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--nav-icon-color);
     cursor: pointer;
     flex-shrink: 0;
-
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.06),
-        0 4px 14px rgba(0, 0, 0, 0.10);
-
     transition:
-        background-color 0.35s ease,
-        border-color 0.35s ease,
-        box-shadow 0.35s ease,
+        background var(--navbar-transition),
+        color var(--navbar-transition),
+        border-color var(--navbar-transition);
+}
+
+.navbar-search-toggle svg {
+    display: block;
+    width: 20px;
+    height: 20px;
+    stroke: currentColor;
+}
+
+/* Search hover */
+.navbar-search-toggle:hover,
+.navbar-icon-button:hover {
+    color: var(--wave-blue-hover);
+    background: var(--nav-hover);
+    border-color: var(--nav-border);
+}
+
+/* =========================================================
+   10. SEARCH PANEL
+========================================================= */
+.navbar-search-panel {
+    position: absolute;
+    top: calc(100% + 16px);
+    right: 95px;
+    width: 340px;
+    padding: 12px;
+    background: var(--nav-search-bg);
+    border: 1px solid var(--nav-dropdown-border);
+    border-radius: 11px;
+    box-shadow: var(--nav-dropdown-shadow);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(9px) scale(0.98);
+    transition:
+        opacity 0.2s ease,
+        visibility 0.2s ease,
+        transform 0.2s ease;
+    z-index: 1700;
+}
+
+/* Search panel open */
+.navbar-search-panel.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+}
+
+/* Search form */
+.navbar-search-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+
+/* Search input */
+.navbar-search-form input {
+    width: 100%;
+    min-width: 0;
+    height: 43px;
+    padding: 0 12px;
+    border: 1px solid var(--nav-border);
+    border-radius: 7px;
+    outline: none;
+    background: var(--nav-search-input);
+    color: var(--nav-text);
+    font-family: var(--navbar-font);
+    font-size: 0.85rem;
+    transition:
+        border-color var(--navbar-transition),
+        box-shadow var(--navbar-transition);
+}
+
+.navbar-search-form input::placeholder {
+    color: var(--nav-dropdown-muted);
+}
+
+/* Input focus */
+.navbar-search-form input:focus {
+    border-color: var(--wave-blue);
+    box-shadow: 0 0 0 3px var(--wave-blue-glow);
+}
+
+/* Search submit button */
+.navbar-search-form button {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 7px;
+    background: var(--wave-blue);
+    color: #FFFFFF;
+    cursor: pointer;
+    transition:
+        background var(--navbar-transition),
+        transform var(--navbar-transition);
+}
+
+.navbar-search-form button:hover {
+    background: var(--wave-blue-hover);
+    transform: translateY(-1px);
+}
+
+.navbar-search-form button svg {
+    width: 19px;
+    height: 19px;
+}
+
+/* =========================================================
+   11. THEME TOGGLE
+========================================================= */
+.theme-toggle {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Theme icons */
+.theme-toggle svg {
+    width: 19px;
+    height: 19px;
+    position: absolute;
+    transition:
+        opacity 0.25s ease,
         transform 0.3s ease;
 }
 
-
-/* =========================================
-   ICONS
-========================================= */
-
-.theme-toggle-icon {
-    position: relative;
-    z-index: 3;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 24px;
-    height: 24px;
-
-    border-radius: 50%;
-
-    transition:
-        color 0.35s ease,
-        opacity 0.35s ease,
-        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+/* Dark mode: show sun */
+[data-theme="dark"] .theme-icon-sun,
+:root:not([data-theme="light"]) .theme-icon-sun {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
 }
 
-.theme-toggle-icon svg {
-    width: 15px;
-    height: 15px;
-
-    fill: none;
-    stroke: currentColor;
-
-    stroke-width: 1.7;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-
-    transition:
-        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+[data-theme="dark"] .theme-icon-moon,
+:root:not([data-theme="light"]) .theme-icon-moon {
+    opacity: 0;
+    transform: rotate(-45deg) scale(0.5);
 }
 
+/* Light mode: show moon */
+[data-theme="light"] .theme-icon-sun {
+    opacity: 0;
+    transform: rotate(45deg) scale(0.5);
+}
 
-/* =========================================
-   THEME TOGGLE — V3
-   CINEMATIC DAY / NIGHT CONTROL
-========================================= */
+[data-theme="light"] .theme-icon-moon {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+}
 
-.theme-toggle {
-    position: relative;
-
+/* =========================================================
+   12. GET A QUOTE BUTTON
+========================================================= */
+.navbar-cta {
+    min-height: 42px;
     display: inline-flex;
     align-items: center;
-    justify-content: space-between;
-
-    width: 76px;
-    height: 40px;
-
-    padding: 0 7px;
-    margin-left: 30px;
-    margin-right: 14px;
-
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    border-radius: 999px;
-
-    background:
-        linear-gradient(
-            135deg,
-            rgba(255, 255, 255, 0.085),
-            rgba(255, 255, 255, 0.035)
-        );
-
-    color: var(--clr-text-secondary);
-
-    cursor: pointer;
-    flex-shrink: 0;
-
-    overflow: hidden;
-
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.09),
-        inset 0 -1px 0 rgba(0, 0, 0, 0.12),
-        0 5px 18px rgba(0, 0, 0, 0.14);
-
-    transition:
-        background 0.55s ease,
-        border-color 0.55s ease,
-        box-shadow 0.55s ease,
-        transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-
-/* =========================================
-   ATMOSPHERIC SHEEN
-========================================= */
-
-.theme-toggle::before {
-    content: "";
-
-    position: absolute;
-
-    top: 0;
-    left: -70%;
-
-    width: 55%;
-    height: 100%;
-
-    border-radius: inherit;
-
-    background:
-        linear-gradient(
-            90deg,
-            transparent,
-            rgba(255, 255, 255, 0.12),
-            transparent
-        );
-
-    transform: skewX(-20deg);
-
-    opacity: 0;
-
-    pointer-events: none;
-
-    transition:
-        left 0.7s ease,
-        opacity 0.4s ease;
-}
-
-.theme-toggle:hover::before {
-    left: 120%;
-    opacity: 1;
-}
-
-
-/* =========================================
-   ICONS
-========================================= */
-
-.theme-toggle-icon {
-    position: relative;
-    z-index: 5;
-
-    display: flex;
-    align-items: center;
     justify-content: center;
-
-    width: 26px;
-    height: 26px;
-
-    border-radius: 50%;
-
+    gap: 10px;
+    padding: 0 17px;
+    border: 1px solid var(--wave-blue);
+    border-radius: 7px;
+    background: var(--wave-blue);
+    color: #FFFFFF;
+    font-family: var(--navbar-font);
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
     transition:
-        color 0.5s ease,
-        opacity 0.5s ease,
-        transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-        filter 0.5s ease;
+        background var(--navbar-transition),
+        border-color var(--navbar-transition),
+        box-shadow var(--navbar-transition),
+        transform var(--navbar-transition);
 }
 
-.theme-toggle-icon svg {
+.navbar-cta:hover {
+    background: var(--wave-blue-hover);
+    border-color: var(--wave-blue-hover);
+    box-shadow: 0 5px 18px var(--wave-blue-glow);
+    transform: translateY(-2px);
+}
+
+.navbar-cta svg {
     width: 16px;
     height: 16px;
+    transition: transform var(--navbar-transition);
+}
 
-    fill: none;
+.navbar-cta:hover svg {
+    transform: translateX(3px);
+}
 
-    stroke: currentColor;
+/* =========================================================
+   13. MOBILE MENU BUTTON
+========================================================= */
+.navbar-mobile-toggle {
+    width: 42px;
+    height: 42px;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 0;
+    border: 1px solid var(--nav-border);
+    border-radius: 8px;
+    background: transparent;
+    cursor: pointer;
+}
 
-    stroke-width: 1.7;
-
-    stroke-linecap: round;
-    stroke-linejoin: round;
-
+.navbar-mobile-toggle span {
+    display: block;
+    width: 19px;
+    height: 2px;
+    border-radius: 5px;
+    background: var(--nav-text);
     transition:
-        transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-        stroke-width 0.35s ease;
+        transform 0.25s ease,
+        opacity 0.25s ease;
 }
 
-
-/* =========================================
-   ACTIVE ORB
-========================================= */
-
-.theme-toggle-indicator {
-    position: absolute;
-
-    top: 5px;
-    left: 5px;
-
-    width: 30px;
-    height: 30px;
-
-    border-radius: 50%;
-
-    z-index: 2;
-
-    pointer-events: none;
-
-    background:
-        radial-gradient(
-            circle at 32% 27%,
-            rgba(255, 255, 255, 0.20),
-            rgba(255, 255, 255, 0.075) 38%,
-            rgba(255, 255, 255, 0.025) 67%,
-            transparent 80%
-        );
-
-    box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.11),
-        0 2px 8px rgba(0, 0, 0, 0.15);
-
-    transition:
-        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-        background 0.6s ease,
-        box-shadow 0.6s ease;
+/* Mobile button open state */
+.navbar-mobile-toggle.is-open span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
 }
 
-
-/* =========================================
-   DARK MODE — NIGHT SKY
-========================================= */
-
-.theme-toggle-sun {
-    color: #ffd43b;
-    opacity: 0.78;
-
-    filter:
-        drop-shadow(0 0 3px rgba(255, 212, 59, 0.28));
+.navbar-mobile-toggle.is-open span:nth-child(2) {
+    opacity: 0;
 }
 
-.theme-toggle-moon {
-    color: #eaf3ff;
-    opacity: 1;
-
-    filter:
-        drop-shadow(0 0 5px rgba(174, 211, 255, 0.22));
+.navbar-mobile-toggle.is-open span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
 }
 
-
-/* =========================================
-   DARK MODE — LUNAR ORB
-========================================= */
-
-.theme-toggle-indicator {
-    background:
-        radial-gradient(
-            circle at 32% 27%,
-            rgba(255, 255, 255, 0.18),
-            rgba(167, 205, 238, 0.075) 40%,
-            rgba(76, 132, 190, 0.025) 68%,
-            transparent 81%
-        );
-
-    box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.10),
-        0 0 10px rgba(100, 170, 230, 0.10),
-        0 0 22px rgba(80, 150, 220, 0.035),
-        0 3px 10px rgba(0, 0, 0, 0.16);
-}
-
-
-/* =========================================
-   DARK MODE — HOVER
-========================================= */
-
-.theme-toggle:hover {
-    transform: translateY(-1px);
-
-    border-color: rgba(255, 255, 255, 0.25);
-
-    background:
-        linear-gradient(
-            135deg,
-            rgba(255, 255, 255, 0.105),
-            rgba(255, 255, 255, 0.045)
-        );
-
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.11),
-        inset 0 -1px 0 rgba(0, 0, 0, 0.12),
-        0 8px 24px rgba(0, 0, 0, 0.18);
-}
-
-.theme-toggle:hover .theme-toggle-sun {
-    color: #ffe76a;
-
-    filter:
-        drop-shadow(0 0 4px rgba(255, 212, 59, 0.55))
-        drop-shadow(0 0 10px rgba(255, 212, 59, 0.22));
-
-    transform: rotate(15deg) scale(1.07);
-}
-
-.theme-toggle:hover .theme-toggle-moon {
-    color: #ffffff;
-
-    filter:
-        drop-shadow(0 0 7px rgba(190, 220, 255, 0.34));
-
-    transform: rotate(-9deg) scale(1.06);
-}
-
-
-/* =========================================
-   LIGHT MODE — DAYLIGHT GLASS
-========================================= */
-
-[data-theme="light"] .theme-toggle {
-    border-color: rgba(15, 23, 42, 0.14);
-
-    background:
-        linear-gradient(
-            135deg,
-            rgba(255, 255, 255, 0.92),
-            rgba(229, 238, 247, 0.76)
-        );
-
-    color: #334155;
-
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.98),
-        inset 0 -1px 0 rgba(15, 23, 42, 0.035),
-        0 5px 18px rgba(15, 23, 42, 0.08);
-}
-
-
-/* =========================================
-   LIGHT MODE — SOLAR ORB
-========================================= */
-
-[data-theme="light"] .theme-toggle-indicator {
-    transform: translateX(36px);
-
-    background:
-        radial-gradient(
-            circle at 32% 27%,
-            #fffbe0 0%,
-            #ffe986 20%,
-            rgba(255, 205, 54, 0.62) 42%,
-            rgba(255, 190, 0, 0.20) 67%,
-            transparent 82%
-        );
-
-    box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.78),
-        0 0 9px rgba(255, 196, 38, 0.28),
-        0 0 20px rgba(255, 196, 38, 0.13),
-        0 3px 10px rgba(220, 160, 0, 0.08);
-}
-
-
-/* =========================================
-   LIGHT MODE — SUN
-========================================= */
-
-[data-theme="light"] .theme-toggle-sun {
-    color: #ffbd00;
-    opacity: 1;
-
-    filter:
-        drop-shadow(0 0 3px rgba(255, 189, 0, 0.55))
-        drop-shadow(0 0 8px rgba(255, 189, 0, 0.22));
-}
-
-
-/* =========================================
-   LIGHT MODE — MOON
-========================================= */
-
-[data-theme="light"] .theme-toggle-moon {
-    color: rgba(15, 23, 42, 0.34);
-    opacity: 0.60;
-
-    filter: none;
-}
-
-
-/* =========================================
-   LIGHT MODE — HOVER
-========================================= */
-
-[data-theme="light"] .theme-toggle:hover {
-    border-color: rgba(15, 23, 42, 0.19);
-
-    background:
-        linear-gradient(
-            135deg,
-            rgba(255, 255, 255, 0.98),
-            rgba(229, 238, 247, 0.84)
-        );
-
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 1),
-        inset 0 -1px 0 rgba(15, 23, 42, 0.035),
-        0 8px 24px rgba(15, 23, 42, 0.11);
-}
-
-
-/* =========================================
-   LIGHT MODE — SUN HOVER
-========================================= */
-
-[data-theme="light"] .theme-toggle:hover .theme-toggle-sun {
-    color: #ffd21f;
-
-    filter:
-        drop-shadow(0 0 5px rgba(255, 190, 0, 0.68))
-        drop-shadow(0 0 11px rgba(255, 190, 0, 0.28));
-
-    transform: rotate(15deg) scale(1.09);
-}
-
-
-/* =========================================
-   LIGHT MODE — MOON HOVER
-========================================= */
-
-[data-theme="light"] .theme-toggle:hover .theme-toggle-moon {
-    color: #1e293b;
-
-    transform: rotate(-9deg) scale(1.05);
-}
-
-
-/* =========================================
-   PRESS INTERACTION
-========================================= */
-
-.theme-toggle:active {
-    transform: scale(0.96);
-}
-
-.theme-toggle:active .theme-toggle-indicator {
-    transform: scale(0.94);
-}
-
-[data-theme="light"] .theme-toggle:active .theme-toggle-indicator {
-    transform: translateX(36px) scale(0.94);
-}
-
-
-/* =========================================
-   FOCUS
-========================================= */
-
-.theme-toggle:focus-visible {
-    outline: 2px solid rgba(0, 200, 255, 0.42);
+/* ========================================================
+   14. FOCUS ACCESSIBILITY
+========================================================= */
+.navbar a:focus-visible,
+.navbar button:focus-visible,
+.navbar input:focus-visible {
+    outline: 2px solid var(--wave-blue-hover);
     outline-offset: 3px;
 }
 
+/* ---------------------------------------------------------
+   15.1 ULTRA-WIDE AND QHD DESKTOP
+   1920px and above
+\-------------------------------------------------------- */
+@media (min-width: 1920px) {
+    :root {
+        --navbar-height: 96px;
+        --navbar-container: 1760px;
+    }
+    .navbar-container {
+        width: min(var(--navbar-container), calc(100% - 112px));
+        gap: 34px;
+    }
+    .navbar-brand {
+        gap: 15px;
+    }
+    .navbar-brand-logo {
+        width: 52px;
+        height: 52px;
+    }
+    .navbar-brand-name {
+        font-size: 1.72rem;
+    }
+    .navbar-brand-subtitle {
+        font-size: 0.78rem;
+    }
+    .navbar-navigation {
+        gap: 8px;
+    }
+    .navbar-link {
+        height: 48px;
+        padding-inline: 15px;
+        font-size: 0.94rem;
+    }
+    .navbar-actions {
+        gap: 13px;
+    }
+    .navbar-search-toggle,
+    .navbar-icon-button {
+        width: 44px;
+        height: 44px;
+    }
+    .navbar-cta {
+        min-height: 46px;
+        padding-inline: 22px;
+        font-size: 0.9rem;
+    }
+    .navbar-dropdown-menu {
+        width: 320px;
+    }
+    .navbar-search-panel {
+        width: 380px;
+    }
+}
 
-/* =========================================
-   REDUCED MOTION
-========================================= */
+/* ---------------------------------------------------------
+   15.2 LARGE DESKTOP
+   1440px - 1919px
+\--------------------------------------------------------- */
+@media (min-width: 1440px) and (max-width: 1919px) {
+    :root {
+        --navbar-height: 88px;
+        --navbar-container: 1600px;
+    }
+    .navbar-container {
+        width: min(var(--navbar-container), calc(100% - 80px));
+        gap: 24px;
+    }
+    .navbar-brand-logo {
+        width: 48px;
+        height: 48px;
+    }
+    .navbar-brand-name {
+        font-size: 1.55rem;
+    }
+    .navbar-brand-subtitle {
+        font-size: 0.7rem;
+    }
+    .navbar-navigation {
+        gap: 4px;
+    }
+    .navbar-link {
+        padding-inline: 11px;
+        font-size: 0.85rem;
+    }
+    .navbar-actions {
+        gap: 9px;
+    }
+}
+/* ---------------------------------------------------------
+   15.3 STANDARD DESKTOP
+   1200px - 1439px
+\--------------------------------------------------------- */
+@media (min-width: 1200px) and (max-width: 1439px) {
+    :root {
+        --navbar-height: 82px;
+        --navbar-container: 1320px;
+    }
+    .navbar-container {
+        width: calc(100% - 48px);
+        gap: 15px;
+    }
+    .navbar-brand {
+        gap: 9px;
+    }
+    .navbar-brand-logo {
+       width: 42px;
+        height: 42px;
+    }
+    .navbar-brand-name {
+        font-size: 1.28rem;
+        letter-spacing: 0.16em;
+    }
+    .navbar-brand-subtitle {
+        font-size: 0.59rem;
+        letter-spacing: 0.17em;
+    }
+    .navbar-navigation {
+        gap: 0;
+    }
+    .navbar-link {
+        padding-inline: 8px;
+        font-size: 0.77rem;
+    }
+    .navbar-actions {
+        gap: 5px;
+    }
+    .navbar-search-toggle,
+    .navbar-icon-button {
+        width: 36px;
+        height: 38px;
+    }
+    .navbar-cta {
+        min-height: 39px;
+        padding-inline: 12px;
+        font-size: 0.74rem;
+    }
+}
+/* ---------------------------------------------------------
+   15.4 LAPTOP / COMPACT DESKTOP
+   1024px - 1199px
+   Switch to the collapsible navigation before links crowd.
+\--------------------------------------------------------- */
 
+@media (min-width: 1024px) and (max-width: 1199px) {
+    :root {
+        --navbar-height: 78px;
+    }
+    .navbar-container {
+        width: calc(100% - 48px);
+        gap: 14px;
+    }
+    .navbar-navigation {
+        position: fixed;
+        top: var(--navbar-height);
+        left: 0;
+        right: 0;
+        width: 100%;
+        height: auto;
+        max-height: calc(100dvh - var(--navbar-height));
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        gap: 5px;
+        padding: 14px 24px 24px;
+        overflow-y: auto;
+        background: var(--nav-bg-solid);
+        border-bottom: 1px solid var(--nav-border);
+        box-shadow: var(--nav-shadow);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(-8px);
+        transition:
+            opacity 0.25s ease,
+            visibility 0.25s ease,
+            transform 0.25s ease;
+        z-index: 1499;
+    }
+    .navbar-navigation.is-open {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0);
+    }
+    .navbar-mobile-toggle {
+        display: flex;
+    }
+    .navbar-link {
+        width: 100%;
+        min-height: 46px;
+        justify-content: space-between;
+        padding-inline: 13px;
+        font-size: 0.92rem;
+    }
+    .navbar-link.active::after {
+        display: none;
+    }
+    .navbar-dropdown {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+    .navbar-dropdown-toggle {
+        width: 100%;
+    }
+    .navbar-dropdown-menu {
+        position: static;
+        width: 100%;
+        max-height: 0;
+        margin: 0;
+        padding: 0 10px;
+        overflow: hidden;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        background: transparent;
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: none;
+        transition:
+            max-height 0.3s ease,
+            padding 0.3s ease;
+    }
+    .navbar-dropdown:hover .navbar-dropdown-menu,
+    .navbar-dropdown:focus-within .navbar-dropdown-menu {
+        transform: none;
+    }
+    .navbar-dropdown.is-open .navbar-dropdown-menu {
+        max-height: 650px;
+        padding: 8px 10px 12px;
+    }
+    .navbar-actions {
+        margin-left: auto;
+        gap: 8px;
+    }
+    .navbar-cta {
+        display: none;
+    }
+    .navbar-search-panel {
+        right: 48px;
+    }
+}
+
+/* ---------------------------------------------------------
+   15.5 TABLET LANDSCAPE
+   768px - 1023px
+\--------------------------------------------------------- */
+@media (min-width: 768px) and (max-width: 1023px) {
+    :root {
+        --navbar-height: 76px;
+    }
+    .navbar-container {
+        width: calc(100% - 40px);
+        gap: 12px;
+    }
+    .navbar-brand-logo {
+        width: 42px;
+        height: 42px;
+    }
+    .navbar-brand-name {
+        font-size: 1.3rem;
+    }
+    .navbar-brand-subtitle {
+        font-size: 0.62rem;
+    }
+    .navbar-mobile-toggle {
+        display: flex;
+    }
+    .navbar-navigation {
+        position: fixed;
+        top: var(--navbar-height);
+        left: 0;
+        right: 0;
+        width: 100%;
+        height: auto;
+        max-height: calc(100dvh - var(--navbar-height));
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        gap: 5px;
+        padding: 14px 22px 24px;
+        overflow-y: auto;
+        background: var(--nav-bg-solid);
+        border-bottom: 1px solid var(--nav-border);
+        box-shadow: var(--nav-shadow);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(-8px);
+        transition:
+            opacity 0.25s ease,
+            visibility 0.25s ease,
+            transform 0.25s ease;
+        z-index: 1499;
+    }
+    .navbar-navigation.is-open {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0);
+    }
+    .navbar-link {
+        width: 100%;
+        min-height: 47px;
+        justify-content: space-between;
+        padding-inline: 13px;
+        font-size: 0.93rem;
+    }
+    .navbar-link.active::after {
+        display: none;
+    }
+    .navbar-dropdown {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+    .navbar-dropdown-toggle {
+        width: 100%;
+    }
+
+    .navbar-dropdown-menu {
+        position: static;
+        width: 100%;
+        max-height: 0;
+        margin: 0;
+        padding: 0 10px;
+        overflow: hidden;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        background: transparent;
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: none;
+        transition:
+            max-height 0.3s ease,
+            padding 0.3s ease;
+    }
+    .navbar-dropdown:hover .navbar-dropdown-menu,
+    .navbar-dropdown:focus-within .navbar-dropdown-menu {
+        transform: none;
+    }
+
+    .navbar-dropdown.is-open .navbar-dropdown-menu {
+        max-height: 650px;
+        padding: 8px 10px 12px;
+    }
+
+    .navbar-actions {
+        margin-left: auto;
+        gap: 7px;
+    }
+
+    .navbar-cta {
+        display: none;
+    }
+
+    .navbar-search-panel {
+        right: 44px;
+    }
+}
+
+/* ---------------------------------------------------------
+   15.6 TABLET PORTRAIT
+   600px - 767px
+\--------------------------------------------------------- */
+
+@media (min-width: 600px) and (max-width: 767px) {
+    :root {
+        --navbar-height: 74px;
+    }
+    .navbar-container {
+        width: calc(100% - 34px);
+        gap: 10px;
+    }
+    .navbar-brand {
+        gap: 9px;
+    }
+    .navbar-brand-logo {
+        width: 40px;
+        height: 40px;
+    }
+    .navbar-brand-name {
+        font-size: 1.25rem;
+        letter-spacing: 0.16em;
+    }
+    .navbar-brand-subtitle {
+        font-size: 0.58rem;
+        letter-spacing: 0.15em;
+    }
+    .navbar-actions {
+        gap: 8px;
+    }
+    .navbar-search-toggle,
+    .navbar-icon-button {
+        width: 38px;
+        height: 38px;
+    }
+    .navbar-mobile-toggle {
+        display: flex;
+        width: 39px;
+        height: 39px;
+    }
+    .navbar-cta {
+        display: none;
+    }
+    .navbar-navigation {
+        position: fixed;
+        top: var(--navbar-height);
+        left: 0;
+        right: 0;
+        width: 100%;
+        height: auto;
+        max-height: calc(100dvh - var(--navbar-height));
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        gap: 4px;
+        padding: 12px 20px 22px;
+        overflow-y: auto;
+        background: var(--nav-bg-solid);
+        border-bottom: 1px solid var(--nav-border);
+        box-shadow: var(--nav-shadow);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(-8px);
+        transition:
+            opacity 0.25s ease,
+            visibility 0.25s ease,
+            transform 0.25s ease;
+        z-index: 1499;
+    }
+
+    .navbar-navigation.is-open {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0);
+    }
+
+    .navbar-link {
+        width: 100%;
+        min-height: 46px;
+        justify-content: space-between;
+        padding-inline: 12px;
+        font-size: 0.92rem;
+    }
+
+    .navbar-link.active::after {
+        display: none;
+    }
+
+    .navbar-dropdown {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+    .navbar-dropdown-toggle {
+        width: 100%;
+    }
+
+    .navbar-dropdown-menu {
+        position: static;
+        width: 100%;
+        max-height: 0;
+        margin: 0;
+        padding: 0 10px;
+        overflow: hidden;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        background: transparent;
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: none;
+        transition:
+            max-height 0.3s ease,
+            padding 0.3s ease;
+    }
+
+    .navbar-dropdown:hover .navbar-dropdown-menu,
+    .navbar-dropdown:focus-within .navbar-dropdown-menu {
+        transform: none;
+    }
+
+    .navbar-dropdown.is-open .navbar-dropdown-menu {
+        max-height: 650px;
+        padding: 8px 10px 12px;
+
+    }
+
+    .navbar-search-panel {
+        top: calc(100% + 12px);
+        right: 0;
+        width: min(340px, calc(100vw - 34px));
+    }
+}
+
+/* ---------------------------------------------------------
+   15.7 LARGE MOBILE
+   400px - 599px
+\--------------------------------------------------------- */
+@media (min-width: 400px) and (max-width: 599px) {
+    :root {
+        --navbar-height: 70px;
+    }
+    .navbar-container {
+        width: calc(100% - 28px);
+        gap: 7px;
+    }
+    .navbar-brand {
+        gap: 7px;
+    }
+    .navbar-brand-logo {
+        width: 36px;
+        height: 36px;
+    }
+    .navbar-brand-name {
+        font-size: 1.08rem;
+        letter-spacing: 0.14em;
+    }
+    .navbar-brand-subtitle {
+        font-size: 0.49rem;
+        letter-spacing: 0.13em;
+    }
+    .navbar-actions {
+        gap: 5px;
+    }
+    .navbar-search-toggle,
+    .navbar-icon-button {
+        width: 34px;
+        height: 36px;
+    }
+    .navbar-search-toggle svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .navbar-mobile-toggle {
+        display: flex;
+        width: 36px;
+        height: 36px;
+    }
+    .navbar-cta {
+        display: none;
+    }
+    .navbar-navigation {
+        position: fixed;
+        top: var(--navbar-height);
+        left: 0;
+        right: 0;
+        width: 100%;
+        height: auto;
+        max-height: calc(100dvh - var(--navbar-height));
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        gap: 4px;
+        padding: 12px 16px 22px;
+        overflow-y: auto;
+        background: var(--nav-bg-solid);
+        border-bottom: 1px solid var(--nav-border);
+        box-shadow: var(--nav-shadow);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(-8px);
+        transition:
+            opacity 0.25s ease,
+            visibility 0.25s ease,
+            transform 0.25s ease;
+        z-index: 1499;
+    }
+
+    .navbar-navigation.is-open {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0);
+    }
+    .navbar-link {
+        width: 100%;
+        min-height: 45px;
+        justify-content: space-between;
+        padding-inline: 12px;
+        font-size: 0.9rem;
+    }
+    .navbar-link.active::after {
+        display: none;
+    }
+    .navbar-dropdown {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+    .navbar-dropdown-toggle {
+        width: 100%;
+    }
+    .navbar-dropdown-menu {
+        position: static;
+        width: 100%;
+        max-height: 0;
+        margin: 0;
+        padding: 0 8px;
+        overflow: hidden;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        background: transparent;
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: none;
+        transition:
+            max-height 0.3s ease,
+            padding 0.3s ease;
+    }
+    .navbar-dropdown:hover .navbar-dropdown-menu,
+    .navbar-dropdown:focus-within .navbar-dropdown-menu {
+        transform: none;
+    }
+    .navbar-dropdown.is-open .navbar-dropdown-menu {
+        max-height: 620px;
+        padding: 7px 8px 10px;
+    }
+    .navbar-search-panel {
+        top: calc(100% + 11px);
+        right: 0;
+        width: min(330px, calc(100vw - 28px));
+        padding: 10px;
+    }
+}
+/* ---------------------------------------------------------
+   15.8 STANDARD MOBILE
+   360px - 399px
+\--------------------------------------------------------- */
+@media (min-width: 360px) and (max-width: 399px) {
+    :root {
+        --navbar-height: 67px;
+    }
+    .navbar-container {
+        width: calc(100% - 20px);
+        gap: 5px;
+    }
+    .navbar-brand {
+        gap: 6px;
+    }
+    .navbar-brand-logo {
+        width: 32px;
+        height: 32px;
+    }
+    .navbar-brand-name {
+        font-size: 0.96rem;
+        letter-spacing: 0.12em;
+    }
+    .navbar-brand-subtitle {
+        font-size: 0.43rem;
+        letter-spacing: 0.11em;
+    }
+    .navbar-actions {
+        gap: 3px;
+    }
+    .navbar-search-toggle,
+    .navbar-icon-button {
+        width: 31px;
+        height: 34px;
+    }
+    .navbar-search-toggle svg {
+        width: 17px;
+        height: 17px;
+    }
+    .navbar-mobile-toggle {
+        display: flex;
+        width: 33px;
+        height: 34px;
+    }
+    .navbar-cta {
+        display: none;
+    }
+    .navbar-navigation {
+        position: fixed;
+        top: var(--navbar-height);
+        left: 0;
+        right: 0;
+        width: 100%;
+        height: auto;
+        max-height: calc(100dvh - var(--navbar-height));
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        gap: 3px;
+        padding: 10px 12px 20px;
+        overflow-y: auto;
+        background: var(--nav-bg-solid);
+        border-bottom: 1px solid var(--nav-border);
+        box-shadow: var(--nav-shadow);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(-8px);
+        transition:
+            opacity 0.25s ease,
+            visibility 0.25s ease,
+            transform 0.25s ease;
+        z-index: 1499;
+    }
+    .navbar-navigation.is-open {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0);
+    }
+    .navbar-link {
+        width: 100%;
+        min-height: 44px;
+        justify-content: space-between;
+        padding-inline: 10px;
+        font-size: 0.87rem;
+    }
+    .navbar-link.active::after {
+        display: none;
+    }
+    .navbar-dropdown {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+    .navbar-dropdown-toggle {
+        width: 100%;
+    }
+    .navbar-dropdown-menu {
+        position: static;
+        width: 100%;
+        max-height: 0;
+        margin: 0;
+        padding: 0 7px;
+        overflow: hidden;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        background: transparent;
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: none;
+        transition:
+            max-height 0.3s ease,
+            padding 0.3s ease;
+    }
+    .navbar-dropdown:hover .navbar-dropdown-menu,
+    .navbar-dropdown:focus-within .navbar-dropdown-menu {
+        transform: none;
+    }
+
+    .navbar-dropdown.is-open .navbar-dropdown-menu {
+        max-height: 600px;
+        padding: 6px 7px 9px;
+    }
+
+    .navbar-search-panel {
+        top: calc(100% + 10px);
+        right: 0;
+        width: min(315px, calc(100vw - 20px));
+        padding: 9px;
+    }
+}
+
+/* ---------------------------------------------------------
+   15.9 SMALL MOBILE
+   320px - 359px
+\--------------------------------------------------------- */
+@media (max-width: 359px) {
+    :root {
+        --navbar-height: 62px;
+    }
+    .navbar-container {
+        width: calc(100% - 14px);
+        gap: 3px;
+    }
+    .navbar-brand {
+        gap: 4px;
+        min-width: 0;
+    }
+    .navbar-brand-logo {
+        width: 29px;
+        height: 29px;
+    }
+    .navbar-brand-text {
+        gap: 3px;
+    }
+    .navbar-brand-name {
+        font-size: 0.83rem;
+        letter-spacing: 0.1em;
+    }
+    .navbar-brand-subtitle {
+        font-size: 0.37rem;
+        letter-spacing: 0.09em;
+    }
+    .navbar-actions {
+        gap: 2px;
+    }
+    .navbar-search-toggle,
+    .navbar-icon-button {
+        width: 29px;
+        height: 31px;
+    }
+
+    .navbar-search-toggle svg {
+        width: 16px;
+        height: 16px;
+    }
+    .navbar-mobile-toggle {
+        display: flex;
+        width: 30px;
+        height: 31px;
+    }
+    .navbar-mobile-toggle span {
+        width: 17px;
+    }
+    .navbar-cta {
+        display: none;
+    }
+    .navbar-navigation {
+        position: fixed;
+        top: var(--navbar-height);
+        left: 0;
+        right: 0;
+        width: 100%;
+        height: auto;
+        max-height: calc(100dvh - var(--navbar-height));
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        gap: 3px;
+        padding: 9px 10px 18px;
+        overflow-y: auto;
+        background: var(--nav-bg-solid);
+        border-bottom: 1px solid var(--nav-border);
+        box-shadow: var(--nav-shadow);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(-8px);
+        transition:
+            opacity 0.25s ease,
+            visibility 0.25s ease,
+            transform 0.25s ease;
+        z-index: 1499;
+    }
+
+    .navbar-navigation.is-open {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0);
+    }
+
+    .navbar-link {
+        width: 100%;
+        min-height: 42px;
+        justify-content: space-between;
+        padding-inline: 9px;
+        font-size: 0.83rem;
+    }
+
+    .navbar-link.active::after {
+        display: none;
+    }
+
+    .navbar-dropdown {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+    .navbar-dropdown-toggle {
+        width: 100%;
+    }
+    .navbar-dropdown-menu {
+        position: static;
+        width: 100%;
+        max-height: 0;
+        margin: 0;
+        padding: 0 6px;
+        overflow: hidden;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        background: transparent;
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: none;
+        transition:
+            max-height 0.3s ease,
+            padding 0.3s ease;
+    }
+    .navbar-dropdown:hover .navbar-dropdown-menu,
+    .navbar-dropdown:focus-within .navbar-dropdown-menu {
+        transform: none;
+    }
+    .navbar-dropdown.is-open .navbar-dropdown-menu {
+        max-height: 580px;
+        padding: 5px 6px 8px;
+    }
+    .navbar-search-panel {
+        top: calc(100% + 8px);
+        right: 0;
+        width: calc(100vw - 14px);
+        padding: 8px;
+    }
+    .navbar-search-form input {
+        height: 40px;
+        padding-inline: 9px;
+        font-size: 0.8rem;
+    }
+    .navbar-search-form button {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+/* ---------------------------------------------------------
+   15.10 SHORT VIEWPORTS
+   Landscape phones and compact tablet windows
+\--------------------------------------------------------- */
+
+@media (max-height: 520px) and (max-width: 1199px) {
+    .navbar-navigation {
+        max-height: calc(100dvh - var(--navbar-height));
+        overscroll-behavior: contain;
+    }
+    .navbar-navigation.is-open {
+        overflow-y: auto;
+    }
+    .navbar-dropdown-menu {
+        overscroll-behavior: contain;
+    }
+}
+
+/* ---------------------------------------------------------
+   15.11 TOUCH DEVICES
+\--------------------------------------------------------- */
+@media (hover: none) and (pointer: coarse) {
+    .navbar-link,
+    .navbar-dropdown-toggle,
+    .navbar-search-toggle,
+    .navbar-icon-button,
+    .navbar-mobile-toggle,
+    .navbar-cta {
+        -webkit-tap-highlight-color: transparent;
+    }
+    .navbar-link,
+    .navbar-dropdown-toggle {
+      touch-action: manipulation;
+    }
+}
+
+/* ---------------------------------------------------------
+   15.12 HOVER-CAPABLE DEVICES
+   Keep desktop hover behavior without forcing it on touch.
+\--------------------------------------------------------- */
+
+@media (hover: hover) and (pointer: fine) and (min-width: 1200px) {
+    .navbar-dropdown:hover .navbar-dropdown-menu,
+    .navbar-dropdown:focus-within .navbar-dropdown-menu {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0);
+    }
+}
+/* ---------------------------------------------------------
+   15.13 REDUCED MOTION
+\--------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
-
-    .theme-toggle,
-    .theme-toggle::before,
-    .theme-toggle-indicator,
-    .theme-toggle-icon,
-    .theme-toggle-icon svg {
-        transition: none;
+    .navbar *,
+    .navbar *::before,
+    .navbar *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
     }
 }

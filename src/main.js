@@ -55,15 +55,11 @@ loadSection("footer-container", footerHtml);
 ========================================== */
 
 const themeToggle = document.querySelector(".theme-toggle");
-
 const savedTheme = localStorage.getItem("wave-theme");
-
-const systemPrefersLight = window.matchMedia(
-    "(prefers-color-scheme: light)"
-).matches;
-
 const initialTheme =
-    savedTheme || (systemPrefersLight ? "light" : "dark");
+    savedTheme === "light" || savedTheme === "dark"
+        ? savedTheme
+        : "light";
 
 document.documentElement.setAttribute(
     "data-theme",
@@ -113,6 +109,285 @@ if (themeToggle) {
         updateToggle();
     });
 }
+
+/* ==========================================
+   WAVE TECHNOLOGY HUB
+   NAVBAR SEARCH SYSTEM
+========================================== */
+
+function initNavbarSearch() {
+
+    const searchToggle = document.querySelector(".navbar-search-toggle");
+    const searchPanel = document.querySelector("#navbar-search");
+    const searchInput = document.querySelector("#navbar-search-input");
+    const searchForm = document.querySelector("#navbar-search-form");
+    // Make sure all required elements exist
+    if (!searchToggle || !searchPanel || !searchInput || !searchForm) {
+        console.warn("Navbar search elements not found.");
+        return;
+    }
+
+    /* ==========================================
+       SEARCH CONFIGURATION
+    ========================================== */
+
+    const searchRoutes = [
+        {
+            keywords: ["home", "homepage", "main page", "welcome"],
+            destination: "#home"
+        },
+        {
+            keywords: ["about", "about us", "company", "our story", "who we are"],
+            destination: "./about.html"
+        },
+        {
+            keywords: [
+                "service",
+                "services",
+                "it support",
+                "technical support",
+                "computer repair",
+                "cyber cafe"
+            ],
+            destination: "#services"
+        },
+        {
+            keywords: [
+                "networking",
+                "network",
+                "router",
+                "routers",
+                "switch",
+                "switches",
+                "wifi",
+                "wi-fi",
+                "connectivity"
+            ],
+            destination: "#products"
+        },
+        {
+            keywords: [
+                "product",
+                "products",
+                "laptop",
+                "laptops",
+                "desktop",
+                "desktops",
+                "computer",
+                "computers",
+                "accessories",
+                "ups",
+                "gaming"
+            ],
+            destination: "#products"
+        },
+        {
+            keywords: [
+                "training",
+                "course",
+                "courses",
+                "learning",
+                "classes",
+                "education"
+            ],
+            destination: "#training-section"
+        },
+        {
+            keywords: [
+                "contact",
+                "contacts",
+                "get a quote",
+                "quote",
+                "reach us",
+                "location"
+            ],
+            destination: "#contact"
+        }
+    ];
+
+    /* ==========================================
+       OPEN SEARCH
+    ========================================== */
+    function openSearch() {
+        searchPanel.classList.add("is-open");
+        searchPanel.setAttribute("aria-hidden", "false");
+        searchToggle.setAttribute("aria-expanded", "true");
+        searchPanel.inert = false;
+        setTimeout(() => {
+            searchInput.focus();
+        }, 150);
+    }
+
+    /* ==========================================
+       CLOSE SEARCH
+    ========================================== */
+
+    function closeSearch() {
+        if (!searchPanel.classList.contains("is-open")) {
+            return;
+        }
+        searchPanel.classList.remove("is-open");
+        searchPanel.setAttribute("aria-hidden", "true");
+        searchToggle.setAttribute("aria-expanded", "false");
+        searchPanel.inert = true;
+        searchInput.value = "";
+        searchInput.setCustomValidity("");
+    }
+
+    /* ==========================================
+       SEARCH ICON TOGGLE
+    ========================================== */
+    searchToggle.addEventListener("click", (event) => {
+        event.stopPropagation();
+        if (searchPanel.classList.contains("is-open")) {
+            closeSearch();
+        } else {
+            openSearch();
+        }
+    });
+
+    /* ==========================================
+       PREVENT PANEL CLICK FROM CLOSING SEARCH
+    ========================================== */
+    searchPanel.addEventListener("click", (event) => {
+        event.stopPropagation();
+    });
+
+    /* ==========================================
+       CLOSE WHEN CLICKING OUTSIDE
+    ========================================== */
+
+    document.addEventListener("click", (event) => {
+        if (!searchPanel.contains(event.target) &&
+            !searchToggle.contains(event.target)) {
+            closeSearch();
+        }
+
+    });
+
+    /* ==========================================
+       CLOSE WITH ESCAPE KEY
+    ========================================== */
+
+    document.addEventListener("keydown", (event) => {
+        if (
+            event.key === "Escape" &&
+            searchPanel.classList.contains("is-open")
+        ) {
+            closeSearch();
+            searchToggle.focus();
+
+        }
+
+    });
+
+    /* ==========================================
+       NORMALIZE SEARCH TEXT
+    ========================================== */
+
+    function normalizeText(text) {
+        return text
+            .toLowerCase()
+            .trim()
+            .replace(/[^\w\s-]/g, "")
+            .replace(/\s+/g, " ");
+
+    }
+
+    /* ==========================================
+       FIND SEARCH DESTINATION
+    ========================================== */
+
+    function findDestination(query) {
+        const normalizedQuery = normalizeText(query);
+        // 1. Check predefined navigation routes
+        for (const route of searchRoutes) {
+            const matched = route.keywords.some(keyword => {
+                const normalizedKeyword = normalizeText(keyword);
+                return normalizedQuery === normalizedKeyword ||
+                    normalizedKeyword.includes(normalizedQuery) ||
+                    normalizedQuery.includes(normalizedKeyword);
+
+            });
+            if (matched) {
+                return route.destination;
+            }
+        }
+
+        // 2. Search actual website content
+        const searchableElements = document.querySelectorAll(
+            "main h1, main h2, main h3, main h4, main [data-search], main .service-card, main .product-card"
+        );
+
+        for (const element of searchableElements) {
+
+            const searchableText = normalizeText(
+                element.dataset.search ||
+                element.innerText ||
+                element.textContent ||
+                ""
+            );
+            if (!searchableText.includes(normalizedQuery)) {
+                continue;
+            }
+            const section = element.closest("section[id], [id]");
+            if (section && section.id) {
+                return `#${section.id}`;
+            }
+
+        }
+        return null;
+    }
+
+    /* ==========================================
+       HANDLE SEARCH SUBMISSION
+    ========================================== */
+
+    searchForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const query = searchInput.value.trim();
+        if (!query) {
+            searchInput.setCustomValidity("Please enter something to search.");
+            searchInput.reportValidity();
+            return;
+        }
+
+        searchInput.setCustomValidity("");
+        const destination = findDestination(query);
+        if (destination) {
+            closeSearch();
+            window.location.href = destination;
+        } else {
+            searchInput.setCustomValidity(
+                "No matching content found. Try another keyword."
+            );
+            searchInput.reportValidity();
+        }
+    });
+
+    /* ==========================================
+       CLEAR ERROR WHILE TYPING
+    ========================================== */
+    searchInput.addEventListener("input", () => {
+        searchInput.setCustomValidity("");
+    });
+
+    /* ==========================================
+       INITIAL SEARCH STATE
+    ========================================= */
+    searchPanel.classList.remove("is-open");
+    searchPanel.setAttribute("aria-hidden", "true");
+    searchToggle.setAttribute("aria-expanded", "false");
+    searchPanel.inert = true;
+    console.log("WAVE Navbar Search initialized.");
+
+}
+
+/* ==========================================
+   INITIALIZE NAVBAR SEARCH
+========================================== */
+
+initNavbarSearch();
 
 /* ==========================================
    SCROLL REVEAL
