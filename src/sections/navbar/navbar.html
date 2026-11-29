@@ -82,7 +82,7 @@
             <div class="navbar-dropdown">
                 <button class="navbar-link navbar-dropdown-toggle" type="button" aria-expanded="false" aria-controls="services-menu">
                     <span>Services</span>
-                    <svgn class="navbar-dropdown-arrow" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                    <svg class="navbar-dropdown-arrow" viewBox="0 0 12 12" fill="none" aria-hidden="true">
                         <path
                             d="M2.5 4.5L6 8L9.5 4.5"
                             stroke="currentColor"
@@ -334,9 +334,10 @@
                     <input
                         type="search"
                         id="navbar-search-input"
+                        name="q"
                         placeholder="Search WAVE..."
+                        aria-label="Search WAVE Technology Hub"
                         autocomplete="off"
-                        aria-label="Search website"
                     >
                     <button type="submit" aria-label="Submit search">
                         <svg
@@ -357,7 +358,7 @@
 
  <!-- ================================== THEME TOGGLE  =================================== -->
             <button
-                class="navbar-icon-button theme-toggle" type="button" aria-label="Switch to light mode"aria-pressed="false">
+                class="navbar-icon-button theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false">
                 <!-- SUN ICON -->
                 <svg
                     class="theme-icon theme-icon-sun"

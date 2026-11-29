@@ -1,467 +1,117 @@
-<section class="hero" id="home">
-<!-- =========================HERO BACKGROUND========================== -->
-    <div class="hero-background" aria-hidden="true">
-        <div class="hero-grid"></div>
-        <div class="hero-glow hero-glow-one"></div>
-        <div class="hero-glow hero-glow-two"></div>
+<section class="wave-hero" id="home" aria-label="WAVE Technology Hub highlights">
+  <div class="wave-hero__ambient" aria-hidden="true"></div>
 
-<!-- =========================DIGITAL WAVE TERRAIN ========================== -->
-        <div class="digital-wave-field">
-            <svg
-                class="digital-wave-svg" viewBox="0 0 1600 360" preserveAspectRatio="none">
-                <defs>
-                    <!-- CYAN GRADIENT -->
+  <div class="wave-hero__slides" data-hero-slider>
+    <article class="wave-hero__slide is-active" data-hero-slide aria-hidden="false">
+      <div class="wave-hero__copy">
 
-                    <linearGradient id="waveCyan" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop
-                            offset="0%" stop-color="#00c8ff" stop-opacity="0"
-                        />
-                        <stop
-                            offset="25%" stop-color="#00c8ff" stop-opacity="0.7"
-                        />
+ <!-- ================================== HERO TITLE =================================== -->
 
-                        <stop
-                            offset="50%" stop-color="#00c8ff" stop-opacity="0.9"
-                        />
-
-                        <stop
-                            offset="75%" stop-color="#00c8ff" stop-opacity="0.7"
-                        />
-
-                        <stop
-                            offset="100%" stop-color="#00c8ff" stop-opacity="0"
-                        />
-
-                    </linearGradient>
-
-                    <!-- PURPLE GRADIENT -->
-
-                    <linearGradient
-                        id="wavePurple"x1="0%" y1="0%" x2="100%" y2="0%"
-                    >
-                        <stop
-                            offset="0%" stop-color="#8b5cf6" stop-opacity="0"
-                        />
-
-                        <stop
-                            offset="30%" stop-color="#8b5cf6" stop-opacity="0.5"
-                        />
-
-                        <stop
-                            offset="50%"  stop-color="#8b5cf6"  stop-opacity="0.8"
-                        />
-
-                        <stop
-                            offset="70%" stop-color="#8b5cf6" stop-opacity="0.5"
-                        />
-
-                        <stop
-                            offset="100%"  stop-color="#8b5cf6"  stop-opacity="0"
-                        />
-
-                    </linearGradient>
-
-                    <!-- WAVE GLOW -->
-
-                    <filter id="waveGlow">
-                        <feGaussianBlur stdDeviation="2.5" result="blur"
-                        />
-                        <feMerge>
-                            <feMergeNode in="blur"></feMergeNode>
-                            <feMergeNode in="SourceGraphic"></feMergeNode>
-                        </feMerge>
-                    </filter>
-                </defs>
-
-                <!-- =========================
-                     CYAN WAVES
-                ========================== -->
-                <g
-                    class="wave-layer wave-layer-cyan" fill="none" filter="url(#waveGlow)"
-                >
-                    <path
-                        d="M-100 230
-                           C100 170, 220 285, 400 220
-                           S700 150, 900 225
-                           S1200 290, 1450 205
-                           S1650 170, 1750 220"
-                        stroke="url(#waveCyan)"
-                        stroke-width="2"
-                    />
-
-                    <path
-                        d="M-100 250
-                           C100 190, 220 305, 410 240
-                           S700 175, 920 245
-                           S1200 310, 1450 225
-                           S1650 190, 1750 240"
-                        stroke="url(#waveCyan)"
-                        stroke-width="1.5"
-                    />
-
-                    <path
-                        d="M-100 270
-                           C100 210, 230 325, 420 260
-                           S710 195, 930 265
-                           S1210 330, 1460 245
-                           S1650 210, 1750 260"
-                        stroke="url(#waveCyan)"
-                        stroke-width="1"
-                    />
-
-                    <path
-                        d="M-100 290
-                           C110 230, 240 345, 430 280
-                           S720 215, 940 285
-                           S1220 350, 1470 265
-                           S1660 230, 1750 280"
-                        stroke="url(#waveCyan)"
-                        stroke-width="1"
-                    />
-
-                </g>
-
-                <!-- =========================
-                     PURPLE WAVES
-                ========================== -->
-
-                <g
-                    class="wave-layer wave-layer-purple" fill="none" filter="url(#waveGlow)"
-                >
-                    <path
-                        d="M-100 245
-                           C100 315, 260 190, 450 250
-                           S720 320, 930 245
-                           S1200 180, 1430 255
-                           S1650 310, 1750 250"
-                        stroke="url(#wavePurple)"
-                        stroke-width="1.5"
-                    />
-
-                    <path
-                        d="M-100 265
-                           C100 335, 260 210, 450 270
-                           S720 340, 930 265
-                           S1200 200, 1430 275
-                           S1650 330, 1750 270"
-                        stroke="url(#wavePurple)"
-                        stroke-width="1"
-                    />
-
-                    <path
-                        d="M-100 285
-                           C100 355, 270 230, 460 290
-                           S730 360, 940 285
-                           S1210 220, 1440 295
-                           S1660 350, 1750 290"
-                        stroke="url(#wavePurple)"
-                        stroke-width="1"
-                    />
-                </g>
-
-<!-- =========================ENERGY POINTS========================== -->
-                <g class="wave-particles">
-
-                    <circle cx="120" cy="215" r="2"></circle>
-                    <circle cx="250" cy="275" r="1.5"></circle>
-                    <circle cx="390" cy="225" r="2"></circle>
-                    <circle cx="520" cy="285" r="1.5"></circle>
-                    <circle cx="670" cy="205" r="2"></circle>
-                    <circle cx="810" cy="265" r="1.5"></circle>
-                    <circle cx="960" cy="220" r="2"></circle>
-                    <circle cx="1100" cy="285" r="1.5"></circle>
-                    <circle cx="1240" cy="230" r="2"></circle>
-                    <circle cx="1390" cy="275" r="1.5"></circle>
-                    <circle cx="1510" cy="215" r="2"></circle>
-                </g>
-            </svg>
+        <span class="wave-hero__eyebrow"><i></i> NETWORKING SOLUTIONS</span>
+        <p class="wave-hero__index">01 <span>/ 04</span></p>
+        <h1 class="wave-hero__title">Build a network<br><em>that connects.</em></h1>
+        <p class="wave-hero__description">Reliable connectivity starts with the right foundation. Explore routers, network switches, wireless access points, structured cabling and complete networking solutions.</p>
+        <div class="wave-hero__tags"><span>Routers &amp; switches</span><span>Wireless access points</span><span>Network cabinets</span></div>
+        <div class="wave-hero__actions">
+          <a class="wave-hero__button wave-hero__button--primary" href="#products">Explore networking <b>↗</b></a>
+          <a class="wave-hero__button wave-hero__button--quiet" href="#services">Our IT services</a>
         </div>
+      </div>
+
+ <!-- ================================== NETWORKING SLIDE =================================== -->
+
+      <div class="wave-hero__visual wave-hero__visual--network">
+        <div class="wave-hero__visual-glow"></div>
+        <img src="/images/hero/networking.png" alt="Professional network rack with switches, routers and structured cabling" fetchpriority="high">
+        <div class="wave-hero__visual-caption"><span class="wave-hero__caption-dot"></span><span><b>CONNECTED BY DESIGN</b><small>Networking infrastructure</small></span></div>
+        <div class="wave-hero__floating-card"><span class="wave-hero__card-icon">⌁</span><span><b>NETWORK READY</b><small>Built for dependable connections</small></span></div>
+      </div>
+    </article>
+
+ <!-- ================================== UPS AND DESKTOPS SLIDE =================================== -->
+
+    <article class="wave-hero__slide" data-hero-slide aria-hidden="true">
+      <div class="wave-hero__copy">
+        <span class="wave-hero__eyebrow"><i></i> COMPUTING &amp; POWER</span>
+        <p class="wave-hero__index">02 <span>/ 04</span></p>
+        <h2 class="wave-hero__title">Performance<br><em>without pause.</em></h2>
+        <p class="wave-hero__description">From everyday desktops to professional workstations, build a setup that works as hard as you do. Add dependable power protection with APC, Lightwave and Mercury UPS solutions.</p>
+        <div class="wave-hero__tags"><span>Desktop computers</span><span>Workstations</span><span>APC · Lightwave · Mercury UPS</span></div>
+        <div class="wave-hero__actions">
+          <a class="wave-hero__button wave-hero__button--primary" href="#products">Discover computing <b>↗</b></a>
+          <a class="wave-hero__button wave-hero__button--quiet" href="#services">Get expert advice</a>
+        </div>
+      </div>
+      <div class="wave-hero__visual wave-hero__visual--computing">
+        <div class="wave-hero__visual-glow"></div>
+        <img src="/images/hero/desktops.png" alt="Desktop workstation setup with uninterruptible power supply units" loading="lazy">
+        <div class="wave-hero__visual-caption"><span class="wave-hero__caption-dot"></span><span><b>POWER YOUR WORK</b><small>Computing and backup power</small></span></div>
+        <div class="wave-hero__floating-card"><span class="wave-hero__card-icon">ϟ</span><span><b>POWER PROTECTED</b><small>Keep essential equipment supported</small></span></div>
+      </div>
+    </article>
+
+ <!-- ================================== LAPTOPS SLIDE=================================== -->
+
+    <article class="wave-hero__slide" data-hero-slide aria-hidden="true">
+      <div class="wave-hero__copy">
+        <span class="wave-hero__eyebrow"><i></i> LAPTOPS &amp; MOBILITY</span>
+        <p class="wave-hero__index">03 <span>/ 04</span></p>
+        <h2 class="wave-hero__title">Work freely.<br><em>Go further.</em></h2>
+        <p class="wave-hero__description">Find a laptop that fits the way you think, create and work. Discover versatile devices, including convertible designs such as the HP OmniBook x360, for flexible everyday productivity.</p>
+        <div class="wave-hero__tags"><span>Business laptops</span><span>Convertible designs</span><span>Everyday productivity</span></div>
+        <div class="wave-hero__actions">
+          <a class="wave-hero__button wave-hero__button--primary" href="#products">Explore laptops <b>↗</b></a>
+          <a class="wave-hero__button wave-hero__button--quiet" href="#contact">Find your fit</a>
+        </div>
+      </div>
+      <div class="wave-hero__visual wave-hero__visual--laptops">
+        <div class="wave-hero__visual-glow"></div>
+        <img src="/images/hero/laptop.png" alt="Premium laptop computer displayed in a modern workspace" loading="lazy">
+        <div class="wave-hero__visual-caption"><span class="wave-hero__caption-dot"></span><span><b>MADE TO MOVE</b><small>Flexible computing</small></span></div>
+        <div class="wave-hero__floating-card"><span class="wave-hero__card-icon">▱</span><span><b>YOUR WORKSPACE</b><small>Wherever ideas happen</small></span></div>
+      </div>
+    </article>
+
+ <!-- ================================== ACCESSORIES SLIDE =================================== -->
+
+    <article class="wave-hero__slide" data-hero-slide aria-hidden="true">
+      <div class="wave-hero__copy">
+        <span class="wave-hero__eyebrow"><i></i> ACCESSORIES &amp; PERIPHERALS</span>
+        <p class="wave-hero__index">04 <span>/ 04</span></p>
+        <h2 class="wave-hero__title">Complete your<br><em>setup.</em></h2>
+        <p class="wave-hero__description">The right accessories make every workstation better. Find monitors, keyboards, mice, headsets and essential peripherals to create a setup that feels complete.</p>
+        <div class="wave-hero__tags"><span>Monitors</span><span>Keyboards &amp; mice</span><span>Headsets &amp; peripherals</span></div>
+        <div class="wave-hero__actions">
+          <a class="wave-hero__button wave-hero__button--primary" href="#products">Browse accessories <b>↗</b></a>
+          <a class="wave-hero__button wave-hero__button--quiet" href="#contact">Enquire today</a>
+        </div>
+      </div>
+      <div class="wave-hero__visual wave-hero__visual--accessories">
+        <div class="wave-hero__visual-glow"></div>
+        <img src="/images/hero/accessories.png" alt="Computer monitor, keyboard, mouse and headset arranged on a desk" loading="lazy">
+        <div class="wave-hero__visual-caption"><span class="wave-hero__caption-dot"></span><span><b>THE FINISHING TOUCH</b><small>Accessories for every setup</small></span></div>
+        <div class="wave-hero__floating-card"><span class="wave-hero__card-icon">＋</span><span><b>SETUP COMPLETE</b><small>All the essentials in one place</small></span></div>
+      </div>
+    </article>
+  </div>
+
+
+  <!-- ================================== FOOTER SECTION =================================== --> 
+
+  <div class="wave-hero__footer">
+    <div class="wave-hero__progress" aria-hidden="true"><span data-hero-progress></span></div>
+    <div class="wave-hero__controls">
+      <div class="wave-hero__dots" role="group" aria-label="Choose a promotional slide">
+        <button class="is-active" type="button" data-hero-dot="0" aria-label="Show networking solutions slide" aria-pressed="true"></button>
+        <button type="button" data-hero-dot="1" aria-label="Show computing and power slide" aria-pressed="false"></button>
+        <button type="button" data-hero-dot="2" aria-label="Show laptops slide" aria-pressed="false"></button>
+        <button type="button" data-hero-dot="3" aria-label="Show accessories slide" aria-pressed="false"></button>
+      </div>
+      <div class="wave-hero__arrows">
+        <button type="button" data-hero-prev aria-label="Previous slide">←</button>
+        <button type="button" data-hero-next aria-label="Next slide">→</button>
+      </div>
     </div>
-
-<!-- =========================HERO CONTAINER  ========================== -->
-    <div class="hero-container container">
-        <!-- =========================
-             LEFT SIDE
-        ========================== -->
-        <div class="hero-content">
-            <!-- =========================
-                 EYEBROW
-            ========================== -->
-            <div class="hero-eyebrow reveal reveal-delay-1">
-                <span class="eyebrow-dot"></span>
-                <span class="eyebrow-text">
-                    YOUR TECHNOLOGY HUB
-                </span>
-                <span class="eyebrow-line"></span>
-            </div>
-<!-- =========================HERO TITLE========================== -->
-            <h1 class="hero-title reveal reveal-delay-2">
-                Powering Your
-                <span>
-                    Digital World.
-                </span>
-            </h1>
-<!-- =========================DESCRIPTION========================== -->
-                 
-            <p class="hero-description reveal reveal-delay-3">
-                <span class="description-line">
-                    Connectivity. Computing. Gaming. IT solutions.
-                </span>
-                <span class="description-line">
-                    Digital services &amp; technology products —
-                </span>
-                <span class="description-highlight">
-                    all under one roof.
-                </span>
-            </p>
-<!------- =========================CTA BUTTONS========================== ------>
-            <div class="hero-actions reveal reveal-delay-4">
-                <a
-                    href="#services"
-                    class="hero-btn hero-btn-primary"
-                >
-                    Explore Services
-                </a>
-
-                <a
-                    href="#products"
-                    class="hero-btn hero-btn-secondary"
-                >
-                    Browse Products
-                </a>
-            </div>
-
-            <!-- =========================
-                 TRUST FEATURES
-            ========================== -->
-
-            <div class="hero-features reveal reveal-delay-5">
-<!------------------------------ FEATURE 1 ----------------------------->
-                <div class="hero-feature">
-                    <div class="hero-feature-icon">
-                        <svg
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            aria-hidden="true"
-                        >
-                            <path
-                                d="M12 3L20 6V11C20 16.5 16.5 20 12 21C7.5 20 4 16.5 4 11V6L12 3Z"
-                                stroke="currentColor"
-                                stroke-width="1.7"
-                                stroke-linejoin="round"
-                            />
-
-                            <path
-                                d="M8.5 12L10.8 14.3L15.5 9.6"
-                                stroke="currentColor"
-                                stroke-width="1.7"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                            />
-                        </svg>
-                    </div>
-
-                    <div class="hero-feature-content">
-                        <span class="hero-feature-title">
-                            Reliable Solutions
-                        </span>
-                        <span class="hero-feature-description">
-                            Built for performance
-                        </span>
-                    </div>
-                </div>
-
-<!----------------------------- FEATURE 2 -------------------------------->
-
-                <div class="hero-feature">
-                    <div class="hero-feature-icon">
-                        <svg
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            aria-hidden="true"
-                        >
-                            <path
-                                d="M13 2L4 13H11L10 22L20 10H13L13 2Z"
-                                stroke="currentColor"
-                                stroke-width="1.7"
-                                stroke-linejoin="round"
-                            />
-                        </svg>
-                    </div>
-
-                    <div class="hero-feature-content">
-                        <span class="hero-feature-title">
-                            Latest Technology
-                        </span>
-                        <span class="hero-feature-description">
-                            Always up to date
-                        </span>
-                    </div>
-                </div>
-<!---------------------------- FEATURE 3 --------------------------->
-
-                <div class="hero-feature">
-                    <div class="hero-feature-icon">
-                        <svg
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            aria-hidden="true"
-                        >
-                            <path
-                                d="M4 13V11C4 6.6 7.6 3 12 3C16.4 3 20 6.6 20 11V13"
-                                stroke="currentColor"
-                                stroke-width="1.7"
-                                stroke-linecap="round"
-                            />
-
-                            <path
-                                d="M4 12H3C2.4 12 2 12.4 2 13V17C2 17.6 2.4 18 3 18H4V12Z"
-                                stroke="currentColor"
-                                stroke-width="1.7"
-                            />
-
-                            <path
-                                d="M20 12H21C21.6 12 22 12.4 22 13V17C22 17.6 21.6 18 21 18H20V12Z"
-                                stroke="currentColor"
-                                stroke-width="1.7"
-                            />
-
-                            <path
-                                d="M20 18C20 20 18.2 21 16 21H14"
-                                stroke="currentColor"
-                                stroke-width="1.7"
-                                stroke-linecap="round"
-                            />
-                        </svg>
-                    </div>
-
-                    <div class="hero-feature-content">
-                        <span class="hero-feature-title">
-                            Expert Support
-                        </span>
-                        <span class="hero-feature-description">
-                            Here for you 24/7
-                        </span>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- =========================
-             RIGHT SIDE
-             TECHNOLOGY VISUAL
-        ========================== -->
-
-        <div class="hero-visual" aria-hidden="true">
-<!------- =========================MAIN DIGITAL CURVE========================== -->
-            <div class="hero-curve">
-                <span class="curve-line curve-line-01"></span>
-                <span class="curve-line curve-line-02"></span>
-                <span class="curve-line curve-line-03"></span>
-                <span class="curve-line curve-line-04"></span>
-                <span class="curve-line curve-line-05"></span>
-
-            </div>
-            <!-- =========================
-                 CURVE LIGHT
-            ========================== -->
-
-            <div class="curve-light"></div>
-
-<!------- =========================TECHNOLOGY PANEL========================== -->
-                 
-            <div class="hero-tech-panel">
-                <div class="hero-panel-glow"></div>
-                <div class="hero-panel-content">
-                    <span class="hero-panel-label">
-                        WAVE SYSTEM
-                    </span>
-                    <h3 class="hero-panel-title">
-                        WAVE TECHNOLOGY HUB
-                    </h3>
-                    <p class="hero-panel-subtitle">
-                        Cybersecurity · Digital Services · Gaming
-                    </p>
-                </div>
-                    <div class="hud-corner hud-corner-tl"></div>
-                    <div class="hud-corner hud-corner-tr"></div>
-                    <div class="hud-corner hud-corner-bl"></div>
-                    <div class="hud-corner hud-corner-br"></div>
-            </div>
-
-<!------- =========================TECHNOLOGY NODES========================== -->
-                <div class="hero-tech-nodes">
-                    <!-- =========================
-                        NODE CONNECTIONS
-                    ========================== -->
-                    <span
-                        class="node-connection connection-digital"
-                        aria-hidden="true"
-                    ></span>
-                    <span
-                        class="node-connection connection-gaming"
-                        aria-hidden="true"
-                    ></span>
-                    <span
-                        class="node-connection connection-cyber"
-                        aria-hidden="true"
-                    ></span>
-                    <!-- =========================
-                        DIGITAL HUB NODE
-                    ========================== -->
-
-                    <div class="hero-tech-node node-digital">
-                        <span class="node-dot"></span>
-                        <div class="node-info">
-                            <span class="node-label">
-                                DIGITAL HUB
-                            </span>
-                            <span class="node-status">
-                                CONNECT • CREATE
-                            </span>
-                        </div>
-                    </div>
-
-<!-------- =========================GAMING + TRAINING NODE ========================== -->
-                        
-                    <div class="hero-tech-node node-gaming">
-                        <span class="node-dot"></span>
-                        <div class="node-info">
-                            <span class="node-label">
-                                GAMING + TRAINING
-                            </span>
-                            <span class="node-status">
-                                PLAY • LEARN
-                            </span>
-                        </div>
-                    </div>
-
-<!--------- =========================CYBERSECURITY NODE========================== -->
-                    <div class="hero-tech-node node-cyber">
-                        <span class="node-dot"></span>
-                        <div class="node-info">
-                            <span class="node-label">
-                                CYBERSECURITY
-                            </span>
-                            <span class="node-status">
-                                SECURE • DEFEND
-                            </span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-
-<!-- =========================DIGITAL PARTICLES ========================== -->
-            <span class="hero-particle particle-01"></span>
-            <span class="hero-particle particle-02"></span>
-            <span class="hero-particle particle-03"></span>
-            <span class="hero-particle particle-04"></span>
-            <span class="hero-particle particle-05"></span>
-            <span class="hero-particle particle-06"></span>
-            <span class="hero-particle particle-07"></span>
-            <span class="hero-particle particle-08"></span>
-        </div>
-    </div>
-
+    <span class="wave-hero__signature">WAVE <i>TECHNOLOGY HUB</i></span>
+  </div>
 </section>

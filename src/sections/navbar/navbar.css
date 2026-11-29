@@ -464,7 +464,9 @@
     position: absolute;
     top: calc(100% + 16px);
     right: 95px;
-    width: 340px;
+    width: min(360px, calc(100vw - 32px));  
+    max-width: calc(100vw - 20px);
+    box-sizing: border-box;
     padding: 12px;
     background: var(--nav-search-bg);
     border: 1px solid var(--nav-dropdown-border);
@@ -690,362 +692,322 @@
     outline-offset: 3px;
 }
 
+/* =========================================================
+   15. RESPONSIVE NAVBAR SYSTEM
+   Optimised for:
+   4K | QHD | Full HD | Desktop | Laptop | Tablet | Mobile
+========================================================= */
+
+
 /* ---------------------------------------------------------
-   15.1 ULTRA-WIDE AND QHD DESKTOP
+   15.1 ULTRA-WIDE, 4K AND QHD DESKTOP
    1920px and above
-\-------------------------------------------------------- */
+--------------------------------------------------------- */
+
 @media (min-width: 1920px) {
+
     :root {
         --navbar-height: 96px;
-        --navbar-container: 1760px;
+        --navbar-container: 2000px;
     }
+
     .navbar-container {
-        width: min(var(--navbar-container), calc(100% - 112px));
-        gap: 34px;
+        width: min(
+            var(--navbar-container),
+            calc(100% - clamp(80px, 5vw, 160px))
+        );
+        gap: clamp(24px, 1.5vw, 38px);
     }
+
     .navbar-brand {
         gap: 15px;
     }
+
     .navbar-brand-logo {
         width: 52px;
         height: 52px;
     }
+
     .navbar-brand-name {
-        font-size: 1.72rem;
+        font-size: clamp(1.65rem, 1.1vw, 1.9rem);
     }
+
     .navbar-brand-subtitle {
-        font-size: 0.78rem;
+        font-size: clamp(0.72rem, 0.55vw, 0.82rem);
     }
+
     .navbar-navigation {
-        gap: 8px;
+        gap: clamp(5px, 0.35vw, 9px);
     }
+
     .navbar-link {
         height: 48px;
-        padding-inline: 15px;
-        font-size: 0.94rem;
+        padding-inline: clamp(11px, 0.65vw, 16px);
+        font-size: clamp(0.88rem, 0.55vw, 0.98rem);
     }
+
     .navbar-actions {
         gap: 13px;
     }
+
     .navbar-search-toggle,
     .navbar-icon-button {
         width: 44px;
         height: 44px;
     }
+
     .navbar-cta {
         min-height: 46px;
         padding-inline: 22px;
         font-size: 0.9rem;
     }
+
     .navbar-dropdown-menu {
         width: 320px;
     }
+
     .navbar-search-panel {
         width: 380px;
     }
 }
 
+
 /* ---------------------------------------------------------
    15.2 LARGE DESKTOP
    1440px - 1919px
-\--------------------------------------------------------- */
+--------------------------------------------------------- */
+
 @media (min-width: 1440px) and (max-width: 1919px) {
+
     :root {
         --navbar-height: 88px;
         --navbar-container: 1600px;
     }
+
     .navbar-container {
-        width: min(var(--navbar-container), calc(100% - 80px));
+        width: min(
+            var(--navbar-container),
+            calc(100% - 80px)
+        );
         gap: 24px;
     }
+
     .navbar-brand-logo {
         width: 48px;
         height: 48px;
     }
+
     .navbar-brand-name {
         font-size: 1.55rem;
     }
+
     .navbar-brand-subtitle {
         font-size: 0.7rem;
     }
+
     .navbar-navigation {
         gap: 4px;
     }
+
     .navbar-link {
         padding-inline: 11px;
         font-size: 0.85rem;
     }
+
     .navbar-actions {
         gap: 9px;
     }
 }
+
+
 /* ---------------------------------------------------------
    15.3 STANDARD DESKTOP
    1200px - 1439px
-\--------------------------------------------------------- */
+--------------------------------------------------------- */
+
 @media (min-width: 1200px) and (max-width: 1439px) {
+
     :root {
         --navbar-height: 82px;
         --navbar-container: 1320px;
     }
+
     .navbar-container {
         width: calc(100% - 48px);
         gap: 15px;
     }
+
     .navbar-brand {
         gap: 9px;
     }
+
     .navbar-brand-logo {
-       width: 42px;
+        width: 42px;
         height: 42px;
     }
+
     .navbar-brand-name {
         font-size: 1.28rem;
         letter-spacing: 0.16em;
     }
+
     .navbar-brand-subtitle {
         font-size: 0.59rem;
         letter-spacing: 0.17em;
     }
+
     .navbar-navigation {
         gap: 0;
     }
+
     .navbar-link {
         padding-inline: 8px;
         font-size: 0.77rem;
     }
+
     .navbar-actions {
         gap: 5px;
     }
+
     .navbar-search-toggle,
     .navbar-icon-button {
         width: 36px;
         height: 38px;
     }
+
     .navbar-cta {
         min-height: 39px;
         padding-inline: 12px;
         font-size: 0.74rem;
     }
 }
-/* ---------------------------------------------------------
-   15.4 LAPTOP / COMPACT DESKTOP
-   1024px - 1199px
-   Switch to the collapsible navigation before links crowd.
-\--------------------------------------------------------- */
 
-@media (min-width: 1024px) and (max-width: 1199px) {
-    :root {
-        --navbar-height: 78px;
+
+/* ---------------------------------------------------------
+   15.4 COLLAPSIBLE NAVIGATION
+   All screens below 1200px
+--------------------------------------------------------- */
+
+@media (max-width: 1199px) {
+
+    .navbar-mobile-toggle {
+        display: flex;
     }
-    .navbar-container {
-        width: calc(100% - 48px);
-        gap: 14px;
-    }
+
     .navbar-navigation {
         position: fixed;
         top: var(--navbar-height);
         left: 0;
         right: 0;
+
         width: 100%;
         height: auto;
+
+        max-height: calc(100vh - var(--navbar-height));
         max-height: calc(100dvh - var(--navbar-height));
+
         display: flex;
         flex-direction: column;
         align-items: stretch;
         justify-content: flex-start;
+
         gap: 5px;
-        padding: 14px 24px 24px;
+        padding: 14px 22px 24px;
+
+        overflow-x: hidden;
         overflow-y: auto;
+        overscroll-behavior: contain;
+
         background: var(--nav-bg-solid);
         border-bottom: 1px solid var(--nav-border);
         box-shadow: var(--nav-shadow);
+
         opacity: 0;
         visibility: hidden;
         pointer-events: none;
+
         transform: translateY(-8px);
+
         transition:
             opacity 0.25s ease,
             visibility 0.25s ease,
             transform 0.25s ease;
+
         z-index: 1499;
     }
+
     .navbar-navigation.is-open {
         opacity: 1;
         visibility: visible;
         pointer-events: auto;
         transform: translateY(0);
     }
-    .navbar-mobile-toggle {
-        display: flex;
-    }
+
     .navbar-link {
         width: 100%;
         min-height: 46px;
+
         justify-content: space-between;
         padding-inline: 13px;
+
         font-size: 0.92rem;
     }
+
     .navbar-link.active::after {
         display: none;
     }
+
     .navbar-dropdown {
         display: block;
         width: 100%;
         height: auto;
     }
+
     .navbar-dropdown-toggle {
         width: 100%;
     }
+
     .navbar-dropdown-menu {
         position: static;
+
         width: 100%;
         max-height: 0;
+
         margin: 0;
         padding: 0 10px;
+
         overflow: hidden;
+
         border: 0;
         border-radius: 0;
+
         box-shadow: none;
         background: transparent;
+
         opacity: 1;
         visibility: visible;
         pointer-events: auto;
+
         transform: none;
+
         transition:
             max-height 0.3s ease,
             padding 0.3s ease;
     }
+
     .navbar-dropdown:hover .navbar-dropdown-menu,
     .navbar-dropdown:focus-within .navbar-dropdown-menu {
         transform: none;
     }
+
     .navbar-dropdown.is-open .navbar-dropdown-menu {
         max-height: 650px;
         padding: 8px 10px 12px;
     }
+
     .navbar-actions {
         margin-left: auto;
         gap: 8px;
-    }
-    .navbar-cta {
-        display: none;
-    }
-    .navbar-search-panel {
-        right: 48px;
-    }
-}
-
-/* ---------------------------------------------------------
-   15.5 TABLET LANDSCAPE
-   768px - 1023px
-\--------------------------------------------------------- */
-@media (min-width: 768px) and (max-width: 1023px) {
-    :root {
-        --navbar-height: 76px;
-    }
-    .navbar-container {
-        width: calc(100% - 40px);
-        gap: 12px;
-    }
-    .navbar-brand-logo {
-        width: 42px;
-        height: 42px;
-    }
-    .navbar-brand-name {
-        font-size: 1.3rem;
-    }
-    .navbar-brand-subtitle {
-        font-size: 0.62rem;
-    }
-    .navbar-mobile-toggle {
-        display: flex;
-    }
-    .navbar-navigation {
-        position: fixed;
-        top: var(--navbar-height);
-        left: 0;
-        right: 0;
-        width: 100%;
-        height: auto;
-        max-height: calc(100dvh - var(--navbar-height));
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-        justify-content: flex-start;
-        gap: 5px;
-        padding: 14px 22px 24px;
-        overflow-y: auto;
-        background: var(--nav-bg-solid);
-        border-bottom: 1px solid var(--nav-border);
-        box-shadow: var(--nav-shadow);
-        opacity: 0;
-        visibility: hidden;
-        pointer-events: none;
-        transform: translateY(-8px);
-        transition:
-            opacity 0.25s ease,
-            visibility 0.25s ease,
-            transform 0.25s ease;
-        z-index: 1499;
-    }
-    .navbar-navigation.is-open {
-        opacity: 1;
-        visibility: visible;
-        pointer-events: auto;
-        transform: translateY(0);
-    }
-    .navbar-link {
-        width: 100%;
-        min-height: 47px;
-        justify-content: space-between;
-        padding-inline: 13px;
-        font-size: 0.93rem;
-    }
-    .navbar-link.active::after {
-        display: none;
-    }
-    .navbar-dropdown {
-        display: block;
-        width: 100%;
-        height: auto;
-    }
-    .navbar-dropdown-toggle {
-        width: 100%;
-    }
-
-    .navbar-dropdown-menu {
-        position: static;
-        width: 100%;
-        max-height: 0;
-        margin: 0;
-        padding: 0 10px;
-        overflow: hidden;
-        border: 0;
-        border-radius: 0;
-        box-shadow: none;
-        background: transparent;
-        opacity: 1;
-        visibility: visible;
-        pointer-events: auto;
-        transform: none;
-        transition:
-            max-height 0.3s ease,
-            padding 0.3s ease;
-    }
-    .navbar-dropdown:hover .navbar-dropdown-menu,
-    .navbar-dropdown:focus-within .navbar-dropdown-menu {
-        transform: none;
-    }
-
-    .navbar-dropdown.is-open .navbar-dropdown-menu {
-        max-height: 650px;
-        padding: 8px 10px 12px;
-    }
-
-    .navbar-actions {
-        margin-left: auto;
-        gap: 7px;
     }
 
     .navbar-cta {
@@ -1057,137 +1019,127 @@
     }
 }
 
+
 /* ---------------------------------------------------------
-   15.6 TABLET PORTRAIT
+   15.5 LAPTOP / COMPACT DESKTOP
+   1024px - 1199px
+--------------------------------------------------------- */
+
+@media (min-width: 1024px) and (max-width: 1199px) {
+
+    :root {
+        --navbar-height: 78px;
+    }
+
+    .navbar-container {
+        width: calc(100% - 48px);
+        gap: 14px;
+    }
+
+    .navbar-search-panel {
+        right: 48px;
+    }
+}
+
+
+/* ---------------------------------------------------------
+   15.6 TABLET LANDSCAPE
+   768px - 1023px
+--------------------------------------------------------- */
+
+@media (min-width: 768px) and (max-width: 1023px) {
+
+    :root {
+        --navbar-height: 76px;
+    }
+
+    .navbar-container {
+        width: calc(100% - 40px);
+        gap: 12px;
+    }
+
+    .navbar-brand-logo {
+        width: 42px;
+        height: 42px;
+    }
+
+    .navbar-brand-name {
+        font-size: 1.3rem;
+    }
+
+    .navbar-brand-subtitle {
+        font-size: 0.62rem;
+    }
+
+    .navbar-actions {
+        gap: 7px;
+    }
+
+    .navbar-search-panel {
+        right: 44px;
+    }
+}
+
+
+/* ---------------------------------------------------------
+   15.7 TABLET PORTRAIT
    600px - 767px
-\--------------------------------------------------------- */
+--------------------------------------------------------- */
 
 @media (min-width: 600px) and (max-width: 767px) {
+
     :root {
         --navbar-height: 74px;
     }
+
     .navbar-container {
         width: calc(100% - 34px);
         gap: 10px;
     }
+
     .navbar-brand {
         gap: 9px;
     }
+
     .navbar-brand-logo {
         width: 40px;
         height: 40px;
     }
+
     .navbar-brand-name {
         font-size: 1.25rem;
         letter-spacing: 0.16em;
     }
+
     .navbar-brand-subtitle {
         font-size: 0.58rem;
         letter-spacing: 0.15em;
     }
+
     .navbar-actions {
         gap: 8px;
     }
+
     .navbar-search-toggle,
     .navbar-icon-button {
         width: 38px;
         height: 38px;
     }
+
     .navbar-mobile-toggle {
-        display: flex;
         width: 39px;
         height: 39px;
     }
-    .navbar-cta {
-        display: none;
-    }
-    .navbar-navigation {
-        position: fixed;
-        top: var(--navbar-height);
-        left: 0;
-        right: 0;
-        width: 100%;
-        height: auto;
-        max-height: calc(100dvh - var(--navbar-height));
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-        justify-content: flex-start;
-        gap: 4px;
-        padding: 12px 20px 22px;
-        overflow-y: auto;
-        background: var(--nav-bg-solid);
-        border-bottom: 1px solid var(--nav-border);
-        box-shadow: var(--nav-shadow);
-        opacity: 0;
-        visibility: hidden;
-        pointer-events: none;
-        transform: translateY(-8px);
-        transition:
-            opacity 0.25s ease,
-            visibility 0.25s ease,
-            transform 0.25s ease;
-        z-index: 1499;
-    }
 
-    .navbar-navigation.is-open {
-        opacity: 1;
-        visibility: visible;
-        pointer-events: auto;
-        transform: translateY(0);
+    .navbar-navigation {
+        padding: 12px 20px 22px;
+        gap: 4px;
     }
 
     .navbar-link {
-        width: 100%;
         min-height: 46px;
-        justify-content: space-between;
         padding-inline: 12px;
         font-size: 0.92rem;
-    }
-
-    .navbar-link.active::after {
-        display: none;
-    }
-
-    .navbar-dropdown {
-        display: block;
-        width: 100%;
-        height: auto;
-    }
-
-    .navbar-dropdown-toggle {
-        width: 100%;
-    }
-
-    .navbar-dropdown-menu {
-        position: static;
-        width: 100%;
-        max-height: 0;
-        margin: 0;
-        padding: 0 10px;
-        overflow: hidden;
-        border: 0;
-        border-radius: 0;
-        box-shadow: none;
-        background: transparent;
-        opacity: 1;
-        visibility: visible;
-        pointer-events: auto;
-        transform: none;
-        transition:
-            max-height 0.3s ease,
-            padding 0.3s ease;
-    }
-
-    .navbar-dropdown:hover .navbar-dropdown-menu,
-    .navbar-dropdown:focus-within .navbar-dropdown-menu {
-        transform: none;
-    }
-
-    .navbar-dropdown.is-open .navbar-dropdown-menu {
-        max-height: 650px;
-        padding: 8px 10px 12px;
-
     }
 
     .navbar-search-panel {
@@ -1197,134 +1149,78 @@
     }
 }
 
+
 /* ---------------------------------------------------------
-   15.7 LARGE MOBILE
+   15.8 LARGE MOBILE
    400px - 599px
-\--------------------------------------------------------- */
+--------------------------------------------------------- */
+
 @media (min-width: 400px) and (max-width: 599px) {
+
     :root {
         --navbar-height: 70px;
     }
+
     .navbar-container {
         width: calc(100% - 28px);
         gap: 7px;
     }
+
     .navbar-brand {
         gap: 7px;
     }
+
     .navbar-brand-logo {
         width: 36px;
         height: 36px;
     }
+
     .navbar-brand-name {
         font-size: 1.08rem;
         letter-spacing: 0.14em;
     }
+
     .navbar-brand-subtitle {
         font-size: 0.49rem;
         letter-spacing: 0.13em;
     }
+
     .navbar-actions {
         gap: 5px;
     }
+
     .navbar-search-toggle,
     .navbar-icon-button {
         width: 34px;
         height: 36px;
     }
+
     .navbar-search-toggle svg {
         width: 18px;
         height: 18px;
     }
 
     .navbar-mobile-toggle {
-        display: flex;
         width: 36px;
         height: 36px;
     }
-    .navbar-cta {
-        display: none;
-    }
+
     .navbar-navigation {
-        position: fixed;
-        top: var(--navbar-height);
-        left: 0;
-        right: 0;
-        width: 100%;
-        height: auto;
-        max-height: calc(100dvh - var(--navbar-height));
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-        justify-content: flex-start;
-        gap: 4px;
         padding: 12px 16px 22px;
-        overflow-y: auto;
-        background: var(--nav-bg-solid);
-        border-bottom: 1px solid var(--nav-border);
-        box-shadow: var(--nav-shadow);
-        opacity: 0;
-        visibility: hidden;
-        pointer-events: none;
-        transform: translateY(-8px);
-        transition:
-            opacity 0.25s ease,
-            visibility 0.25s ease,
-            transform 0.25s ease;
-        z-index: 1499;
+        gap: 4px;
     }
 
-    .navbar-navigation.is-open {
-        opacity: 1;
-        visibility: visible;
-        pointer-events: auto;
-        transform: translateY(0);
-    }
     .navbar-link {
-        width: 100%;
         min-height: 45px;
-        justify-content: space-between;
         padding-inline: 12px;
         font-size: 0.9rem;
     }
-    .navbar-link.active::after {
-        display: none;
-    }
-    .navbar-dropdown {
-        display: block;
-        width: 100%;
-        height: auto;
-    }
-    .navbar-dropdown-toggle {
-        width: 100%;
-    }
-    .navbar-dropdown-menu {
-        position: static;
-        width: 100%;
-        max-height: 0;
-        margin: 0;
-        padding: 0 8px;
-        overflow: hidden;
-        border: 0;
-        border-radius: 0;
-        box-shadow: none;
-        background: transparent;
-        opacity: 1;
-        visibility: visible;
-        pointer-events: auto;
-        transform: none;
-        transition:
-            max-height 0.3s ease,
-            padding 0.3s ease;
-    }
-    .navbar-dropdown:hover .navbar-dropdown-menu,
-    .navbar-dropdown:focus-within .navbar-dropdown-menu {
-        transform: none;
-    }
+
     .navbar-dropdown.is-open .navbar-dropdown-menu {
         max-height: 620px;
         padding: 7px 8px 10px;
     }
+
     .navbar-search-panel {
         top: calc(100% + 11px);
         right: 0;
@@ -1332,127 +1228,76 @@
         padding: 10px;
     }
 }
+
+
 /* ---------------------------------------------------------
-   15.8 STANDARD MOBILE
+   15.9 STANDARD MOBILE
    360px - 399px
-\--------------------------------------------------------- */
+--------------------------------------------------------- */
+
 @media (min-width: 360px) and (max-width: 399px) {
+
     :root {
         --navbar-height: 67px;
     }
+
     .navbar-container {
         width: calc(100% - 20px);
         gap: 5px;
     }
+
     .navbar-brand {
         gap: 6px;
     }
+
     .navbar-brand-logo {
         width: 32px;
         height: 32px;
     }
+
     .navbar-brand-name {
         font-size: 0.96rem;
         letter-spacing: 0.12em;
     }
+
     .navbar-brand-subtitle {
         font-size: 0.43rem;
         letter-spacing: 0.11em;
     }
+
     .navbar-actions {
         gap: 3px;
     }
+
     .navbar-search-toggle,
     .navbar-icon-button {
         width: 31px;
         height: 34px;
     }
+
     .navbar-search-toggle svg {
         width: 17px;
         height: 17px;
     }
+
     .navbar-mobile-toggle {
-        display: flex;
         width: 33px;
         height: 34px;
     }
-    .navbar-cta {
-        display: none;
-    }
+
     .navbar-navigation {
-        position: fixed;
-        top: var(--navbar-height);
-        left: 0;
-        right: 0;
-        width: 100%;
-        height: auto;
-        max-height: calc(100dvh - var(--navbar-height));
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-        justify-content: flex-start;
-        gap: 3px;
         padding: 10px 12px 20px;
-        overflow-y: auto;
-        background: var(--nav-bg-solid);
-        border-bottom: 1px solid var(--nav-border);
-        box-shadow: var(--nav-shadow);
-        opacity: 0;
-        visibility: hidden;
-        pointer-events: none;
-        transform: translateY(-8px);
-        transition:
-            opacity 0.25s ease,
-            visibility 0.25s ease,
-            transform 0.25s ease;
-        z-index: 1499;
+        gap: 3px;
     }
-    .navbar-navigation.is-open {
-        opacity: 1;
-        visibility: visible;
-        pointer-events: auto;
-        transform: translateY(0);
-    }
+
     .navbar-link {
-        width: 100%;
         min-height: 44px;
-        justify-content: space-between;
         padding-inline: 10px;
         font-size: 0.87rem;
     }
-    .navbar-link.active::after {
-        display: none;
-    }
-    .navbar-dropdown {
-        display: block;
-        width: 100%;
-        height: auto;
-    }
-    .navbar-dropdown-toggle {
-        width: 100%;
-    }
+
     .navbar-dropdown-menu {
-        position: static;
-        width: 100%;
-        max-height: 0;
-        margin: 0;
-        padding: 0 7px;
-        overflow: hidden;
-        border: 0;
-        border-radius: 0;
-        box-shadow: none;
-        background: transparent;
-        opacity: 1;
-        visibility: visible;
-        pointer-events: auto;
-        transform: none;
-        transition:
-            max-height 0.3s ease,
-            padding 0.3s ease;
-    }
-    .navbar-dropdown:hover .navbar-dropdown-menu,
-    .navbar-dropdown:focus-within .navbar-dropdown-menu {
-        transform: none;
+        padding-inline: 7px;
     }
 
     .navbar-dropdown.is-open .navbar-dropdown-menu {
@@ -1468,40 +1313,51 @@
     }
 }
 
+
 /* ---------------------------------------------------------
-   15.9 SMALL MOBILE
-   320px - 359px
-\--------------------------------------------------------- */
+   15.10 SMALL MOBILE
+   Below 360px
+--------------------------------------------------------- */
+
 @media (max-width: 359px) {
+
     :root {
         --navbar-height: 62px;
     }
+
     .navbar-container {
         width: calc(100% - 14px);
         gap: 3px;
     }
+
     .navbar-brand {
         gap: 4px;
         min-width: 0;
     }
+
     .navbar-brand-logo {
         width: 29px;
         height: 29px;
     }
+
     .navbar-brand-text {
         gap: 3px;
     }
+
     .navbar-brand-name {
         font-size: 0.83rem;
         letter-spacing: 0.1em;
     }
+
     .navbar-brand-subtitle {
         font-size: 0.37rem;
         letter-spacing: 0.09em;
     }
+
     .navbar-actions {
         gap: 2px;
     }
+
     .navbar-search-toggle,
     .navbar-icon-button {
         width: 29px;
@@ -1512,139 +1368,89 @@
         width: 16px;
         height: 16px;
     }
+
     .navbar-mobile-toggle {
-        display: flex;
         width: 30px;
         height: 31px;
     }
+
     .navbar-mobile-toggle span {
         width: 17px;
     }
-    .navbar-cta {
-        display: none;
-    }
-    .navbar-navigation {
-        position: fixed;
-        top: var(--navbar-height);
-        left: 0;
-        right: 0;
-        width: 100%;
-        height: auto;
-        max-height: calc(100dvh - var(--navbar-height));
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-        justify-content: flex-start;
-        gap: 3px;
-        padding: 9px 10px 18px;
-        overflow-y: auto;
-        background: var(--nav-bg-solid);
-        border-bottom: 1px solid var(--nav-border);
-        box-shadow: var(--nav-shadow);
-        opacity: 0;
-        visibility: hidden;
-        pointer-events: none;
-        transform: translateY(-8px);
-        transition:
-            opacity 0.25s ease,
-            visibility 0.25s ease,
-            transform 0.25s ease;
-        z-index: 1499;
-    }
 
-    .navbar-navigation.is-open {
-        opacity: 1;
-        visibility: visible;
-        pointer-events: auto;
-        transform: translateY(0);
+    .navbar-navigation {
+        padding: 9px 10px 18px;
+        gap: 3px;
     }
 
     .navbar-link {
-        width: 100%;
         min-height: 42px;
-        justify-content: space-between;
         padding-inline: 9px;
         font-size: 0.83rem;
     }
 
-    .navbar-link.active::after {
-        display: none;
+    .navbar-dropdown-menu {
+        padding-inline: 6px;
     }
 
-    .navbar-dropdown {
-        display: block;
-        width: 100%;
-        height: auto;
-    }
-    .navbar-dropdown-toggle {
-        width: 100%;
-    }
-    .navbar-dropdown-menu {
-        position: static;
-        width: 100%;
-        max-height: 0;
-        margin: 0;
-        padding: 0 6px;
-        overflow: hidden;
-        border: 0;
-        border-radius: 0;
-        box-shadow: none;
-        background: transparent;
-        opacity: 1;
-        visibility: visible;
-        pointer-events: auto;
-        transform: none;
-        transition:
-            max-height 0.3s ease,
-            padding 0.3s ease;
-    }
-    .navbar-dropdown:hover .navbar-dropdown-menu,
-    .navbar-dropdown:focus-within .navbar-dropdown-menu {
-        transform: none;
-    }
     .navbar-dropdown.is-open .navbar-dropdown-menu {
         max-height: 580px;
         padding: 5px 6px 8px;
     }
+
     .navbar-search-panel {
         top: calc(100% + 8px);
         right: 0;
         width: calc(100vw - 14px);
         padding: 8px;
     }
+
     .navbar-search-form input {
         height: 40px;
         padding-inline: 9px;
         font-size: 0.8rem;
     }
+
     .navbar-search-form button {
         width: 40px;
         height: 40px;
     }
 }
 
+
 /* ---------------------------------------------------------
-   15.10 SHORT VIEWPORTS
+   15.11 SHORT VIEWPORTS
    Landscape phones and compact tablet windows
-\--------------------------------------------------------- */
+--------------------------------------------------------- */
 
 @media (max-height: 520px) and (max-width: 1199px) {
+
     .navbar-navigation {
+        max-height: calc(100vh - var(--navbar-height));
         max-height: calc(100dvh - var(--navbar-height));
+
+        overflow-x: hidden;
+        overflow-y: auto;
+
         overscroll-behavior: contain;
     }
+
     .navbar-navigation.is-open {
         overflow-y: auto;
     }
+
     .navbar-dropdown-menu {
         overscroll-behavior: contain;
     }
 }
 
+
 /* ---------------------------------------------------------
-   15.11 TOUCH DEVICES
-\--------------------------------------------------------- */
+   15.12 TOUCH DEVICES
+--------------------------------------------------------- */
+
 @media (hover: none) and (pointer: coarse) {
+
     .navbar-link,
     .navbar-dropdown-toggle,
     .navbar-search-toggle,
@@ -1653,18 +1459,21 @@
     .navbar-cta {
         -webkit-tap-highlight-color: transparent;
     }
+
     .navbar-link,
     .navbar-dropdown-toggle {
-      touch-action: manipulation;
+        touch-action: manipulation;
     }
 }
 
+
 /* ---------------------------------------------------------
-   15.12 HOVER-CAPABLE DEVICES
-   Keep desktop hover behavior without forcing it on touch.
-\--------------------------------------------------------- */
+   15.13 HOVER-CAPABLE DEVICES
+   Desktop dropdown hover behaviour
+--------------------------------------------------------- */
 
 @media (hover: hover) and (pointer: fine) and (min-width: 1200px) {
+
     .navbar-dropdown:hover .navbar-dropdown-menu,
     .navbar-dropdown:focus-within .navbar-dropdown-menu {
         opacity: 1;
@@ -1673,10 +1482,15 @@
         transform: translateY(0);
     }
 }
+
+
 /* ---------------------------------------------------------
-   15.13 REDUCED MOTION
-\--------------------------------------------------------- */
+   15.14 REDUCED MOTION
+   Accessibility support
+--------------------------------------------------------- */
+
 @media (prefers-reduced-motion: reduce) {
+
     .navbar *,
     .navbar *::before,
     .navbar *::after {
