@@ -1,13 +1,7 @@
-
-/* :root {
-  --font-heading: "Inter", sans-serif;
-  --font-body: "Inter", sans-serif;
-  --font-tech: "Orbitron", sans-serif;
-} */
-
 /* =========================================================
    01. HERO FOUNDATION
 ========================================================= */
+
 .wave-hero {
   --wh-navy: #071b33;
   --wh-blue: #176bff;
@@ -25,7 +19,7 @@
   background:
     radial-gradient(
       ellipse at 78% 48%,
-      rgba(23,107,255,.11),
+      rgba(23, 107, 255, .11),
       transparent 36%
     ),
     linear-gradient(
@@ -39,7 +33,6 @@
 .wave-hero,
 .wave-hero * {
   box-sizing: border-box;
-
 }
 
 .wave-hero::before {
@@ -51,15 +44,17 @@
   pointer-events: none;
   background-image:
     linear-gradient(
-      rgba(7,27,51,.035) 1px,
+      rgba(7, 27, 51, .035) 1px,
       transparent 1px
     ),
     linear-gradient(
       90deg,
-      rgba(7,27,51,.035) 1px,
+      rgba(7, 27, 51, .035) 1px,
       transparent 1px
     );
+
   background-size: 46px 46px;
+
   mask-image:
     linear-gradient(
       90deg,
@@ -80,12 +75,11 @@
   background:
     radial-gradient(
       circle,
-      rgba(54,133,255,.14),
+      rgba(54, 133, 255, .14),
       transparent 68%
     );
   filter: blur(12px);
   pointer-events: none;
-
 }
 
 /* =========================================================
@@ -96,7 +90,6 @@
   width: min(calc(100% - 64px), 1480px);
   min-height: 560px;
   margin: 0 auto;
-
 }
 
 /* =========================================================
@@ -117,9 +110,8 @@
   transform: translateX(28px);
   transition:
     opacity .65s ease,
-    transform .75s cubic-bezier(.22,1,.36,1),
+    transform .75s cubic-bezier(.22, 1, .36, 1),
     visibility .65s;
-
 }
 
 .wave-hero__slide.is-active {
@@ -128,7 +120,6 @@
   visibility: visible;
   pointer-events: auto;
   transform: translateX(0);
-
 }
 
 /* =========================================================
@@ -140,7 +131,6 @@
   width: 100%;
   max-width: 660px;
   padding: 10px 0 28px;
-
 }
 
 .wave-hero__eyebrow {
@@ -151,7 +141,6 @@
   font-size: .72rem;
   font-weight: 800;
   letter-spacing: .19em;
-
 }
 
 .wave-hero__eyebrow i {
@@ -160,8 +149,7 @@
   flex-shrink: 0;
   border-radius: 50%;
   background: var(--wh-lime);
-  box-shadow: 0 0 0 5px rgba(183,227,106,.18);
-
+  box-shadow: 0 0 0 5px rgba(183, 227, 106, .18);
 }
 
 .wave-hero__index {
@@ -169,7 +157,6 @@
   color: #8ba0b9;
   font: 700 .78rem/1 Inter, sans-serif;
   letter-spacing: .12em;
-
 }
 
 .wave-hero__index span {
@@ -180,28 +167,25 @@
   max-width: 680px;
   margin: 0;
   color: var(--wh-navy);
-  font-family:var(--font-heading, Inter, sans-serif);
+  font-family: var(--font-heading, Inter, sans-serif);
   font-size: clamp(3rem, 5.2vw, 5.65rem);
   font-weight: 850;
   letter-spacing: -.065em;
   line-height: .99;
   overflow-wrap: normal;
-
 }
 
 .wave-hero__title em {
   color: var(--wh-blue);
   font-style: normal;
-
 }
 
 .wave-hero__description {
   max-width: 570px;
   margin: 25px 0 0;
   color: #53657a;
-  font-size:clamp(.98rem, 1.1vw, 1.12rem);
+  font-size: clamp(.98rem, 1.1vw, 1.12rem);
   line-height: 1.8;
-
 }
 
 /* =========================================================
@@ -212,18 +196,16 @@
   flex-wrap: wrap;
   gap: 9px;
   margin-top: 24px;
-
 }
 
 .wave-hero__tags span {
   padding: 8px 11px;
   color: #34516f;
-  background: rgba(255,255,255,.7);
-  border: 1px solid rgba(63,105,153,.13);
+  background: rgba(255, 255, 255, .7);
+  border: 1px solid rgba(63, 105, 153, .13);
   border-radius: 6px;
   font-size: .72rem;
   font-weight: 650;
-
 }
 
 /* =========================================================
@@ -235,7 +217,6 @@
   align-items: center;
   gap: 13px;
   margin-top: 31px;
-
 }
 
 .wave-hero__button {
@@ -253,7 +234,6 @@
     transform .25s ease,
     box-shadow .25s ease,
     background .25s ease;
-
 }
 
 .wave-hero__button:hover {
@@ -268,11 +248,11 @@
       #0b55d8,
       #287cff
     );
-  box-shadow: 0 12px 26px rgba(23,107,255,.22);
+  box-shadow: 0 12px 26px rgba(23, 107, 255, .22);
 }
 
 .wave-hero__button--primary:hover {
-  box-shadow: 0 16px 32px rgba(23,107,255,.3);
+  box-shadow: 0 16px 32px rgba(23, 107, 255, .3);
 }
 
 .wave-hero__button--primary b {
@@ -281,8 +261,8 @@
 
 .wave-hero__button--quiet {
   color: #244363;
-  background: rgba(255,255,255,.48);
-  border: 1px solid rgba(44,83,125,.2);
+  background: rgba(255, 255, 255, .48);
+  border: 1px solid rgba(44, 83, 125, .2);
 }
 
 /* =========================================================
@@ -299,9 +279,8 @@
       #0a2545,
       #164b80
     );
-  box-shadow:  0 34px 80px rgba(7,27,51,.2);
+  box-shadow: 0 34px 80px rgba(7, 27, 51, .2);
   overflow: visible;
-
 }
 
 .wave-hero__visual::before {
@@ -309,10 +288,9 @@
   position: absolute;
   z-index: 1;
   inset: 0;
-  border: 1px solid rgba(255,255,255,.35);
+  border: 1px solid rgba(255, 255, 255, .35);
   border-radius: inherit;
   pointer-events: none;
-
 }
 
 .wave-hero__visual::after {
@@ -324,16 +302,15 @@
   background:
     linear-gradient(
       90deg,
-      rgba(5,20,38,.12),
+      rgba(5, 20, 38, .12),
       transparent 55%
     ),
     linear-gradient(
       0deg,
-      rgba(5,20,38,.48),
+      rgba(5, 20, 38, .48),
       transparent 38%
     );
   pointer-events: none;
-
 }
 
 .wave-hero__visual-glow {
@@ -343,9 +320,8 @@
   right: -9%;
   top: 12%;
   border-radius: 50%;
-  background: rgba(62,144,255,.38);
+  background: rgba(62, 144, 255, .38);
   filter: blur(65px);
-
 }
 
 .wave-hero__visual img {
@@ -357,7 +333,6 @@
   object-fit: cover;
   object-position: center;
   border-radius: inherit;
-
 }
 
 .wave-hero__visual--network img {
@@ -388,7 +363,6 @@
   align-items: center;
   gap: 12px;
   color: #fff;
-
 }
 
 .wave-hero__caption-dot {
@@ -397,8 +371,7 @@
   flex-shrink: 0;
   border-radius: 50%;
   background: var(--wh-lime);
-  box-shadow: 0 0 14px rgba(183,227,106,.8);
-
+  box-shadow:0 0 14px rgba(183, 227, 106, .8);
 }
 
 .wave-hero__visual-caption b,
@@ -415,7 +388,7 @@
 
 .wave-hero__visual-caption small {
   margin-top: 5px;
-  color: rgba(255,255,255,.72);
+  color: rgba(255, 255, 255, .72);
   font-size: .76rem;
 }
 
@@ -433,12 +406,12 @@
   min-width: 220px;
   padding: 15px 17px;
   color: #fff;
-  background: rgba(7,27,51,.88);
-  border: 1px solid rgba(255,255,255,.16);
+  background: rgba(7, 27, 51, .88);
+  border: 1px solid rgba(255, 255, 255, .16);
   border-radius: 9px;
-  box-shadow: 0 18px 38px rgba(7,27,51,.22);
+  box-shadow: 0 18px 38px rgba(7, 27, 51, .22);
   backdrop-filter: blur(14px);
-
+  -webkit-backdrop-filter: blur(14px);
 }
 
 .wave-hero__card-icon {
@@ -448,23 +421,20 @@
   display: grid;
   place-items: center;
   color: #b9dcff;
-  background: rgba(54,133,255,.2);
+  background: rgba(54, 133, 255, .2);
   border-radius: 7px;
   font-size: 1.3rem;
-
 }
 
 .wave-hero__floating-card b {
   font-size: .65rem;
   letter-spacing: .1em;
-
 }
 
 .wave-hero__floating-card small {
   margin-top: 5px;
   color: #b6c8dc;
   font-size: .68rem;
-
 }
 
 /* =========================================================
@@ -477,12 +447,11 @@
   align-items: center;
   gap: 28px;
   margin: 30px auto 0;
-
 }
 
 .wave-hero__progress {
   height: 2px;
-  background: rgba(43,84,128,.16);
+  background: rgba(43, 84, 128, .16);
   overflow: hidden;
 }
 
@@ -507,7 +476,6 @@
 /* =========================================================
    11. SLIDER CONTROLS
 ========================================================= */
-
 .wave-hero__controls {
   display: flex;
   align-items: center;
@@ -547,8 +515,8 @@
   width: 38px;
   height: 38px;
   color: #244363;
-  background: rgba(255,255,255,.55);
-  border: 1px solid rgba(44,83,125,.18);
+  background: rgba(255, 255, 255, .55);
+  border: 1px solid rgba(44, 83, 125, .18);
   border-radius: 50%;
   font-size: 1.1rem;
   cursor: pointer;
@@ -575,7 +543,6 @@
   font-style: normal;
   letter-spacing: .12em;
 }
-
 
 /* =========================================================
    12. SLIDE ENTRANCE ANIMATIONS
@@ -612,7 +579,7 @@
 
 .wave-hero__slide.is-active .wave-hero__visual {
   animation:
-    waveHeroVisualIn .9s cubic-bezier(.22,1,.36,1) both;
+    waveHeroVisualIn .9s cubic-bezier(.22, 1, .36, 1) both;
 }
 
 @keyframes waveHeroRise {
@@ -649,7 +616,7 @@
   background:
     radial-gradient(
       ellipse at 78% 48%,
-      rgba(23,107,255,.16),
+      rgba(23, 107, 255, .16),
       transparent 36%
     ),
     linear-gradient(
@@ -664,12 +631,12 @@
   opacity: .2;
   background-image:
     linear-gradient(
-      rgba(160,198,240,.07) 1px,
+      rgba(160, 198, 240, .07) 1px,
       transparent 1px
     ),
     linear-gradient(
       90deg,
-      rgba(160,198,240,.07) 1px,
+      rgba(160, 198, 240, .07) 1px,
       transparent 1px
     );
 }
@@ -688,14 +655,14 @@
 
 [data-theme="dark"] .wave-hero__tags span {
   color: #c7d8eb;
-  background: rgba(255,255,255,.055);
-  border-color: rgba(167,198,233,.14);
+  background: rgba(255, 255, 255, .055);
+  border-color: rgba(167, 198, 233, .14);
 }
 
 [data-theme="dark"] .wave-hero__button--quiet {
   color: #d8e8fa;
-  background: rgba(255,255,255,.055);
-  border-color: rgba(167,198,233,.2);
+  background: rgba(255, 255, 255, .055);
+  border-color: rgba(167, 198, 233, .2);
 }
 
 [data-theme="dark"] .wave-hero__signature {
@@ -708,30 +675,35 @@
 
 [data-theme="dark"] .wave-hero__arrows button {
   color: #d4e4f7;
-  background: rgba(255,255,255,.06);
-  border-color: rgba(167,198,233,.2);
+  background: rgba(255, 255, 255, .06);
+  border-color: rgba(167, 198, 233, .2);
 }
 
 [data-theme="dark"] .wave-hero__progress {
-  background: rgba(185,210,240,.18);
+  background: rgba(185, 210, 240, .18);
 }
 
 /* =========================================================
-   14. LARGE DESKTOPS
-   Full HD / 27-INCH FHD / LARGE LAPTOPS
-
+   14. DESKTOP FOUNDATION
    1200px - 1799px
+   Balanced text and image proportions.
 ========================================================= */
 
 @media (min-width: 1200px) and (max-width: 1799px) {
-
   .wave-hero__slides,
   .wave-hero__footer {
-    width: min(calc(100% - 80px), 1480px);
+    width: min(calc(100% - 80px), 1600px);
+  }
+
+  .wave-hero__slides {
+    min-height: 560px;
   }
 
   .wave-hero__slide {
-    gap: clamp(32px, 3.5vw, 65px);
+    grid-template-columns:
+      minmax(0, .88fr)
+      minmax(0, 1.12fr);
+    gap: clamp(30px, 3vw, 58px);
   }
 
   .wave-hero__copy {
@@ -739,15 +711,76 @@
   }
 
   .wave-hero__visual {
-    height: clamp(420px, 36vw, 570px);
+    height: clamp(430px, 34vw, 590px);
   }
 }
 
+/* =========================================================
+   15. 1600px - 1799px
+   27-INCH FULL HD / LARGE DESKTOPS
+   More room for the visual.
+========================================================= */
+
+@media (min-width: 1600px) and (max-width: 1799px) {
+  .wave-hero {
+    min-height: clamp(690px, 80vh, 900px);
+  }
+
+  .wave-hero__slides,
+  .wave-hero__footer {
+    width: min(calc(100% - 90px), 1650px);
+  }
+
+  .wave-hero__slide {
+    grid-template-columns:
+      minmax(0, .84fr)
+      minmax(0, 1.16fr);
+    gap: clamp(38px, 3.2vw, 60px);
+  }
+
+  .wave-hero__copy {
+    max-width: 630px;
+  }
+
+  .wave-hero__title {
+    font-size: clamp(3.4rem, 4.2vw, 5.4rem);
+  }
+
+  .wave-hero__description {
+    max-width: 570px;
+  }
+
+  .wave-hero__visual {
+    height: clamp(470px, 33vw, 610px);
+  }
+}
 
 /* =========================================================
-   15. LARGE QHD DISPLAYS
-   27-INCH QHD / 32-INCH QHD
+   16. 1728px - 1799px
+   24-INCH DESIGN REFERENCE
+   Preserve the established visual balance.
+========================================================= */
 
+@media (min-width: 1728px) and (max-width: 1799px) {
+  .wave-hero__slides,
+  .wave-hero__footer {
+    width: min(calc(100% - 80px), 1600px);
+  }
+
+  .wave-hero__slide {
+    grid-template-columns:
+      minmax(0, .88fr)
+      minmax(0, 1.12fr);
+    gap: 48px;
+  }
+
+  .wave-hero__visual {
+    height: clamp(480px, 32vw, 570px);
+  }
+}
+
+/* =========================================================
+   17. QHD DESKTOPS
    1800px - 2559px
 ========================================================= */
 
@@ -760,7 +793,7 @@
 
   .wave-hero__slides,
   .wave-hero__footer {
-    width: min(calc(100% - 120px), 1900px);
+    width: min(calc(100% - 120px), 2050px);
   }
 
   .wave-hero__slides {
@@ -769,9 +802,9 @@
 
   .wave-hero__slide {
     grid-template-columns:
-      minmax(0, .94fr)
-      minmax(0, 1.06fr);
-    gap: clamp(65px, 4vw, 105px);
+      minmax(0, .9fr)
+      minmax(0, 1.1fr);
+    gap: clamp(65px, 3.8vw, 100px);
   }
 
   .wave-hero__copy {
@@ -788,12 +821,12 @@
 
   .wave-hero__title {
     max-width: 850px;
-    font-size:clamp(4.5rem, 4.2vw, 6.5rem);
+    font-size: clamp(4.5rem, 4vw, 6.5rem);
   }
 
   .wave-hero__description {
     max-width: 720px;
-    font-size: clamp(1.1rem, 1.1vw, 1.35rem);
+    font-size: clamp(1.1rem, 1.05vw, 1.35rem);
     line-height: 1.85;
   }
 
@@ -819,7 +852,7 @@
   }
 
   .wave-hero__visual {
-    height: clamp(540px, 28vw, 700px);
+    height: clamp(540px, 29vw, 720px);
     border-radius: 18px;
   }
 
@@ -837,7 +870,7 @@
   }
 
   .wave-hero__floating-card {
-    right: -35px;
+    right: -32px;
     min-width: 260px;
     padding: 19px 21px;
   }
@@ -870,13 +903,11 @@
 }
 
 /* =========================================================
-   16. 4K AND ULTRA-HIGH-RESOLUTION DISPLAYS
-
+   18. 4K AND ULTRA-HIGH-RESOLUTION DISPLAYS
    2560px - 3839px
 ========================================================= */
 
 @media (min-width: 2560px) and (max-width: 3839px) {
-
   .wave-hero {
     min-height: clamp(900px, 78vh, 1250px);
     padding-top: clamp(170px, 10vh, 210px);
@@ -885,7 +916,7 @@
 
   .wave-hero__slides,
   .wave-hero__footer {
-    width: min(calc(100% - 180px), 2350px);
+    width: min(calc(100% - 180px), 2450px);
   }
 
   .wave-hero__slides {
@@ -900,7 +931,7 @@
   }
 
   .wave-hero__copy {
-    max-width: 1000px;
+    max-width: 1050px;
   }
 
   .wave-hero__eyebrow {
@@ -919,15 +950,15 @@
   }
 
   .wave-hero__title {
-    max-width: 1050px;
+    max-width: 1100px;
     font-size: clamp(5.5rem, 3.5vw, 7.8rem);
     line-height: 1;
   }
 
   .wave-hero__description {
-    max-width: 850px;
+    max-width: 900px;
     margin-top: 34px;
-    font-size:clamp(1.3rem, 1vw, 1.6rem);
+    font-size: clamp(1.3rem, 1vw, 1.6rem);
     line-height: 1.9;
   }
 
@@ -955,9 +986,9 @@
   }
 
   .wave-hero__visual {
-    height:  clamp(650px, 27vw, 820px);
+    height: clamp(650px, 27vw, 850px);
     border-radius: 22px;
-    box-shadow: 0 42px 100px rgba(7,27,51,.22);
+    box-shadow: 0 42px 100px rgba(7, 27, 51, .22);
   }
 
   .wave-hero__visual-caption {
@@ -1047,7 +1078,7 @@
 }
 
 /* =========================================================
-   17. EXTREME LARGE DISPLAYS
+   19. EXTREME LARGE DISPLAYS
    3840px AND ABOVE
 ========================================================= */
 
@@ -1061,7 +1092,7 @@
 
   .wave-hero__slides,
   .wave-hero__footer {
-    width: min(calc(100% - 240px), 2700px);
+    width: min(calc(100% - 240px), 2850px);
   }
 
   .wave-hero__slides {
@@ -1069,11 +1100,14 @@
   }
 
   .wave-hero__slide {
+    grid-template-columns:
+      minmax(0, .95fr)
+      minmax(0, 1.05fr);
     gap: 150px;
   }
 
   .wave-hero__copy {
-    max-width: 1150px;
+    max-width: 1200px;
   }
 
   .wave-hero__title {
@@ -1081,7 +1115,7 @@
   }
 
   .wave-hero__description {
-    max-width: 950px;
+    max-width: 1000px;
     font-size: 1.7rem;
   }
 
@@ -1102,12 +1136,11 @@
 }
 
 /* =========================================================
-   18. TABLETS AND SMALLER LAPTOPS
-   761px - 1100px
+   20. TABLETS AND SMALLER LAPTOPS
+   901px - 1100px
 ========================================================= */
 
 @media (max-width: 1100px) {
-
   .wave-hero {
     min-height: 0;
     padding-top: 112px;
@@ -1125,7 +1158,7 @@
   }
 
   .wave-hero__visual {
-    height:clamp(340px, 43vw, 470px);
+    height: clamp(340px, 43vw, 470px);
   }
 
   .wave-hero__floating-card {
@@ -1138,8 +1171,9 @@
   }
 }
 
+
 /* =========================================================
-   19. TABLET PORTRAIT / NARROW TABLETS
+   21. TABLET PORTRAIT / NARROW TABLETS
    761px - 900px
 ========================================================= */
 
@@ -1175,6 +1209,7 @@
 
   .wave-hero__visual {
     height: clamp(360px, 48vw, 460px);
+
     margin-right: 10px;
   }
 
@@ -1183,8 +1218,9 @@
   }
 }
 
+
 /* =========================================================
-   20. MOBILE AND SMALL TABLETS
+   22. MOBILE AND SMALL TABLETS
    421px - 760px
 ========================================================= */
 
@@ -1214,7 +1250,6 @@
 
   .wave-hero__title {
     max-width: 620px;
-
     font-size: clamp(2.8rem, 10vw, 4.5rem);
   }
 
@@ -1270,7 +1305,7 @@
 }
 
 /* =========================================================
-   21. SMALL MOBILE PHONES
+   23. SMALL MOBILE PHONES
    420px AND BELOW
 ========================================================= */
 
@@ -1354,7 +1389,7 @@
 }
 
 /* =========================================================
-   22. LANDSCAPE MOBILE
+   24. LANDSCAPE MOBILE
 ========================================================= */
 
 @media (max-width: 900px) and (orientation: landscape) {
@@ -1369,7 +1404,7 @@
 }
 
 /* =========================================================
-   23. ACCESSIBILITY / REDUCED MOTION
+   25. ACCESSIBILITY / REDUCED MOTION
 ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
@@ -1381,5 +1416,35 @@
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
     transition-duration: .01ms !important;
+  }
+}
+
+
+/* =========================================================
+   26. FINAL DESKTOP SAFETY
+========================================================= */
+
+@media (min-width: 1200px) {
+
+  .wave-hero__slides {
+    overflow: visible;
+  }
+
+  .wave-hero__slide {
+    min-width: 0;
+  }
+
+  .wave-hero__copy,
+  .wave-hero__visual {
+    min-width: 0;
+  }
+
+  .wave-hero__visual {
+    max-width: 100%;
+  }
+
+  .wave-hero__footer {
+    position: relative;
+    z-index: 4;
   }
 }

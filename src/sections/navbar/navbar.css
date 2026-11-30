@@ -1,3 +1,6 @@
+/* =========================================================
+   01. NAVBAR VARIABLES
+========================================================= */
 :root {
     --navy-deep: #071B33;
     --navy-main: #0B2D50;
@@ -8,10 +11,10 @@
     --wave-blue-dark: #104FCC;
     --wave-blue-soft: rgba(23, 107, 255, 0.09);
     --wave-blue-glow: rgba(23, 107, 255, 0.22);
-    --navbar-height: 86px;
-    --navbar-container: 1440px;
+    --navbar-height: 88px;
+    --navbar-container: 1800px;
     --navbar-transition: 0.28s ease;
-    --navbar-radius: 12px;
+    --navbar-radius: 10px;
     --navbar-font: "Inter", sans-serif;
     --navbar-heading-font: "Orbitron", sans-serif;
 }
@@ -21,7 +24,8 @@
 ========================================================= */
 :root,
 [data-theme="dark"] {
-    --nav-bg: rgba(7, 27, 51, 0.94);
+
+    --nav-bg: rgba(7, 27, 51, 0.96);
     --nav-bg-solid: #071B33;
     --nav-text: #FFFFFF;
     --nav-text-secondary: #B8C9DC;
@@ -44,10 +48,11 @@
    03. LIGHT THEME
 ========================================================= */
 [data-theme="light"] {
-    --nav-bg: rgba(255, 255, 255, 0.96);
+
+    --nav-bg: rgba(255, 255, 255, 0.97);
     --nav-bg-solid: #FFFFFF;
     --nav-text: #111827;
-    --nav-text-secondary: #64748B;
+    --nav-text-secondary: #475569;
     --nav-border: rgba(15, 23, 42, 0.09);
     --nav-hover: rgba(23, 107, 255, 0.06);
     --nav-active: rgba(23, 107, 255, 0.09);
@@ -59,7 +64,7 @@
     --nav-search-bg: #FFFFFF;
     --nav-search-input: #F5F7FA;
     --nav-shadow: 0 10px 35px rgba(15, 23, 42, 0.08);
-    --nav-dropdown-shadow:  0 22px 55px rgba(15, 23, 42, 0.13);
+    --nav-dropdown-shadow: 0 22px 55px rgba(15, 23, 42, 0.13);
     --nav-icon-color: #111827;
 }
 
@@ -78,40 +83,46 @@
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
     transition:
+        height var(--navbar-transition),
         background var(--navbar-transition),
         box-shadow var(--navbar-transition),
         border-color var(--navbar-transition);
 }
 
 /* Scrolled navbar */
+
 .navbar.is-scrolled {
     background: var(--nav-bg-solid);
     box-shadow: var(--nav-shadow);
     border-bottom-color: var(--nav-border);
 }
 
-/* Navbar container */
+/* =========================================================
+   05. NAVBAR CONTAINER
+========================================================= */
 
 .navbar-container {
     width: min(
         var(--navbar-container),
-        calc(100% - 64px)
+        calc(100% - 80px)
     );
+
     height: 100%;
-    margin: 0 auto;
+    margin-inline: auto;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 30px;
+    gap: clamp(20px, 2vw, 38px);
 }
 
 /* =========================================================
-   05. BRAND / LOGO
-======================================================== */
+   06. BRAND / LOGO
+========================================================= */
+
 .navbar-brand {
     display: inline-flex;
     align-items: center;
-    gap: 12px;
+    gap: 13px;
     flex-shrink: 0;
     text-decoration: none;
     color: var(--nav-text);
@@ -120,19 +131,18 @@
 
 .navbar-brand:hover {
     opacity: 0.88;
-
 }
 
 /* Logo image */
+
 .navbar-brand-logo {
-    width: 46px;
-    height: 46px;
+    width: 50px;
+    height: 50px;
     object-fit: contain;
     flex-shrink: 0;
 }
 
 /* Brand text */
-
 .navbar-brand-text {
     display: flex;
     flex-direction: column;
@@ -140,24 +150,18 @@
     gap: 5px;
 }
 
-/* =========================================
-   WAVE | PREMIUM BRAND TYPOGRAPHY
-========================================= */
+/* WAVE */
 .navbar-brand-name {
-    font-family: "Orbitron", var(--navbar-heading-font), sans-serif;
-    font-size: clamp(1.5rem, 1.8vw, 1.85rem);
+    font-family: var(--navbar-heading-font);
+    font-size: clamp(1.45rem, 1.25vw, 1.85rem);
     font-weight: 900;
-    font-style: normal;
-    letter-spacing: 0.13em;
+    letter-spacing: 0.14em;
     line-height: 1;
     text-transform: uppercase;
+    white-space: nowrap;
     color: var(--nav-text);
     display: inline-block;
-    flex: 0 0 auto;
-    white-space: nowrap;
-    /* Adds visible weight without distorting the letterforms. */
-    -webkit-text-stroke: 0.55px currentColor;
-    paint-order: stroke fill;
+    -webkit-text-stroke: 0.45px currentColor;
     text-rendering: geometricPrecision;
     transition:
         color 0.25s ease,
@@ -171,8 +175,8 @@
 
 /* TECHNOLOGY HUB */
 .navbar-brand-subtitle {
-    font-family: var(--navbar-heading-font);
     display: block;
+    font-family: var(--navbar-heading-font);
     font-size: 0.93rem !important;
     font-weight: 900 !important;
     letter-spacing: 0.16em !important;
@@ -182,23 +186,21 @@
     color: var(--wave-blue-light);
 }
 
-/* Light theme brand */
 [data-theme="light"] .navbar-brand-subtitle {
     color: var(--wave-blue);
-
 }
 
 /* =========================================================
-   06. MAIN NAVIGATION
+   07. MAIN NAVIGATION
 ========================================================= */
 .navbar-navigation {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 5px;
     height: 100%;
     flex: 1;
     min-width: 0;
+    gap: clamp(4px, 0.45vw, 10px);
 }
 
 /* Navigation links */
@@ -207,17 +209,17 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 9px;
-    height: 44px;
-    padding: 0 12px;
+    gap: 8px;
+    height: 46px;
+    padding-inline: clamp(10px, 0.75vw, 16px);
     border: none;
     border-radius: 7px;
     background: transparent;
-    color: var(--nav-text-secondary);
+    color: var(--nav-text);
     font-family: var(--navbar-font);
-    font-size: 0.92rem;
-    font-weight: 750 !important;
-    letter-spacing: 0.015em;
+    font-size: clamp(0.86rem, 0.62vw, 0.98rem);
+    font-weight: 750;
+    letter-spacing: 0.005em;
     text-decoration: none;
     white-space: nowrap;
     cursor: pointer;
@@ -226,30 +228,13 @@
         background var(--navbar-transition);
 }
 
-/* Light theme */
-[data-theme="light"] .navbar-link,
-[data-theme="light"] .navbar-dropdown-toggle {
-    color: #071B33;
-}
-
-/* Dark theme */
-[data-theme="dark"] .navbar-link,
-[data-theme="dark"] .navbar-dropdown-toggle {
-    color: #FFFFFF;
-}
-/* Hover emphasis */
-.navbar-link:hover,
-.navbar-dropdown-toggle:hover {
-    font-weight: 800;
-}
-
 /* Hover */
 .navbar-link:hover {
     color: var(--wave-blue-hover);
     background: var(--nav-hover);
 }
 
-/* Active navigation */
+/* Active link */
 .navbar-link.active {
     color: var(--nav-text);
 }
@@ -270,26 +255,25 @@
 .navbar-dropdown-toggle {
     appearance: none;
     -webkit-appearance: none;
-    font-weight: 750 !important;
-    font-size: 0.92rem;
-    letter-spacing: 0.015em;
+    font-family: var(--navbar-font);
+    font-weight: 750;
 }
 
 /* Dropdown arrow */
 .navbar-dropdown-arrow {
-    width: 12px;
-    height: 12px;
+    width: 13px;
+    height: 13px;
     flex-shrink: 0;
     transition: transform var(--navbar-transition);
 }
 
-/* Rotate arrow when dropdown opens */
+/* Rotate arrow */
 .navbar-dropdown.is-open .navbar-dropdown-arrow {
     transform: rotate(180deg);
 }
 
 /* =========================================================
-   07. DROPDOWN STRUCTURE
+   08. DROPDOWN STRUCTURE
 ========================================================= */
 .navbar-dropdown {
     position: relative;
@@ -301,9 +285,9 @@
 /* Dropdown panel */
 .navbar-dropdown-menu {
     position: absolute;
-    top: calc(100% - 5px);
+    top: calc(100% - 4px);
     left: 0;
-    width: 290px;
+    width: 300px;
     padding: 12px;
     background: var(--nav-dropdown-bg);
     border: 1px solid var(--nav-dropdown-border);
@@ -321,6 +305,7 @@
 }
 
 /* Open dropdown */
+
 .navbar-dropdown:hover .navbar-dropdown-menu,
 .navbar-dropdown:focus-within .navbar-dropdown-menu,
 .navbar-dropdown.is-open .navbar-dropdown-menu {
@@ -335,7 +320,7 @@
     padding: 10px 12px 12px;
     color: var(--wave-blue);
     font-family: var(--navbar-heading-font);
-    font-size: 0.62rem;
+    font-size: 0.65rem;
     font-weight: 700;
     letter-spacing: 0.12em;
     border-bottom: 1px solid var(--nav-dropdown-border);
@@ -347,7 +332,7 @@
     display: flex;
     flex-direction: column;
     gap: 5px;
-    padding: 11px 12px;
+    padding: 12px;
     border-radius: 8px;
     text-decoration: none;
     transition:
@@ -355,37 +340,36 @@
         transform var(--navbar-transition);
 }
 
-/* Dropdown item hover */
+/* Item hover */
 .navbar-dropdown-item:hover {
     background: var(--nav-dropdown-hover);
     transform: translateX(3px);
 }
 
-/* Dropdown item title */
+/* Item title */
 .navbar-dropdown-item-title {
     color: var(--nav-dropdown-text);
     font-family: var(--navbar-font);
-    font-size: 0.85rem;
+    font-size: 0.87rem;
     font-weight: 650;
     transition: color var(--navbar-transition);
 }
 
 .navbar-dropdown-item:hover .navbar-dropdown-item-title {
     color: var(--wave-blue-hover);
-
 }
 
-/* Dropdown description */
 
+/* Item description */
 .navbar-dropdown-item-description {
     color: var(--nav-dropdown-muted);
     font-family: var(--navbar-font);
-    font-size: 0.73rem;
+    font-size: 0.74rem;
     font-weight: 400;
     line-height: 1.5;
 }
 
-/* View all link */
+/* View all */
 .navbar-dropdown-view-all {
     display: flex;
     align-items: center;
@@ -394,7 +378,7 @@
     padding: 12px;
     border-top: 1px solid var(--nav-dropdown-border);
     color: var(--wave-blue);
-    font-size: 0.79rem;
+    font-size: 0.81rem;
     font-weight: 700;
     text-decoration: none;
     transition:
@@ -408,24 +392,24 @@
 }
 
 /* =========================================================
-   08. NAVBAR ACTIONS
+   09. NAVBAR ACTIONS
 ========================================================= */
 .navbar-actions {
     position: relative;
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    gap: 10px;
+    gap: clamp(7px, 0.65vw, 13px);
     flex-shrink: 0;
 }
 
 /* =========================================================
-   09. SEARCH BUTTON
-======================================================== */
+   10. SEARCH AND THEME BUTTONS
+========================================================= */
 .navbar-search-toggle,
 .navbar-icon-button {
-    width: 40px;
-    height: 40px;
+    width: 42px;
+    height: 42px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -442,14 +426,15 @@
         border-color var(--navbar-transition);
 }
 
+/* Search icon */
 .navbar-search-toggle svg {
     display: block;
-    width: 20px;
-    height: 20px;
+    width: 21px;
+    height: 21px;
     stroke: currentColor;
 }
 
-/* Search hover */
+/* Button hover */
 .navbar-search-toggle:hover,
 .navbar-icon-button:hover {
     color: var(--wave-blue-hover);
@@ -458,14 +443,14 @@
 }
 
 /* =========================================================
-   10. SEARCH PANEL
+   11. SEARCH PANEL
 ========================================================= */
+
 .navbar-search-panel {
     position: absolute;
     top: calc(100% + 16px);
     right: 95px;
-    width: min(360px, calc(100vw - 32px));  
-    max-width: calc(100vw - 20px);
+    width: min(370px, calc(100vw - 32px));
     box-sizing: border-box;
     padding: 12px;
     background: var(--nav-search-bg);
@@ -483,7 +468,7 @@
     z-index: 1700;
 }
 
-/* Search panel open */
+/* Search open */
 .navbar-search-panel.is-open {
     opacity: 1;
     visibility: visible;
@@ -499,24 +484,25 @@
     width: 100%;
 }
 
-/* Search input */
+/* Input */
 .navbar-search-form input {
     width: 100%;
     min-width: 0;
-    height: 43px;
-    padding: 0 12px;
+    height: 44px;
+    padding-inline: 12px;
     border: 1px solid var(--nav-border);
     border-radius: 7px;
     outline: none;
     background: var(--nav-search-input);
     color: var(--nav-text);
     font-family: var(--navbar-font);
-    font-size: 0.85rem;
+    font-size: 0.86rem;
     transition:
         border-color var(--navbar-transition),
         box-shadow var(--navbar-transition);
 }
 
+/* Placeholder */
 .navbar-search-form input::placeholder {
     color: var(--nav-dropdown-muted);
 }
@@ -527,10 +513,10 @@
     box-shadow: 0 0 0 3px var(--wave-blue-glow);
 }
 
-/* Search submit button */
+/* Search submit */
 .navbar-search-form button {
-    width: 43px;
-    height: 43px;
+    width: 44px;
+    height: 44px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -556,7 +542,7 @@
 }
 
 /* =========================================================
-   11. THEME TOGGLE
+   12. THEME TOGGLE
 ========================================================= */
 .theme-toggle {
     position: relative;
@@ -565,15 +551,15 @@
 
 /* Theme icons */
 .theme-toggle svg {
-    width: 19px;
-    height: 19px;
     position: absolute;
+    width: 20px;
+    height: 20px;
     transition:
         opacity 0.25s ease,
         transform 0.3s ease;
 }
 
-/* Dark mode: show sun */
+/* Dark theme: show sun */
 [data-theme="dark"] .theme-icon-sun,
 :root:not([data-theme="light"]) .theme-icon-sun {
     opacity: 1;
@@ -586,7 +572,8 @@
     transform: rotate(-45deg) scale(0.5);
 }
 
-/* Light mode: show moon */
+/* Light theme: show moon */
+
 [data-theme="light"] .theme-icon-sun {
     opacity: 0;
     transform: rotate(45deg) scale(0.5);
@@ -598,21 +585,21 @@
 }
 
 /* =========================================================
-   12. GET A QUOTE BUTTON
+   13. GET A QUOTE BUTTON
 ========================================================= */
 .navbar-cta {
-    min-height: 42px;
+    min-height: 44px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
-    padding: 0 17px;
+    padding-inline: 19px;
     border: 1px solid var(--wave-blue);
-    border-radius: 7px;
+    border-radius: 8px;
     background: var(--wave-blue);
     color: #FFFFFF;
     font-family: var(--navbar-font);
-    font-size: 0.82rem;
+    font-size: 0.84rem;
     font-weight: 700;
     text-decoration: none;
     white-space: nowrap;
@@ -623,6 +610,7 @@
         transform var(--navbar-transition);
 }
 
+/* Hover */
 .navbar-cta:hover {
     background: var(--wave-blue-hover);
     border-color: var(--wave-blue-hover);
@@ -630,9 +618,11 @@
     transform: translateY(-2px);
 }
 
+
+/* Arrow */
 .navbar-cta svg {
-    width: 16px;
-    height: 16px;
+    width: 17px;
+    height: 17px;
     transition: transform var(--navbar-transition);
 }
 
@@ -640,8 +630,9 @@
     transform: translateX(3px);
 }
 
+
 /* =========================================================
-   13. MOBILE MENU BUTTON
+   14. MOBILE MENU BUTTON
 ========================================================= */
 .navbar-mobile-toggle {
     width: 42px;
@@ -658,6 +649,7 @@
     cursor: pointer;
 }
 
+/* Hamburger lines */
 .navbar-mobile-toggle span {
     display: block;
     width: 19px;
@@ -669,7 +661,7 @@
         opacity 0.25s ease;
 }
 
-/* Mobile button open state */
+/* Open state */
 .navbar-mobile-toggle.is-open span:nth-child(1) {
     transform: translateY(7px) rotate(45deg);
 }
@@ -682,8 +674,8 @@
     transform: translateY(-7px) rotate(-45deg);
 }
 
-/* ========================================================
-   14. FOCUS ACCESSIBILITY
+/* =========================================================
+   15. ACCESSIBILITY
 ========================================================= */
 .navbar a:focus-visible,
 .navbar button:focus-visible,
@@ -693,73 +685,112 @@
 }
 
 /* =========================================================
-   15. RESPONSIVE NAVBAR SYSTEM
-   Optimised for:
-   4K | QHD | Full HD | Desktop | Laptop | Tablet | Mobile
+   16. LARGE DESKTOP
+   1440px - 1919px
 ========================================================= */
 
+@media (min-width: 1440px) and (max-width: 1919px) {
 
-/* ---------------------------------------------------------
-   15.1 ULTRA-WIDE, 4K AND QHD DESKTOP
+    :root {
+        --navbar-height: 90px;
+        --navbar-container: 1800px;
+    }
+
+    .navbar-container {
+        width: calc(100% - 80px);
+        gap: 25px;
+    }
+
+    .navbar-brand-logo {
+        width: 50px;
+        height: 50px;
+    }
+
+    .navbar-brand-name {
+        font-size: 1.65rem;
+    }
+
+    .navbar-brand-subtitle {
+        font-size: 0.76rem;
+    }
+
+    .navbar-navigation {
+        gap: 5px;
+    }
+
+    .navbar-link {
+        padding-inline: 12px;
+        font-size: 0.90rem;
+    }
+
+    .navbar-actions {
+        gap: 10px;
+    }
+}
+
+
+/* =========================================================
+   17. ULTRA-WIDE AND 4K
    1920px and above
---------------------------------------------------------- */
+========================================================= */
 
 @media (min-width: 1920px) {
 
     :root {
         --navbar-height: 96px;
-        --navbar-container: 2000px;
+        --navbar-container: 2200px;
     }
 
     .navbar-container {
+
         width: min(
             var(--navbar-container),
-            calc(100% - clamp(80px, 5vw, 160px))
+            calc(100% - clamp(100px, 7vw, 180px))
         );
-        gap: clamp(24px, 1.5vw, 38px);
+        gap: clamp(30px, 2vw, 45px);
     }
 
     .navbar-brand {
-        gap: 15px;
+        gap: 16px;
     }
 
     .navbar-brand-logo {
-        width: 52px;
-        height: 52px;
+        width: 56px;
+        height: 56px;
     }
 
     .navbar-brand-name {
-        font-size: clamp(1.65rem, 1.1vw, 1.9rem);
+        font-size: clamp(1.75rem, 1.15vw, 2rem);
     }
 
     .navbar-brand-subtitle {
-        font-size: clamp(0.72rem, 0.55vw, 0.82rem);
+        font-size: 0.82rem;
     }
 
     .navbar-navigation {
-        gap: clamp(5px, 0.35vw, 9px);
+        gap: clamp(7px, 0.45vw, 12px);
     }
 
     .navbar-link {
-        height: 48px;
-        padding-inline: clamp(11px, 0.65vw, 16px);
-        font-size: clamp(0.88rem, 0.55vw, 0.98rem);
+        height: 50px;
+        padding-inline: clamp(13px, 0.8vw, 18px);
+        font-size: clamp(0.92rem, 0.58vw, 1.02rem);
     }
 
     .navbar-actions {
-        gap: 13px;
+        gap: 14px;
     }
 
     .navbar-search-toggle,
     .navbar-icon-button {
-        width: 44px;
-        height: 44px;
+        width: 46px;
+        height: 46px;
     }
 
     .navbar-cta {
-        min-height: 46px;
-        padding-inline: 22px;
-        font-size: 0.9rem;
+        min-height: 48px;
+        padding-inline: 24px;
+        font-size: 0.92rem;
     }
 
     .navbar-dropdown-menu {
@@ -767,63 +798,15 @@
     }
 
     .navbar-search-panel {
-        width: 380px;
+        width: 390px;
     }
 }
 
 
-/* ---------------------------------------------------------
-   15.2 LARGE DESKTOP
-   1440px - 1919px
---------------------------------------------------------- */
-
-@media (min-width: 1440px) and (max-width: 1919px) {
-
-    :root {
-        --navbar-height: 88px;
-        --navbar-container: 1600px;
-    }
-
-    .navbar-container {
-        width: min(
-            var(--navbar-container),
-            calc(100% - 80px)
-        );
-        gap: 24px;
-    }
-
-    .navbar-brand-logo {
-        width: 48px;
-        height: 48px;
-    }
-
-    .navbar-brand-name {
-        font-size: 1.55rem;
-    }
-
-    .navbar-brand-subtitle {
-        font-size: 0.7rem;
-    }
-
-    .navbar-navigation {
-        gap: 4px;
-    }
-
-    .navbar-link {
-        padding-inline: 11px;
-        font-size: 0.85rem;
-    }
-
-    .navbar-actions {
-        gap: 9px;
-    }
-}
-
-
-/* ---------------------------------------------------------
-   15.3 STANDARD DESKTOP
+/* =========================================================
+   18. STANDARD DESKTOP
    1200px - 1439px
---------------------------------------------------------- */
+========================================================= */
 
 @media (min-width: 1200px) and (max-width: 1439px) {
 
@@ -847,13 +830,13 @@
     }
 
     .navbar-brand-name {
-        font-size: 1.28rem;
-        letter-spacing: 0.16em;
+        font-size: 1.25rem;
+        letter-spacing: 0.12em;
     }
 
     .navbar-brand-subtitle {
-        font-size: 0.59rem;
-        letter-spacing: 0.17em;
+        font-size: 0.57rem;
+        letter-spacing: 0.12em;
     }
 
     .navbar-navigation {
@@ -883,10 +866,10 @@
 }
 
 
-/* ---------------------------------------------------------
-   15.4 COLLAPSIBLE NAVIGATION
-   All screens below 1200px
---------------------------------------------------------- */
+/* =========================================================
+   19. MOBILE NAVIGATION
+   Below 1200px
+========================================================= */
 
 @media (max-width: 1199px) {
 
@@ -899,40 +882,30 @@
         top: var(--navbar-height);
         left: 0;
         right: 0;
-
         width: 100%;
         height: auto;
-
         max-height: calc(100vh - var(--navbar-height));
         max-height: calc(100dvh - var(--navbar-height));
-
         display: flex;
         flex-direction: column;
         align-items: stretch;
         justify-content: flex-start;
-
         gap: 5px;
         padding: 14px 22px 24px;
-
         overflow-x: hidden;
         overflow-y: auto;
         overscroll-behavior: contain;
-
         background: var(--nav-bg-solid);
         border-bottom: 1px solid var(--nav-border);
         box-shadow: var(--nav-shadow);
-
         opacity: 0;
         visibility: hidden;
         pointer-events: none;
-
         transform: translateY(-8px);
-
         transition:
             opacity 0.25s ease,
             visibility 0.25s ease,
             transform 0.25s ease;
-
         z-index: 1499;
     }
 
@@ -946,10 +919,8 @@
     .navbar-link {
         width: 100%;
         min-height: 46px;
-
         justify-content: space-between;
         padding-inline: 13px;
-
         font-size: 0.92rem;
     }
 
@@ -969,27 +940,19 @@
 
     .navbar-dropdown-menu {
         position: static;
-
         width: 100%;
         max-height: 0;
-
         margin: 0;
         padding: 0 10px;
-
         overflow: hidden;
-
         border: 0;
         border-radius: 0;
-
         box-shadow: none;
         background: transparent;
-
         opacity: 1;
         visibility: visible;
         pointer-events: auto;
-
         transform: none;
-
         transition:
             max-height 0.3s ease,
             padding 0.3s ease;
@@ -1020,32 +983,10 @@
 }
 
 
-/* ---------------------------------------------------------
-   15.5 LAPTOP / COMPACT DESKTOP
-   1024px - 1199px
---------------------------------------------------------- */
-
-@media (min-width: 1024px) and (max-width: 1199px) {
-
-    :root {
-        --navbar-height: 78px;
-    }
-
-    .navbar-container {
-        width: calc(100% - 48px);
-        gap: 14px;
-    }
-
-    .navbar-search-panel {
-        right: 48px;
-    }
-}
-
-
-/* ---------------------------------------------------------
-   15.6 TABLET LANDSCAPE
+/* =========================================================
+   20. TABLET
    768px - 1023px
---------------------------------------------------------- */
+========================================================= */
 
 @media (min-width: 768px) and (max-width: 1023px) {
 
@@ -1074,17 +1015,13 @@
     .navbar-actions {
         gap: 7px;
     }
-
-    .navbar-search-panel {
-        right: 44px;
-    }
 }
 
 
-/* ---------------------------------------------------------
-   15.7 TABLET PORTRAIT
+/* =========================================================
+   21. SMALL TABLET
    600px - 767px
---------------------------------------------------------- */
+========================================================= */
 
 @media (min-width: 600px) and (max-width: 767px) {
 
@@ -1097,27 +1034,21 @@
         gap: 10px;
     }
 
-    .navbar-brand {
-        gap: 9px;
-    }
-
     .navbar-brand-logo {
         width: 40px;
         height: 40px;
     }
 
     .navbar-brand-name {
-        font-size: 1.25rem;
-        letter-spacing: 0.16em;
+        font-size: 1.2rem;
     }
 
     .navbar-brand-subtitle {
-        font-size: 0.58rem;
-        letter-spacing: 0.15em;
+        font-size: 0.56rem;
     }
 
     .navbar-actions {
-        gap: 8px;
+        gap: 7px;
     }
 
     .navbar-search-toggle,
@@ -1125,35 +1056,13 @@
         width: 38px;
         height: 38px;
     }
-
-    .navbar-mobile-toggle {
-        width: 39px;
-        height: 39px;
-    }
-
-    .navbar-navigation {
-        padding: 12px 20px 22px;
-        gap: 4px;
-    }
-
-    .navbar-link {
-        min-height: 46px;
-        padding-inline: 12px;
-        font-size: 0.92rem;
-    }
-
-    .navbar-search-panel {
-        top: calc(100% + 12px);
-        right: 0;
-        width: min(340px, calc(100vw - 34px));
-    }
 }
 
 
-/* ---------------------------------------------------------
-   15.8 LARGE MOBILE
+/* =========================================================
+   22. LARGE MOBILE
    400px - 599px
---------------------------------------------------------- */
+========================================================= */
 
 @media (min-width: 400px) and (max-width: 599px) {
 
@@ -1176,13 +1085,13 @@
     }
 
     .navbar-brand-name {
-        font-size: 1.08rem;
-        letter-spacing: 0.14em;
+        font-size: 1.05rem;
+        letter-spacing: 0.12em;
     }
 
     .navbar-brand-subtitle {
-        font-size: 0.49rem;
-        letter-spacing: 0.13em;
+        font-size: 0.48rem;
+        letter-spacing: 0.12em;
     }
 
     .navbar-actions {
@@ -1195,11 +1104,6 @@
         height: 36px;
     }
 
-    .navbar-search-toggle svg {
-        width: 18px;
-        height: 18px;
-    }
-
     .navbar-mobile-toggle {
         width: 36px;
         height: 36px;
@@ -1207,33 +1111,20 @@
 
     .navbar-navigation {
         padding: 12px 16px 22px;
-        gap: 4px;
-    }
-
-    .navbar-link {
-        min-height: 45px;
-        padding-inline: 12px;
-        font-size: 0.9rem;
-    }
-
-    .navbar-dropdown.is-open .navbar-dropdown-menu {
-        max-height: 620px;
-        padding: 7px 8px 10px;
     }
 
     .navbar-search-panel {
         top: calc(100% + 11px);
         right: 0;
         width: min(330px, calc(100vw - 28px));
-        padding: 10px;
     }
 }
 
 
-/* ---------------------------------------------------------
-   15.9 STANDARD MOBILE
+/* =========================================================
+   23. STANDARD MOBILE
    360px - 399px
---------------------------------------------------------- */
+========================================================= */
 
 @media (min-width: 360px) and (max-width: 399px) {
 
@@ -1256,13 +1147,13 @@
     }
 
     .navbar-brand-name {
-        font-size: 0.96rem;
-        letter-spacing: 0.12em;
+        font-size: 0.94rem;
+        letter-spacing: 0.10em;
     }
 
     .navbar-brand-subtitle {
-        font-size: 0.43rem;
-        letter-spacing: 0.11em;
+        font-size: 0.42rem;
+        letter-spacing: 0.10em;
     }
 
     .navbar-actions {
@@ -1275,11 +1166,6 @@
         height: 34px;
     }
 
-    .navbar-search-toggle svg {
-        width: 17px;
-        height: 17px;
-    }
-
     .navbar-mobile-toggle {
         width: 33px;
         height: 34px;
@@ -1287,37 +1173,19 @@
 
     .navbar-navigation {
         padding: 10px 12px 20px;
-        gap: 3px;
     }
 
     .navbar-link {
         min-height: 44px;
-        padding-inline: 10px;
         font-size: 0.87rem;
-    }
-
-    .navbar-dropdown-menu {
-        padding-inline: 7px;
-    }
-
-    .navbar-dropdown.is-open .navbar-dropdown-menu {
-        max-height: 600px;
-        padding: 6px 7px 9px;
-    }
-
-    .navbar-search-panel {
-        top: calc(100% + 10px);
-        right: 0;
-        width: min(315px, calc(100vw - 20px));
-        padding: 9px;
     }
 }
 
 
-/* ---------------------------------------------------------
-   15.10 SMALL MOBILE
+/* =========================================================
+   24. SMALL MOBILE
    Below 360px
---------------------------------------------------------- */
+========================================================= */
 
 @media (max-width: 359px) {
 
@@ -1345,13 +1213,13 @@
     }
 
     .navbar-brand-name {
-        font-size: 0.83rem;
-        letter-spacing: 0.1em;
+        font-size: 0.82rem;
+        letter-spacing: 0.08em;
     }
 
     .navbar-brand-subtitle {
-        font-size: 0.37rem;
-        letter-spacing: 0.09em;
+        font-size: 0.36rem;
+        letter-spacing: 0.08em;
     }
 
     .navbar-actions {
@@ -1362,11 +1230,6 @@
     .navbar-icon-button {
         width: 29px;
         height: 31px;
-    }
-
-    .navbar-search-toggle svg {
-        width: 16px;
-        height: 16px;
     }
 
     .navbar-mobile-toggle {
@@ -1380,74 +1243,38 @@
 
     .navbar-navigation {
         padding: 9px 10px 18px;
-        gap: 3px;
     }
 
     .navbar-link {
         min-height: 42px;
-        padding-inline: 9px;
         font-size: 0.83rem;
     }
 
-    .navbar-dropdown-menu {
-        padding-inline: 6px;
-    }
-
-    .navbar-dropdown.is-open .navbar-dropdown-menu {
-        max-height: 580px;
-        padding: 5px 6px 8px;
-    }
-
     .navbar-search-panel {
-        top: calc(100% + 8px);
         right: 0;
         width: calc(100vw - 14px);
-        padding: 8px;
-    }
-
-    .navbar-search-form input {
-        height: 40px;
-        padding-inline: 9px;
-        font-size: 0.8rem;
-    }
-
-    .navbar-search-form button {
-        width: 40px;
-        height: 40px;
     }
 }
 
 
-/* ---------------------------------------------------------
-   15.11 SHORT VIEWPORTS
-   Landscape phones and compact tablet windows
---------------------------------------------------------- */
+/* =========================================================
+   25. SHORT VIEWPORTS
+========================================================= */
 
 @media (max-height: 520px) and (max-width: 1199px) {
 
     .navbar-navigation {
         max-height: calc(100vh - var(--navbar-height));
         max-height: calc(100dvh - var(--navbar-height));
-
         overflow-x: hidden;
         overflow-y: auto;
-
-        overscroll-behavior: contain;
-    }
-
-    .navbar-navigation.is-open {
-        overflow-y: auto;
-    }
-
-    .navbar-dropdown-menu {
         overscroll-behavior: contain;
     }
 }
 
-
-/* ---------------------------------------------------------
-   15.12 TOUCH DEVICES
---------------------------------------------------------- */
+/* =========================================================
+   26. TOUCH DEVICES
+========================================================= */
 
 @media (hover: none) and (pointer: coarse) {
 
@@ -1466,11 +1293,9 @@
     }
 }
 
-
-/* ---------------------------------------------------------
-   15.13 HOVER-CAPABLE DEVICES
-   Desktop dropdown hover behaviour
---------------------------------------------------------- */
+/* =========================================================
+   27. DESKTOP HOVER
+========================================================= */
 
 @media (hover: hover) and (pointer: fine) and (min-width: 1200px) {
 
@@ -1483,14 +1308,10 @@
     }
 }
 
-
-/* ---------------------------------------------------------
-   15.14 REDUCED MOTION
-   Accessibility support
---------------------------------------------------------- */
-
+/* =========================================================
+   28. REDUCED MOTION
+========================================================= */
 @media (prefers-reduced-motion: reduce) {
-
     .navbar *,
     .navbar *::before,
     .navbar *::after {
