@@ -5,11 +5,8 @@
 .wave-hero {
   --wh-navy: #071b33;
   --wh-blue: #176bff;
-  --wh-blue-bright: #3685ff;
-  --wh-ice: #70b7ff;
   --wh-lime: #b7e36a;
   --wh-text: #111827;
-  --wh-muted: #64748b;
   position: relative;
   isolation: isolate;
   min-height: clamp(650px, 78vh, 920px);
@@ -267,6 +264,8 @@
 
 /* =========================================================
    07. IMAGE PRESENTATION
+   The image fills the frame with cover; no letterboxing.
+   Some edge cropping is intentional to avoid empty bands.
 ========================================================= */
 .wave-hero__visual {
   position: relative;
@@ -333,6 +332,7 @@
   object-fit: cover;
   object-position: center;
   border-radius: inherit;
+  max-width: none;
 }
 
 .wave-hero__visual--network img {
@@ -733,9 +733,9 @@
 
   .wave-hero__slide {
     grid-template-columns:
-      minmax(0, .84fr)
-      minmax(0, 1.16fr);
-    gap: clamp(38px, 3.2vw, 60px);
+      minmax(0, .80fr)
+      minmax(0, 1.20fr);
+    gap: clamp(32px, 2.8vw, 48px);
   }
 
   .wave-hero__copy {
@@ -751,7 +751,7 @@
   }
 
   .wave-hero__visual {
-    height: clamp(470px, 33vw, 610px);
+    height: clamp(500px, 35vw, 570px);
   }
 }
 
@@ -802,9 +802,9 @@
 
   .wave-hero__slide {
     grid-template-columns:
-      minmax(0, .9fr)
-      minmax(0, 1.1fr);
-    gap: clamp(65px, 3.8vw, 100px);
+      minmax(0, .86fr)
+      minmax(0, 1.14fr);
+    gap: clamp(56px, 3.4vw, 88px);
   }
 
   .wave-hero__copy {
@@ -852,7 +852,7 @@
   }
 
   .wave-hero__visual {
-    height: clamp(540px, 29vw, 720px);
+    height: clamp(580px, 30vw, 760px);
     border-radius: 18px;
   }
 
@@ -925,9 +925,9 @@
 
   .wave-hero__slide {
     grid-template-columns:
-      minmax(0, .95fr)
-      minmax(0, 1.05fr);
-    gap: clamp(90px, 4vw, 135px);
+      minmax(0, .88fr)
+      minmax(0, 1.12fr);
+    gap: clamp(80px, 3.6vw, 125px);
   }
 
   .wave-hero__copy {
@@ -986,7 +986,7 @@
   }
 
   .wave-hero__visual {
-    height: clamp(650px, 27vw, 850px);
+    height: clamp(700px, 28vw, 920px);
     border-radius: 22px;
     box-shadow: 0 42px 100px rgba(7, 27, 51, .22);
   }
@@ -1101,9 +1101,9 @@
 
   .wave-hero__slide {
     grid-template-columns:
-      minmax(0, .95fr)
-      minmax(0, 1.05fr);
-    gap: 150px;
+      minmax(0, .88fr)
+      minmax(0, 1.12fr);
+    gap: clamp(120px, 3.9vw, 170px);
   }
 
   .wave-hero__copy {
@@ -1120,7 +1120,7 @@
   }
 
   .wave-hero__visual {
-    height: 900px;
+    height: clamp(850px, 25vw, 1100px);
     border-radius: 26px;
   }
 
@@ -1447,4 +1447,30 @@
     position: relative;
     z-index: 4;
   }
+}
+
+/* Desktop and laptop alignment */
+@media (min-width: 901px) {
+
+    .wave-hero__slide {
+        align-items: start;
+    }
+
+    .wave-hero__visual {
+        align-self: start;
+        margin-top: 8px;
+    }
+}
+
+/* Tablet and smaller layouts */
+@media (max-width: 900px) {
+
+    .wave-hero__slide {
+        align-items: stretch;
+    }
+
+    .wave-hero__visual {
+        align-self: auto;
+        margin-top: 24px;
+    }
 }
