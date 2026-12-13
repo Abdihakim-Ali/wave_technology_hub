@@ -172,51 +172,113 @@ function initScrollReveal() {
     elements.forEach(element => observer.observe(element));
 }
 
-/* SERVICES EXPANSION */
-function initServicesExpansion() {
-    const cards = [...document.querySelectorAll(".service-card")];
-    if (!cards.length) return;
-    let activeCard = null;
+/* =====================================================
+   WAVE SERVICES
+   Interactive Category Tabs
+===================================================== */
 
-    function closeCard(card) {
-        if (!card) return;
-        card.classList.remove("is-open");
-        card.querySelector(".service-card-main")?.setAttribute("aria-expanded", "false");
-        card.querySelector(".service-card-details")?.setAttribute("aria-hidden", "true");
-        if (activeCard === card) activeCard = null;
+function initServicesTabs() {
+    const servicesSection = document.querySelector(".wave-services");
+    if (!servicesSection) return;
+    const tabs = Array.from(
+        servicesSection.querySelectorAll("[data-service-tab]")
+    );
+
+    const panels = Array.from(
+        servicesSection.querySelectorAll("[data-service-panel]")
+    );
+
+    if (!tabs.length || !panels.length) return;
+
+    /* =========================================
+       ACTIVATE A SERVICE CATEGORY
+    ========================================= */
+    function activateTab(selectedTab, moveFocus = false) {
+        const selectedCategory = selectedTab.dataset.serviceTab;
+        // Update every category button
+        tabs.forEach(tab => {
+            const isActive = tab === selectedTab;
+            tab.classList.toggle("is-active", isActive);
+            tab.setAttribute(
+                "aria-selected",
+                String(isActive)
+            );
+            tab.setAttribute(
+                "tabindex",
+                isActive ? "0" : "-1"
+            );
+        });
+
+        // Show the matching service panel
+        panels.forEach(panel => {
+            const isActive =
+                panel.dataset.servicePanel === selectedCategory;
+
+            panel.hidden = !isActive;
+            panel.classList.toggle("is-active", isActive);
+        });
+
+        // Optional keyboard focus
+        if (moveFocus) {
+            selectedTab.focus();
+        }
     }
 
-    function openCard(card) {
-        const trigger = card.querySelector(".service-card-main");
-        const details = card.querySelector(".service-card-details");
-        if (!trigger || !details) return;
-        cards.forEach(other => { if (other !== card) closeCard(other); });
-        card.classList.add("is-open");
-        trigger.setAttribute("aria-expanded", "true");
-        details.setAttribute("aria-hidden", "false");
-        activeCard = card;
-        window.setTimeout(() => {
-            const top = card.getBoundingClientRect().top + window.scrollY - 100;
-            window.scrollTo({ top, behavior: "smooth" });
-        }, 180);
-    }
+    /* =========================================
+       CLICK INTERACTION
+    ========================================= */
 
-    cards.forEach(card => {
-        const trigger = card.querySelector(".service-card-main");
-        if (!trigger) return;
-        trigger.addEventListener("click", () => card.classList.contains("is-open") ? closeCard(card) : openCard(card));
+    tabs.forEach(tab => {
+        tab.addEventListener("click", () => {
+            activateTab(tab);
+        });
     });
 
-    document.addEventListener("keydown", event => {
-        if (event.key === "Escape" && activeCard) closeCard(activeCard);
+    /* =========================================
+       KEYBOARD NAVIGATION
+    ========================================= */
+
+    tabs.forEach((tab, index) => {
+        tab.addEventListener("keydown", event => {
+            let nextIndex = index;
+            switch (event.key) {
+                case "ArrowRight":
+                    nextIndex = (index + 1) % tabs.length;
+                    break;
+                case "ArrowLeft":
+                    nextIndex = (index - 1 + tabs.length) % tabs.length;
+                    break;
+                case "Home":
+                    nextIndex = 0;
+                    break;
+                case "End":
+                    nextIndex = tabs.length - 1;
+                    break;
+                default:
+                    return;
+            }
+
+            event.preventDefault();
+            activateTab(tabs[nextIndex], true);
+        });
+
     });
+
+    /* =========================================
+       INITIAL STATE
+    ========================================= */
+    const initialTab =
+        tabs.find(tab => tab.getAttribute("aria-selected") === "true")
+        || tabs[0];
+    activateTab(initialTab);
+
 }
 
 /* INITIALIZE AFTER SECTION HTML HAS BEEN INSERTED */
 initNavbarSearch();
 initHeroSlider();
 initScrollReveal();
-initServicesExpansion();
+initServicesTabs();
 initProducts();
 initTraining();
 initWhyChooseWave();
