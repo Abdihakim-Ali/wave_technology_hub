@@ -2,7 +2,6 @@
    WAVE TECHNOLOGY HUB
    SERVICES SECTION
 ===================================================== */
-
 .wave-services {
     --ws-blue: #0866ed;
     --ws-blue-light: #2d8bff;
@@ -15,10 +14,10 @@
     --ws-soft: #eaf2ff;
     --ws-border: #dce8fa;
     position: relative;
-    width: 100%;
-    padding: 85px 0 55px;
-    overflow: hidden;
     isolation: isolate;
+    width: 100%;
+    padding: 55px 0 55px;
+    overflow: hidden;
     color: var(--ws-text);
     background: var(--ws-bg);
 }
@@ -42,10 +41,6 @@
 /* =====================================================
    SECTION DECORATIVE DIAGONAL LINES
 ===================================================== */
-.wave-services {
-    position: relative;
-    isolation: isolate;
-}
 
 .wave-services::before,
 .wave-services::after {
@@ -65,7 +60,6 @@
     transform: rotate(-48deg);
 }
 
-/* Upper-right diagonal accent */
 .wave-services::before {
     top: 135px;
     right: -115px;
@@ -74,7 +68,6 @@
         0 18px 0 rgba(45, 139, 255, 0.10);
 }
 
-/* Lower-left diagonal accent */
 .wave-services::after {
     bottom: 125px;
     left: -145px;
@@ -83,7 +76,6 @@
         0 18px 0 rgba(45, 139, 255, 0.10);
 }
 
-/* Dark theme */
 [data-theme="dark"] .wave-services::before,
 [data-theme="dark"] .wave-services::after {
     background: linear-gradient(
@@ -93,31 +85,9 @@
         rgba(75, 190, 255, 0.22),
         transparent
     );
-}
-
-[data-theme="dark"] .wave-services::before {
     box-shadow:
         0 9px 0 rgba(35, 145, 255, 0.24),
         0 18px 0 rgba(75, 190, 255, 0.12);
-}
-
-[data-theme="dark"] .wave-services::after {
-    box-shadow:
-        0 9px 0 rgba(35, 145, 255, 0.24),
-        0 18px 0 rgba(75, 190, 255, 0.12);
-}
-
-/* Mobile positioning */
-
-@media (max-width: 520px) {
-    .wave-services::before {
-        top: 100px;
-        right: -230px;
-    }
-    .wave-services::after {
-        bottom: 80px;
-        left: -250px;
-    }
 }
 
 /* =====================================================
@@ -130,11 +100,23 @@
 }
 
 /* =====================================================
-   INTRODUCTION
+   INTRODUCTION HEADER
 ===================================================== */
 .wave-services-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    align-items: center;
+    width: 100%;
+    max-width: none;
+    gap: clamp(35px, 4vw, 75px);
+    margin: 0 0 42px;
+}
+
+.wave-services-intro {
+    position: relative;
+    z-index: 2;
+    min-width: 0;
     max-width: 900px;
-    margin-bottom: 42px;
 }
 
 .wave-services-eyebrow {
@@ -154,14 +136,16 @@
     background: rgba(0, 126, 255, 0.16);
 }
 
-/* TWO-LINE HEADING */
+/* Main heading */
 .wave-services-title {
     display: block;
+    width: 100%;
+    max-width: 900px;
     margin: 0;
     color: var(--ws-heading);
-    font-size: clamp(2.5rem, 4.2vw, 3.8rem);
+    font-size: clamp(3rem, 4.3vw, 5.2rem);
     font-weight: 850;
-    line-height: 1.08;
+    line-height: 1.06;
     letter-spacing: -0.045em;
 }
 
@@ -175,54 +159,95 @@
     color: var(--ws-blue);
 }
 
+.wave-title-line {
+    display: block;
+    white-space: normal;
+}
+
+/* Description */
 .wave-services-description {
-    max-width: 680px;
-    margin: 17px 0 0;
+    max-width: 700px;
+    margin: 20px 0 0;
     color: var(--ws-text);
     font-size: 1rem;
     line-height: 1.7;
 }
-.wave-services-header {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
-    align-items: center;
-    gap: 30px;
-    width: 100%;
-    max-width: 100%;
-    margin-bottom: 42px;
-}
 
-.wave-services-intro {
-    min-width: 0;
-    max-width: 700px;
-}
-
-.wave-services-title {
-    max-width: 700px;
-    width: 100%;
-}
-
+/* =====================================================
+   RIGHT LAPTOP VISUAL
+===================================================== */
 .wave-business-visual {
+    position: relative;
+    isolation: isolate;
     display: flex;
     align-items: center;
-    justify-content: flex-end;
+    justify-content: center;
     width: 100%;
     min-width: 0;
-    overflow: hidden;
+    min-height: 340px;
 }
 
 .wave-business-visual img {
+    position: relative;
+    z-index: 2;
     display: block;
     width: 100%;
-    max-width: 680px;
+    max-width: 850px;
     height: auto;
     object-fit: contain;
-    object-position: right center;
+    object-position: center;
 }
 
-.wave-title-line {
-    display: block;
-    white-space: normal;
+/* =====================================================
+   LAPTOP DIAGONAL TECHNOLOGY ACCENTS
+===================================================== */
+
+.wave-business-visual::before,
+.wave-business-visual::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+    width: 125%;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(8, 102, 237, 0.45),
+        rgba(45, 139, 255, 0.12),
+        transparent
+    );
+    transform: rotate(-35deg);
+}
+
+.wave-business-visual::before {
+    top: 23%;
+    right: -12%;
+    box-shadow:
+        0 12px 0 rgba(8, 102, 237, 0.17),
+        0 24px 0 rgba(8, 102, 237, 0.09);
+}
+
+.wave-business-visual::after {
+    bottom: 23%;
+    left: -12%;
+    box-shadow:
+        0 12px 0 rgba(8, 102, 237, 0.17),
+        0 24px 0 rgba(8, 102, 237, 0.09);
+}
+
+[data-theme="dark"] .wave-business-visual::before,
+[data-theme="dark"] .wave-business-visual::after {
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(35, 145, 255, 0.6),
+        rgba(75, 190, 255, 0.15),
+        transparent
+    );
+    box-shadow:
+        0 12px 0 rgba(35, 145, 255, 0.2),
+        0 24px 0 rgba(75, 190, 255, 0.1);
 }
 
 /* =====================================================
@@ -340,9 +365,7 @@
     display: none;
 }
 
-/* Panel entrance animation */
 @keyframes wsPanelEnter {
-
     from {
         opacity: 0;
         transform: translateY(12px);
@@ -352,7 +375,6 @@
         opacity: 1;
         transform: translateY(0);
     }
-
 }
 
 /* =====================================================
@@ -458,6 +480,7 @@
 /* =====================================================
    EXPLORE SOLUTIONS
 ===================================================== */
+
 .wave-services-link {
     display: inline-flex;
     align-items: center;
@@ -475,53 +498,6 @@
 
 .wave-services-link span {
     font-size: 1.2rem;
-}
-
-/* =====================================================
-   BENEFITS STRIP
-===================================================== */
-.wave-services-values {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    align-items: center;
-    margin-top: 17px;
-    padding: 19px 15px;
-    border-radius: 17px;
-    background: #e2edff;
-}
-
-[data-theme="dark"] .wave-services-values {
-    background: #102b50;
-}
-
-.wave-services-value {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 13px;
-    min-height: 36px;
-    padding: 0 12px;
-}
-
-.wave-services-value:not(:last-child) {
-    border-right: 2px solid var(--ws-blue);
-}
-
-.wave-services-value svg {
-    width: 34px;
-    height: 34px;
-    flex-shrink: 0;
-    fill: none;
-    stroke: var(--ws-navy);
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-.wave-services-value span {
-    color: var(--ws-heading);
-    font-size: 0.88rem;
-    font-weight: 750;
 }
 
 /* =====================================================
@@ -584,7 +560,6 @@
 /* =====================================================
    GET A QUOTE
 ===================================================== */
-
 .wave-services-quote-btn {
     grid-column: 1 / -1;
     justify-self: center;
@@ -622,25 +597,80 @@
 }
 
 /* =====================================================
-   RESPONSIVE DESIGN
-   01. DESKTOP FOUNDATION
-   1200px AND ABOVE
+   BENEFITS STRIP
+===================================================== */
+
+.wave-services-values {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: center;
+    margin-top: 17px;
+    padding: 19px 15px;
+    border-radius: 17px;
+    background: #e2edff;
+}
+
+[data-theme="dark"] .wave-services-values {
+    background: #102b50;
+}
+
+.wave-services-value {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    min-height: 36px;
+    padding: 0 12px;
+}
+
+.wave-services-value:not(:last-child) {
+    border-right: 2px solid var(--ws-blue);
+}
+
+.wave-services-value svg {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: var(--ws-navy);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.wave-services-value span {
+    color: var(--ws-heading);
+
+    font-size: 0.88rem;
+    font-weight: 750;
+}
+
+/* =====================================================
+   LARGE DESKTOP
+   1200px - 1799px
 ===================================================== */
 
 @media (min-width: 1200px) {
 
     .wave-services-container {
         width: min(calc(100% - 80px), 1700px);
-        margin-inline: auto;
     }
 
     .wave-services {
-        padding: clamp(85px, 5vw, 110px) 0 65px;
+        padding: 60px 0 65px;
     }
 
     .wave-services-header {
-        max-width: 900px;
         margin-bottom: 42px;
+        gap: clamp(35px, 4vw, 75px);
+    }
+
+    .wave-services-title {
+        font-size: clamp(3.4rem, 4.2vw, 5.2rem);
+    }
+
+    .wave-business-visual img {
+        max-width: 900px;
     }
 
     .wave-services-tabs {
@@ -656,14 +686,10 @@
         gap: clamp(28px, 2vw, 36px);
         padding: clamp(30px, 2vw, 38px);
     }
-
-    /* .wave-services-panel-image {
-        height: clamp(260px, 16vw, 310px);
-    } */
 }
 
 /* =====================================================
-   02. LARGE DESKTOPS
+   LARGE DESKTOPS
    1600px - 1799px
 ===================================================== */
 
@@ -678,16 +704,13 @@
             minmax(0, .9fr)
             minmax(0, 1.45fr)
             minmax(250px, .8fr);
+
         gap: 32px;
     }
-
-    /* .wave-services-panel-image {
-        height: 290px;
-    } */
 }
 
 /* =====================================================
-   03. QHD DESKTOPS
+   QHD DESKTOPS
    1800px - 2559px
 ===================================================== */
 
@@ -698,12 +721,12 @@
     }
 
     .wave-services {
-        padding: clamp(100px, 5vw, 125px) 0 80px;
+        padding: 75px 0 80px;
     }
 
     .wave-services-header {
-        max-width: 1050px;
         margin-bottom: 50px;
+        gap: clamp(45px, 4vw, 90px);
     }
 
     .wave-services-eyebrow {
@@ -712,13 +735,17 @@
     }
 
     .wave-services-title {
-        font-size: clamp(3.8rem, 3.2vw, 5rem);
+        font-size: clamp(4.2rem, 3.5vw, 5.6rem);
     }
 
     .wave-services-description {
         max-width: 800px;
         font-size: 1.12rem;
         line-height: 1.8;
+    }
+
+    .wave-business-visual img {
+        max-width: 1050px;
     }
 
     .wave-services-tabs {
@@ -749,7 +776,6 @@
     }
 
     .wave-services-panel-image {
-        /* height: clamp(300px, 14vw, 370px); */
         border-radius: 18px;
     }
 
@@ -804,7 +830,7 @@
 }
 
 /* =====================================================
-   04. 4K AND ULTRA-HIGH-RESOLUTION
+   4K AND ULTRA-HIGH-RESOLUTION
    2560px - 3839px
 ===================================================== */
 
@@ -815,12 +841,12 @@
     }
 
     .wave-services {
-        padding: 145px 0 100px;
+        padding: 90px 0 100px;
     }
 
     .wave-services-header {
-        max-width: 1250px;
         margin-bottom: 60px;
+        gap: clamp(60px, 4vw, 110px);
     }
 
     .wave-services-eyebrow {
@@ -829,13 +855,17 @@
     }
 
     .wave-services-title {
-        font-size: clamp(5rem, 3vw, 6.5rem);
+        font-size: clamp(5.2rem, 3.2vw, 7rem);
     }
 
     .wave-services-description {
         max-width: 950px;
         font-size: 1.35rem;
         line-height: 1.85;
+    }
+
+    .wave-business-visual img {
+        max-width: 1250px;
     }
 
     .wave-services-tabs {
@@ -867,7 +897,6 @@
     }
 
     .wave-services-panel-image {
-        /* height: clamp(360px, 13vw, 460px); */
         border-radius: 20px;
     }
 
@@ -947,9 +976,8 @@
     }
 }
 
-
 /* =====================================================
-   05. EXTREME LARGE DISPLAYS
+   EXTREME LARGE DISPLAYS
    3840px AND ABOVE
 ===================================================== */
 
@@ -960,21 +988,25 @@
     }
 
     .wave-services {
-        padding: 175px 0 120px;
+        padding: 105px 0 120px;
     }
 
     .wave-services-header {
-        max-width: 1400px;
         margin-bottom: 70px;
+        gap: 120px;
     }
 
     .wave-services-title {
-        font-size: 7rem;
+        font-size: 7.5rem;
     }
 
     .wave-services-description {
         max-width: 1100px;
         font-size: 1.55rem;
+    }
+
+    .wave-business-visual img {
+        max-width: 1450px;
     }
 
     .wave-services-tabs {
@@ -1005,7 +1037,6 @@
     }
 
     .wave-services-panel-image {
-        /* height: 480px; */
         border-radius: 22px;
     }
 
@@ -1050,18 +1081,35 @@
 }
 
 /* =====================================================
-   06. TABLETS AND SMALLER LAPTOPS
+   TABLETS AND SMALLER LAPTOPS
    901px - 1100px
 ===================================================== */
 
 @media (min-width: 901px) and (max-width: 1100px) {
 
     .wave-services {
-        padding: 85px 0 55px;
+        padding: 65px 0 55px;
     }
 
     .wave-services-container {
         width: calc(100% - 70px);
+    }
+
+    .wave-services-header {
+        grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+        gap: 25px;
+    }
+
+    .wave-services-title {
+        font-size: clamp(2.7rem, 4vw, 3.7rem);
+    }
+
+    .wave-business-visual {
+        min-height: 260px;
+    }
+
+    .wave-business-visual img {
+        max-width: 100%;
     }
 
     .wave-services-tabs {
@@ -1072,17 +1120,16 @@
         grid-template-columns:
             minmax(0, .9fr)
             minmax(0, 1.1fr);
+
         gap: 25px;
         padding: 28px;
     }
 
-    /* .wave-services-panel-image {
-        height: 250px;
-    } */
-
     .wave-services-panel-aside {
         grid-column: 1 / -1;
+
         padding: 22px 0 0;
+
         border-left: 0;
         border-top: 1px solid var(--ws-border);
     }
@@ -1092,16 +1139,15 @@
     }
 }
 
-
 /* =====================================================
-   07. TABLET PORTRAIT
+   TABLET PORTRAIT
    761px - 900px
 ===================================================== */
 
 @media (min-width: 761px) and (max-width: 900px) {
 
     .wave-services {
-        padding: 80px 0 55px;
+        padding: 65px 0 55px;
     }
 
     .wave-services-container {
@@ -1109,11 +1155,21 @@
     }
 
     .wave-services-header {
+        grid-template-columns: 1fr;
+        gap: 20px;
         margin-bottom: 35px;
     }
 
     .wave-services-title {
         font-size: clamp(3rem, 6vw, 4rem);
+    }
+
+    .wave-business-visual {
+        min-height: 0;
+    }
+
+    .wave-business-visual img {
+        max-width: 650px;
     }
 
     .wave-services-tabs {
@@ -1132,13 +1188,11 @@
         padding: 28px;
     }
 
-    /* .wave-services-panel-image {
-        height: clamp(280px, 40vw, 360px);
-    } */
-
     .wave-services-panel-aside {
         grid-column: auto;
+
         padding: 22px 0 0;
+
         border-left: 0;
         border-top: 1px solid var(--ws-border);
     }
@@ -1154,14 +1208,14 @@
 }
 
 /* =====================================================
-   08. MOBILE AND SMALL TABLETS
+   MOBILE AND SMALL TABLETS
    421px - 760px
 ===================================================== */
 
 @media (max-width: 760px) {
 
     .wave-services {
-        padding: 75px 0 45px;
+        padding: 55px 0 45px;
     }
 
     .wave-services-container {
@@ -1169,11 +1223,21 @@
     }
 
     .wave-services-header {
+        grid-template-columns: 1fr;
+        gap: 20px;
         margin-bottom: 30px;
     }
 
     .wave-services-title {
         font-size: clamp(2.6rem, 8vw, 3.8rem);
+    }
+
+    .wave-business-visual {
+        min-height: 0;
+    }
+
+    .wave-business-visual img {
+        max-width: 100%;
     }
 
     .wave-services-description {
@@ -1207,13 +1271,10 @@
     .wave-services-panel {
         grid-template-columns: 1fr;
         gap: 22px;
+
         padding: 22px;
         border-radius: 17px;
     }
-
-    /* .wave-services-panel-image {
-        height: clamp(240px, 58vw, 360px);
-    } */
 
     .wave-services-panel-content h3 {
         font-size: 1.7rem;
@@ -1225,8 +1286,11 @@
 
     .wave-services-panel-aside {
         grid-column: auto;
+
         grid-template-columns: repeat(3, minmax(0, 1fr));
+
         padding: 20px 0 0;
+
         border-left: 0;
         border-top: 1px solid var(--ws-border);
     }
@@ -1260,16 +1324,15 @@
     }
 }
 
-
 /* =====================================================
-   09. SMALL MOBILE PHONES
+   SMALL MOBILE PHONES
    420px AND BELOW
 ===================================================== */
 
 @media (max-width: 420px) {
 
     .wave-services {
-        padding: 65px 0 40px;
+        padding: 45px 0 40px;
     }
 
     .wave-services-container {
@@ -1302,10 +1365,6 @@
         padding: 18px;
         border-radius: 15px;
     }
-
-    /* .wave-services-panel-image {
-        height: 230px;
-    } */
 
     .wave-services-panel-content h3 {
         font-size: 1.5rem;
@@ -1349,26 +1408,19 @@
     }
 }
 
-
 /* =====================================================
-   10. LANDSCAPE MOBILE
-   MAXIMUM 900px
+   LANDSCAPE MOBILE
 ===================================================== */
 
 @media (max-width: 900px) and (orientation: landscape) {
 
     .wave-services {
-        padding-top: 75px;
+        padding-top: 55px;
     }
-
-    /* .wave-services-panel-image {
-        max-height: 320px;
-    } */
 }
 
-
 /* =====================================================
-   11. ACCESSIBILITY / REDUCED MOTION
+   ACCESSIBILITY / REDUCED MOTION
 ===================================================== */
 
 @media (prefers-reduced-motion: reduce) {
