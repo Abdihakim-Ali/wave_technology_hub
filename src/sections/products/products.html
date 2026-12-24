@@ -1,79 +1,437 @@
-<!-- ==========================================
-     WAVE TECHNOLOGY HUB
-     PRODUCTS SECTION
-=========================================== -->
-
 <section class="products" id="products">
-    <!-- BACKGROUND -->
-    <div class="products-background" aria-hidden="true">
-        <div class="products-grid-bg"></div>
-        <div class="products-glow products-glow-one"></div>
-        <div class="products-glow products-glow-two"></div>
-    </div>
-    <div class="products-container container">
-<!---------------------------- SECTION HEADING -------------------------->
-        <header class="products-header reveal">
-            <span class="products-overline">
-                <span class="products-live-dot"></span>
-                OUR PRODUCTS
-            </span>
-            <h2 class="products-title">
-                Find Your Next
-                <span>Upgrade.</span>
-            </h2>
-            <p class="products-description">
-                Computers, laptops, accessories, and power solutions
-                for work, study, business, and gaming.
-            </p>
-        </header>
-<!------------------------- FEATURED PRODUCTS SHOWCASE ------------------->
-        <div class="products-showcase reveal">
-            <!-- SHOWCASE CONTENT -->
-            <div class="showcase-content">
-                <span class="showcase-kicker">
-                    TECHNOLOGY, REIMAGINED
-                </span>
-                <h3 class="showcase-title">
-                    Your next
-                    <span>upgrade</span>
-                    starts here.
-                </h3>
-                <p class="showcase-description">
-                    From powerful computers and everyday essentials
-                    to gaming gear and reliable power solutions,
-                    discover technology that works as hard as you do.
+
+    <!-- LEFT BOTTOM CORNER -->
+<svg class="products-corner products-corner-left"
+     viewBox="0 0 190 206"
+     xmlns="http://www.w3.org/2000/svg"
+     aria-hidden="true"
+     focusable="false">
+
+    <!-- Navy outer layer -->
+    <path fill="#071c54"
+          d="M0 0
+             C34 34 82 112 190 206
+             L0 206 Z"/>
+
+    <!-- Royal blue middle layer -->
+    <path fill="#0866ed"
+          d="M0 24
+             C39 58 92 137 170 206
+             L190 206
+             C99 133 45 55 0 0 Z"/>
+
+    <!-- Light blue inner layer -->
+    <path fill="#2d8bff"
+          d="M0 46
+             C31 72 80 145 150 206
+             L170 206
+             C92 137 39 58 0 24 Z"/>
+
+</svg>
+
+<!-- RIGHT BOTTOM CORNER -->
+<svg class="products-corner products-corner-right"
+     viewBox="0 0 190 206"
+     xmlns="http://www.w3.org/2000/svg"
+     aria-hidden="true"
+     focusable="false">
+
+    <!-- Royal blue outer layer -->
+    <path fill="#0866ed"
+          d="M0 0
+             C34 34 82 112 190 206
+             L0 206 Z"/>
+
+    <!-- Medium blue middle layer -->
+    <path fill="#1684f5"
+          d="M0 24
+             C39 58 92 137 170 206
+             L190 206
+             C99 133 45 55 0 0 Z"/>
+
+    <!-- Light blue inner layer -->
+    <path fill="#65c2ff"
+          d="M0 46
+             C31 72 80 145 150 206
+             L170 206
+             C92 137 39 58 0 24 Z"/>
+
+</svg>
+
+<!-- ====================================== MAIN PRODUCTS CONTAINER ======================================= -->
+
+    <div class="products-container">
+        <!-- ==================================
+             SECTION HEADER
+        =================================== -->
+
+        <div class="products-header reveal">
+            <div class="products-header-background"></div>
+            <div class="products-heading">
+                <div class="products-eyebrow">
+                    <span class="products-live-dot"></span>
+                    OUR PRODUCTS
+                </div>
+
+                <h2 class="products-title">
+                    Find Your Next
+                    <span>Upgrade.</span>
+                </h2>
+                <p class="products-description">
+                    Get the best hardware and accessories to power your work, study and business.
                 </p>
-                <a href="/products.html" class="showcase-button">
-                    <span>Explore Our Products</span>
-                    <span class="showcase-button-icon" aria-hidden="true">↗</span>
-                </a>
-                <div class="showcase-note">
-                    <span class="showcase-note-dot"></span>
-                    <span class="showcase-note-text">
-                        COMPUTING
-                        <span>·</span>
-                        ACCESSORIES
-                        <span>·</span>
-                        POWER SOLUTIONS
-                    </span>
+                <div class="products-heading-line"></div>
+            </div>
+
+            <div class="products-header-message">
+                <p>Quality Products.<br>Better Performance.</p>
+                <span></span>
+            </div>
+        </div>
+
+<!-- ================================== PRODUCT CATEGORY GRID =================================== -->
+
+        <div class="products-grid">
+
+        <!----- CATEGORY 01: NETWORKING ------->
+            <article class="product-card reveal" id="networking">
+                <div class="product-image">
+                    <img src="./images/products/networking.webp" alt="Networking and connectivity equipment" loading="lazy">
+                    <span class="product-number">01</span>
+                </div>
+                <div class="product-content">
+                    <div class="product-heading">
+                        <span class="product-icon">
+                            <svg viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <rect x="3" y="4" width="18" height="6" rx="2"
+                                    stroke="currentColor" stroke-width="1.7"/>
+                                <rect x="3" y="14" width="18" height="6" rx="2"
+                                    stroke="currentColor" stroke-width="1.7"/>
+                                <path d="M7 7H7.01M11 7H11.01M7 17H7.01M11 17H11.01"
+                                    stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round"/>
+                            </svg>
+                        </span>
+
+                        <h3>Networking &amp; Connectivity</h3>
+                    </div>
+                    <p>
+                        Switches, routers, wireless access points, network
+                        cabling and connectivity solutions for reliable
+                        business and home networks.
+                    </p>
+                    <a href="/products.html#networking" class="product-button">
+                        <span>Explore More</span>
+                        <svg viewBox="0 0 24 24" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M5 12H19M12 5L19 12L12 19"
+                                stroke="currentColor" stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                </div>
+            </article>
+
+        <!--------- CATEGORY 02: COMPUTING ---------->
+
+            <article class="product-card reveal" id="computing">
+                <div class="product-image">
+                    <img src="./images/products/computers.webp" alt="Desktop computers, laptops and monitors" loading="lazy">
+                    <span class="product-number">02</span>
+                </div>
+                <div class="product-content">
+                    <div class="product-heading">
+                        <span class="product-icon">
+                            <svg viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <rect x="3" y="3" width="18" height="14"
+                                    rx="2" stroke="currentColor"
+                                    stroke-width="1.7"/>
+                                <path d="M8 21H16M12 17V21"
+                                    stroke="currentColor" stroke-width="1.7"
+                                    stroke-linecap="round"/>
+                            </svg>
+                        </span>
+                        <h3>Computing Solutions</h3>
+                    </div>
+                    <p>
+                        Laptops, desktops, workstations and monitors designed
+                        to support productivity, business operations and
+                        everyday computing.
+                    </p>
+                    <a href="/products.html#computing" class="product-button">
+                        <span>Explore More</span>
+                        <svg viewBox="0 0 24 24" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M5 12H19M12 5L19 12L12 19"
+                                stroke="currentColor" stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                </div>
+            </article>
+
+        <!--------------- CATEGORY 03: STORAGE ------------------->
+            <article class="product-card reveal" id="storage">
+                <div class="product-image">
+                    <img src="./images/products/storage.webp" alt="Internal and external data storage devices" loading="lazy">
+                    <span class="product-number">03</span>
+                </div>
+                <div class="product-content">
+                    <div class="product-heading">
+                        <span class="product-icon">
+                            <svg viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <rect x="3" y="3" width="18" height="18"
+                                    rx="3" stroke="currentColor"
+                                    stroke-width="1.7"/>
+                                <circle cx="12" cy="12" r="5"
+                                    stroke="currentColor" stroke-width="1.7"/>
+                                <circle cx="12" cy="12" r="1"
+                                    fill="currentColor"/>
+                            </svg>
+                        </span>
+                        <h3>Storage Solutions</h3>
+                    </div>
+                    <p>
+                        Internal drives, SSDs, external storage and data
+                        storage devices for dependable storage, access
+                        and management of your information.
+                    </p>
+                    <a href="/products.html#storage" class="product-button">
+                        <span>Explore More</span>
+                        <svg viewBox="0 0 24 24" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M5 12H19M12 5L19 12L12 19"
+                                stroke="currentColor" stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                </div>
+            </article>
+
+        <!----------------- CATEGORY 04: POWER & INFRASTRUCTURE ----------------->
+
+            <article class="product-card reveal" id="power-protection">
+                <div class="product-image">
+                    <img src="./images/products/power-infra.webp" alt="UPS systems, racks and power infrastructure" loading="lazy">
+                    <span class="product-number">04</span>
+                </div>
+                <div class="product-content">
+                    <div class="product-heading">
+                        <span class="product-icon">
+                            <svg viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M13 2L5 13H11L10 22L19 10H13L13 2Z"
+                                    stroke="currentColor"
+                                    stroke-width="1.7"
+                                    stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                        <h3>Power &amp; Infrastructure</h3>
+                    </div>
+                    <p>
+                        UPS systems, power distribution units, server racks,
+                        cabinets and essential infrastructure for reliable
+                        IT operations.
+                    </p>
+                    <a href="/products.html#power-protection" class="product-button">
+                        <span>Explore More</span>
+                        <svg viewBox="0 0 24 24" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M5 12H19M12 5L19 12L12 19"
+                                stroke="currentColor" stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                </div>
+            </article>
+
+        <!----------------- CATEGORY 05: COMMUNICATION --------------->
+
+            <article class="product-card reveal" id="communication">
+                <div class="product-image">
+                    <img src="./images/products/communication.png" alt="Communication and collaboration equipment" loading="lazy">
+                    <span class="product-number">05</span>
+                </div>
+                <div class="product-content">
+                    <div class="product-heading">
+                        <span class="product-icon">
+                            <svg viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M4 13V11C4 6.58 7.58 3 12 3C16.42 3 20 6.58 20 11V13"
+                                    stroke="currentColor" stroke-width="1.7"
+                                    stroke-linecap="round"/>
+                                <rect x="3" y="11" width="4" height="7"
+                                    rx="2" stroke="currentColor"
+                                    stroke-width="1.7"/>
+                                <rect x="17" y="11" width="4" height="7"
+                                    rx="2" stroke="currentColor"
+                                    stroke-width="1.7"/>
+                                <path d="M20 18C20 20 18 21 15 21H13"
+                                    stroke="currentColor" stroke-width="1.7"
+                                    stroke-linecap="round"/>
+                            </svg>
+                        </span>
+                        <h3>Communication &amp; Collaboration</h3>
+                    </div>
+                    <p>
+                        Headsets, webcams, speakers and conferencing
+                        equipment that keep teams connected and
+                        collaboration running smoothly.
+                    </p>
+                    <a href="/products.html#communication" class="product-button">
+                        <span>Explore More</span>
+                        <svg viewBox="0 0 24 24" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M5 12H19M12 5L19 12L12 19"
+                                stroke="currentColor" stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                </div>
+            </article>
+
+
+        <!---------------- CATEGORY 06: ACCESSORIES ---------------->
+
+            <article class="product-card reveal" id="accessories">
+                <div class="product-image">
+                    <img src="./images/products/accessories.png" alt="Computer accessories and IT peripherals" loading="lazy">
+                    <span class="product-number">06</span>
+                </div>
+                <div class="product-content">
+                    <div class="product-heading">
+                        <span class="product-icon">
+                            <svg viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <rect x="3" y="7" width="18" height="13"
+                                    rx="2" stroke="currentColor"
+                                    stroke-width="1.7"/>
+                                <path d="M7 11H7.01M10 11H10.01M13 11H13.01M16 11H16.01M8 15H16"
+                                    stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round"/>
+                                <path d="M8 4H16"
+                                    stroke="currentColor" stroke-width="1.7"
+                                    stroke-linecap="round"/>
+                            </svg>
+                        </span>
+                        <h3>IT Accessories &amp; Peripherals</h3>
+                    </div>
+                    <p>
+                        Keyboards, mice, stands, adapters, antivirus and
+                        essential peripherals to complete and enhance
+                        your technology setup.
+                    </p>
+                    <a href="/products.html#accessories" class="product-button">
+                        <span>Explore More</span>
+                        <svg viewBox="0 0 24 24" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M5 12H19M12 5L19 12L12 19"
+                                stroke="currentColor" stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                </div>
+            </article>
+        </div>
+
+<!-- ==================================  TRUST STRIP  =================================== -->
+
+        <div class="products-trust-strip reveal">
+         <!------ TRUST ITEM 01 ------>
+
+            <div class="trust-item">
+                <div class="trust-icon">
+                    <svg viewBox="0 0 24 24" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L20 5V11C20 16 16.5 20 12 22C7.5 20 4 16 4 11V5L12 2Z"
+                            stroke="currentColor" stroke-width="1.7"
+                            stroke-linejoin="round"/>
+                        <path d="M8 12L10.5 14.5L16 9"
+                            stroke="currentColor" stroke-width="1.7"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="trust-text">
+                    <h4>Genuine Products</h4>
+                    <p>100% Authentic</p>
                 </div>
             </div>
-<!-------------------------- SHOWCASE VISUAL -------------------->
-            <div class="showcase-visual">
-                <div class="showcase-visual-glow"></div>
-                <div class="showcase-image-frame">
-                    <img
-                        src="./images/products/desktops.jpg"
-                        alt="Desktop computers and technology products at Wave Technology Hub"
-                        loading="lazy"
-                    >
+
+        <!-------- TRUST ITEM 02 --------->
+
+            <div class="trust-item">
+                <div class="trust-icon">
+                    <svg viewBox="0 0 24 24" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="12" cy="12" r="9"
+                            stroke="currentColor" stroke-width="1.7"/>
+                        <path d="M12 7V12L15 14"
+                            stroke="currentColor" stroke-width="1.7"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"/>
+                        <path d="M8 3L5 5M16 3L19 5"
+                            stroke="currentColor" stroke-width="1.7"
+                            stroke-linecap="round"/>
+                    </svg>
                 </div>
-                <div class="showcase-image-label">
-                    <span class="showcase-label-dot"></span>
-                    TECHNOLOGY. SIMPLIFIED.
+                <div class="trust-text">
+                    <h4>Expert Support</h4>
+                    <p>Get the Right Advice</p>
                 </div>
-                <div class="showcase-corner showcase-corner-top"></div>
-                <div class="showcase-corner showcase-corner-bottom"></div>
+            </div>
+
+        <!----------- TRUST ITEM 03 ------------>
+
+            <div class="trust-item">
+                <div class="trust-icon">
+                    <svg viewBox="0 0 24 24" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path d="M3 7H21L19 20H5L3 7Z"
+                            stroke="currentColor" stroke-width="1.7"
+                            stroke-linejoin="round"/>
+                        <path d="M8 7L10 3M16 7L14 3"
+                            stroke="currentColor" stroke-width="1.7"
+                            stroke-linecap="round"/>
+                        <path d="M8 12H16"
+                            stroke="currentColor" stroke-width="1.7"
+                            stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="trust-text">
+                    <h4>Competitive Prices</h4>
+                    <p>Great Value</p>
+                </div>
+            </div>
+
+        <!-------- TRUST ITEM 04 -------->
+
+            <div class="trust-item">
+                <div class="trust-icon">
+                    <svg viewBox="0 0 24 24" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L19 6V12C19 16.5 16 20 12 22C8 20 5 16.5 5 12V6L12 2Z"
+                            stroke="currentColor" stroke-width="1.7"
+                            stroke-linejoin="round"/>
+                        <path d="M8 12L10.5 14.5L16 9"
+                            stroke="currentColor" stroke-width="1.7"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="trust-text">
+                    <h4>Trusted Partner</h4>
+                    <p>Your Technology Partner</p>
+                </div>
             </div>
         </div>
     </div>

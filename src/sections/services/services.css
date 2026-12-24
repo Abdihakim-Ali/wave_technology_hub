@@ -120,16 +120,46 @@
 }
 
 .wave-services-eyebrow {
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    margin-bottom: 17px;
-    padding: 6px 13px;
+    gap: 12px;
+    width: fit-content;
+    margin-bottom: 13px;
+    padding: 7px 17px;
     border-radius: 30px;
-    color: var(--ws-blue);
-    background: #e0edff;
-    font-size: 0.78rem;
+    background: #e4edff;
+    color: var(--ws-navy);
+    font-size: 14px;
     font-weight: 800;
-    letter-spacing: 0.13em;
+    letter-spacing: 2px;
+}
+
+.wave-services-eyebrow::before {
+    content: "";
+    display: block;
+    width: 24px;
+    height: 2px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: var(--ws-blue);
+}
+
+.wave-services-heading-line {
+    display: block !important;
+    width: 165px !important;
+    height: 5px !important;
+    margin: 15px 0 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 10px !important;
+    background: linear-gradient(
+        90deg,
+        #073b9b,
+        #0866ed,
+        #64a9ff
+    ) !important;
+    opacity: 1 !important;
+    visibility: visible !important;
 }
 
 [data-theme="dark"] .wave-services-eyebrow {
