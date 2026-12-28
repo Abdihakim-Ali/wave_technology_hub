@@ -1,0 +1,445 @@
+/* =========================================================
+   01. COLOUR SYSTEM & SECTION FOUNDATION
+========================================================= */
+.wave-focus {
+    /* BRAND COLOURS */
+    --wf-blue: #1685ff;
+    --wf-blue-light: #75afff;
+    --wf-blue-dark: #0866ed;
+    --wf-navy: #071c54;
+    --wf-text: #f1f5ff;
+    --wf-background: transparent;
+    --wf-surface: #ffffff;
+    --wf-secondary-text: #ffffff;
+    --wf-muted: #c5d4ed;
+    --wf-border: rgba(197, 220, 255, 0.22);
+    /* GRADIENT */
+    --wf-gradient: linear-gradient(
+        to bottom right,
+        #962cc8 0%,
+        #f94788 38%,
+        #fe7657 68%,
+        #ffc604 100%
+    );
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 680px;
+    padding: 90px 0;
+    overflow: hidden;
+    background: transparent;
+    color: var(--wf-text);
+}
+
+/* =========================================================
+   02. DARK THEME
+========================================================= */
+html[data-theme="dark"] .wave-focus,
+body[data-theme="dark"] .wave-focus {
+    --wf-blue: #75afff;
+    --wf-blue-light: #9bc6ff;
+    --wf-blue-dark: #75afff;
+    --wf-navy: #e5edff;
+    --wf-text: #d5e2f8;
+    --wf-surface: #101f38;
+    --wf-muted: #91a6c7;
+    --wf-border: rgba(117, 175, 255, 0.22);
+}
+
+/* =========================================================
+   03. BACKGROUND IMAGE
+========================================================= */
+.wave-focus-background {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.wave-focus-background-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+
+    /* Preserve original image appearance. */
+    filter: none;
+    opacity: 1;
+    transform: none;
+}
+
+/* =========================================================
+   04. BACKGROUND OVERLAY
+========================================================= */
+.wave-focus-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+        90deg,
+        rgba(190, 207, 232, 0.12) 0%,
+        rgba(190, 207, 232, 0.10) 30%,
+        rgba(190, 207, 232, 0.07) 48%,
+        rgba(190, 207, 232, 0.03) 65%,
+        transparent 75%
+    );
+}
+
+/* DARK THEME OVERLAY */
+html[data-theme="dark"] .wave-focus-overlay,
+body[data-theme="dark"] .wave-focus-overlay {
+    background: linear-gradient(
+        90deg,
+        rgba(8, 19, 38, 0.94) 0%,
+        rgba(8, 19, 38, 0.85) 30%,
+        rgba(8, 19, 38, 0.65) 48%,
+        rgba(8, 19, 38, 0.25) 65%,
+        transparent 75%
+    );
+}
+
+/* =========================================================
+   05. MAIN CONTAINER
+========================================================= */
+.wave-focus-container {
+    position: relative;
+    z-index: 2;
+    width: min(1440px, calc(100% - 80px));
+    margin: 0 auto;
+}
+
+.wave-focus-content {
+    max-width: 850px;
+}
+
+/* =========================================================
+   06. INTRODUCTION / EYEBROW
+========================================================= */
+.wave-focus-header {
+    max-width: 760px;
+}
+
+.wave-focus-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: fit-content;
+    margin-bottom: 25px;
+    color: #d5e5ff;
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+}
+
+.wave-focus-eyebrow-line {
+    width: 35px;
+    height: 3px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: var(--wf-blue);
+}
+
+/* =========================================================
+   07. MAIN HEADING
+========================================================= */
+.wave-focus-title {
+    max-width: 740px;
+    margin: 0;
+    color: #f4f7ff;
+    font-family: var(--font-heading);
+    font-size: clamp(40px, 4.3vw, 62px);
+    font-weight: 800;
+    line-height: 1.13;
+    letter-spacing: -2px;
+}
+
+.wave-focus-title span {
+    display: block;
+    margin-top: 5px;
+    background-image: var(--wf-gradient);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    font-family: var(--font-jost, var(--font-heading));
+    font-weight: 700;
+}
+
+/* =========================================================
+   08. DESCRIPTION
+========================================================= */
+.wave-focus-description {
+    max-width: 650px;
+    margin: 24px 0 0;
+    color: #ffffff;
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.9;
+}
+
+/* =========================================================
+   09. FOCUS AREAS
+========================================================= */
+.wave-focus-areas {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-top: 45px;
+}
+
+.wave-focus-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.wave-focus-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    color: var(--wf-blue);
+    transition:
+        color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.wave-focus-icon svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.wave-focus-area h3 {
+    margin: 0;
+    color: #e5edff;
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    white-space: nowrap;
+}
+
+/* =========================================================
+   10. FOCUS AREA DIVIDERS
+========================================================= */
+.wave-focus-divider {
+    width: 2px;
+    height: 27px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: rgba(197, 220, 255, 0.28);
+}
+
+/* =========================================================
+   11. CLOSING STATEMENT
+========================================================= */
+.wave-focus-footer {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: fit-content;
+    margin-top: 42px;
+    padding-top: 20px;
+    border-top: 1px solid var(--wf-border);
+}
+
+.wave-focus-footer-symbol {
+    color: var(--wf-blue);
+    font-family: var(--font-body);
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.wave-focus-footer p {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    color: #ffffff;
+    font-family: var(--font-jost, var(--font-heading));
+    font-size: clamp(13px, 1.1vw, 15px);
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    line-height: 1.8;
+}
+
+.wave-focus-footer p span {
+    background: linear-gradient(
+        110deg,
+        #962cc8 0%,
+        #f94788 45%,
+        #fe7657 100%
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+}
+
+/* =========================================================
+   12. HOVER INTERACTIONS
+========================================================= */
+@media (hover: hover) and (pointer: fine) {
+    .wave-focus-area:hover .wave-focus-icon {
+        transform: translateY(-4px);
+    }
+}
+
+/* =========================================================
+   13. TABLET RESPONSIVENESS
+========================================================= */
+
+@media (max-width: 900px) {
+    .wave-focus {
+        min-height: 620px;
+        padding: 80px 0;
+    }
+
+    .wave-focus-container {
+        width: calc(100% - 48px);
+    }
+
+    .wave-focus-content {
+        max-width: 100%;
+    }
+
+    .wave-focus-title {
+        font-size: clamp(38px, 5.5vw, 52px);
+    }
+
+    .wave-focus-areas {
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .wave-focus-icon {
+        flex-basis: 38px;
+        width: 38px;
+        height: 38px;
+    }
+
+    .wave-focus-area h3 {
+        font-size: 11px;
+    }
+}
+
+/* =========================================================
+   14. MOBILE RESPONSIVENESS
+========================================================= */
+@media (max-width: 600px) {
+
+    .wave-focus {
+        min-height: auto;
+        padding: 75px 0;
+    }
+
+    .wave-focus-background-image {
+        object-position: 65% center;
+    }
+
+    .wave-focus-container {
+        width: calc(100% - 36px);
+    }
+
+    .wave-focus-eyebrow {
+        font-size: 10px;
+        letter-spacing: 1.8px;
+    }
+
+    .wave-focus-title {
+        font-size: clamp(32px, 8.5vw, 43px);
+        letter-spacing: -1px;
+    }
+
+    .wave-focus-description {
+        margin-top: 17px;
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    .wave-focus-areas {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 22px;
+        margin-top: 35px;
+    }
+
+    .wave-focus-area {
+        gap: 14px;
+    }
+
+    .wave-focus-icon {
+        flex-basis: 37px;
+        width: 37px;
+        height: 37px;
+    }
+
+    .wave-focus-area h3 {
+        font-size: 12px;
+    }
+
+    .wave-focus-divider {
+        display: none;
+    }
+
+    .wave-focus-footer {
+        gap: 12px;
+        margin-top: 36px;
+        padding-top: 20px;
+    }
+
+    .wave-focus-footer p {
+        font-size: 10px;
+        letter-spacing: 1.2px;
+        gap: 7px;
+    }
+}
+
+/* =========================================================
+   15. SMALL MOBILE SCREENS
+========================================================= */
+@media (max-width: 380px) {
+
+    .wave-focus-container {
+        width: calc(100% - 28px);
+
+    }
+
+    .wave-focus-title {
+        font-size: 30px;
+    }
+
+    .wave-focus-description {
+        font-size: 12px;
+    }
+
+    .wave-focus-footer p {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+}
+
+/* =========================================================
+   16. ACCESSIBILITY
+========================================================= */
+@media (prefers-reduced-motion: reduce) {
+    .wave-focus,
+    .wave-focus-icon {
+        transition: none;
+    }
+}

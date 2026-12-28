@@ -4,14 +4,14 @@ import navbarHtml from "./sections/navbar/navbar.html?raw";
 import heroHtml from "./sections/hero/hero.html?raw";
 import servicesHtml from "./sections/services/services.html?raw";
 import productsHtml from "./sections/products/products.html?raw";
-import trainingHtml from "./sections/training/training.html?raw";
+import waveFocusHtml from "./sections/wave-focus/wave-focus.html?raw";
 import whyChooseWaveHtml from "./sections/why-choose-wave/why-choose-wave.html?raw";
 import footerHtml from "./sections/footer/footer.html?raw";
 import newsletterHtml from "./sections/newsletter/newsletter.html?raw";
 
 import { initHeroSlider } from "./sections/hero/hero.js";
 import { initProducts } from "./sections/products/products.js";
-import { initTraining } from "./sections/training/training.js";
+import { initWaveFocus } from "./sections/wave-focus/wave-focus.js";
 import { initWhyChooseWave } from "./sections/why-choose-wave/why-choose-wave.js";
 import { initFooter } from "./sections/footer/footer.js";
 
@@ -31,7 +31,7 @@ loadSection("navbar", navbarHtml);
 loadSection("hero", heroHtml);
 loadSection("services", servicesHtml);
 loadSection("products", productsHtml);
-loadSection("training-section", trainingHtml);
+loadSection("wave-focus", waveFocusHtml);
 loadSection("why-choose-wave", whyChooseWaveHtml);
 loadSection("newsletter-container", newsletterHtml);
 loadSection("footer-container", footerHtml);
@@ -71,7 +71,7 @@ function initNavbarSearch() {
         { keywords: ["service", "services", "it support", "technical support", "computer repair", "cyber cafe"], destination: "#services" },
         { keywords: ["networking", "network", "router", "routers", "switch", "switches", "wifi", "wi-fi", "connectivity"], destination: "#products" },
         { keywords: ["product", "products", "laptop", "laptops", "desktop", "desktops", "computer", "computers", "accessories", "ups", "gaming"], destination: "#products" },
-        { keywords: ["training", "course", "courses", "learning", "classes", "education"], destination: "#training-section" },
+        { keywords: ["technology focus", "wave focus", "cyber services", "technology solutions"], destination: "#wave-focus"},      
         { keywords: ["contact", "contacts", "quote", "reach us", "location"], destination: "#contact" }
     ];
 
@@ -280,7 +280,7 @@ initHeroSlider();
 initScrollReveal();
 initServicesTabs();
 initProducts();
-initTraining();
+initWaveFocus();
 initWhyChooseWave();
 initFooter();
 
