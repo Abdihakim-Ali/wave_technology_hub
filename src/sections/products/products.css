@@ -1,37 +1,37 @@
-/* =====================================================
-   01. PRODUCTS SECTION
-===================================================== */
+/* =========================================================
+   01. SECTION FOUNDATION
+========================================================= */
 .products {
     --products-blue: #0866ed;
     --products-blue-light: #2d8bff;
     --products-blue-dark: #073b9b;
     --products-navy: #071c54;
-    --products-text: #102653;
+    --products-text: #344363;
     --products-card: #ffffff;
     --products-bg: #f5f8ff;
-
+    --products-border: #dce7f5;
     position: relative;
     isolation: isolate;
     width: 100%;
-    padding: 48px 0 40px;
+    padding: 55px 0 45px;
     overflow: hidden;
     background: var(--products-bg);
     color: var(--products-text);
 }
 
-/* =====================================================
+/* =========================================================
    02. MAIN CONTAINER
-===================================================== */
+========================================================= */
 .products-container {
     position: relative;
     z-index: 2;
-    width: min(1440px, calc(100% - 80px));
+    width: min(1380px, calc(100% - 100px));
     margin: 0 auto;
 }
 
-/* =====================================================
-   03. HEADER
-===================================================== */
+/* =========================================================
+   03. SECTION HEADER
+========================================================= */
 .products-header {
     position: relative;
     isolation: isolate;
@@ -40,7 +40,7 @@
     justify-content: space-between;
     gap: 35px;
     min-height: 185px;
-    margin-bottom: 28px;
+    margin-bottom: 32px;
     padding: 15px 20px;
     overflow: hidden;
 }
@@ -53,9 +53,9 @@
         linear-gradient(
             90deg,
             rgba(245, 248, 255, 1) 0%,
-            rgba(245, 248, 255, 0.96) 36%,
-            rgba(245, 248, 255, 0.70) 62%,
-            rgba(245, 248, 255, 0.22) 100%
+            rgba(245, 248, 255, .96) 36%,
+            rgba(245, 248, 255, .70) 62%,
+            rgba(245, 248, 255, .22) 100%
         ),
         url("/images/products/products-header-bg.webp");
     background-position: center;
@@ -73,7 +73,6 @@
 .products-eyebrow {
     display: flex;
     align-items: center;
-    justify-content: center;
     gap: 12px;
     width: fit-content;
     margin-bottom: 13px;
@@ -81,7 +80,7 @@
     border-radius: 30px;
     background: #e4edff;
     color: var(--products-navy);
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 800;
     letter-spacing: 2px;
 }
@@ -110,7 +109,7 @@
     max-width: 700px;
     margin: 12px 0 0;
     color: var(--products-text);
-    font-size: clamp(15px, 1.35vw, 18px);
+    font-size: 16px;
     font-weight: 500;
     line-height: 1.6;
 }
@@ -128,14 +127,13 @@
     );
 }
 
-/* =====================================================
-   04. HEADER QUALITY MESSAGE
-===================================================== */
-
+/* =========================================================
+   04. HEADER MESSAGE
+========================================================= */
 .products-header-message {
     position: relative;
     z-index: 2;
-    flex: 0 0 320px;
+    flex: 0 0 300px;
     padding: 20px 5px;
     text-align: right;
 }
@@ -161,136 +159,140 @@
     transform: rotate(-5deg);
 }
 
-/* =====================================================
+/* =========================================================
    05. PRODUCT GRID
-===================================================== */
+========================================================= */
 .products-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 28px;
-    row-gap: 26px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 26px;
     width: 100%;
 }
 
-/* =====================================================
-   06. PRODUCT CARDS
-===================================================== */
-
+/* =========================================================
+   06. PRODUCT CARD
+========================================================= */
 .product-card {
-    display: grid;
-    /* More space for product descriptions */
-    grid-template-columns: 36% minmax(0, 1fr);
+    display: flex;
+    flex-direction: column;
     min-width: 0;
-    min-height: 235px;
+    min-height: 0;
     overflow: hidden;
-    border: 1px solid #dce7ff;
-    border-radius: 19px;
+    border: 1px solid var(--products-border);
+    border-radius: 16px;
     background: var(--products-card);
     box-shadow:
-        0 5px 16px rgba(18, 65, 150, 0.07),
-        0 2px 5px rgba(18, 65, 150, 0.035);
+        0 4px 14px rgba(18, 65, 150, .055),
+        0 1px 3px rgba(18, 65, 150, .025);
     transition:
-        transform 0.3s ease,
-        box-shadow 0.3s ease,
-        border-color 0.3s ease;
+        transform .3s ease,
+        border-color .3s ease,
+        box-shadow .3s ease;
 }
 
 .product-card:hover {
-    transform: translateY(-4px);
+    transform: translateY(-5px);
     border-color: #a9caff;
     box-shadow:
-        0 13px 28px rgba(18, 65, 150, 0.13),
-        0 4px 10px rgba(18, 65, 150, 0.05);
+        0 14px 30px rgba(18, 65, 150, .11),
+        0 4px 10px rgba(18, 65, 150, .04);
 }
 
-/* =====================================================
-   07. PRODUCT IMAGES
-===================================================== */
+/* =========================================================
+   07. PRODUCT IMAGE AREA
+========================================================= */
 .product-image {
     position: relative;
+    flex: 0 0 220px;
     width: 100%;
-    height: 100%;
-    min-width: 0;
-    min-height: 235px;
+    height: 220px;
     overflow: hidden;
-    background: #eaf1ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f5f8fc;
 }
 
 .product-image img {
     display: block;
     width: 100%;
     height: 100%;
-    min-height: 235px;
     object-fit: cover;
     object-position: center;
-    transition: transform 0.55s ease;
+    transform: scale(.92);
+    transition: transform .4s ease;
 }
 
-.product-card:hover .product-image img {
-    transform: scale(1.045);
+/* Standard product image hover */
+.product-card:not(#communication):not(#accessories):hover
+.product-image img {
+    transform: scale(.92);
 }
 
+/* =========================================================
+   08. PRODUCT NUMBER
+========================================================= */
 .product-number {
     position: absolute;
-    top: 12px;
-    left: 12px;
+    top: 13px;
+    left: 14px;
+    z-index: 2;
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 30px;
-    height: 30px;
-    border: 1px solid rgba(255, 255, 255, 0.65);
+    width: 34px;
+    height: 34px;
+    border: 1px solid rgba(255, 255, 255, .65);
     border-radius: 50%;
-    background: rgba(7, 28, 84, 0.72);
+    background: rgba(7, 28, 84, .78);
     color: #ffffff;
     font-size: 11px;
     font-weight: 800;
     backdrop-filter: blur(8px);
 }
 
-/* =====================================================
-   08. PRODUCT CONTENT
-===================================================== */
+/* =========================================================
+   09. PRODUCT CONTENT
+========================================================= */
 .product-content {
     display: flex;
     flex-direction: column;
-    align-items: stretch;
-    justify-content: center;
+    flex: 1;
     min-width: 0;
-    min-height: 235px;
-    /* Reduced padding to increase usable text width */
-    padding: 17px 14px;
+    padding: 22px 22px 20px;
     box-sizing: border-box;
 }
 
+/* =========================================================
+   10. PRODUCT HEADING
+========================================================= */
 .product-heading {
     display: flex;
     align-items: center;
-    gap: 11px;
-    width: 100%;
+    gap: 13px;
     min-width: 0;
-    margin-bottom: 13px;
+    margin-bottom: 15px;
 }
 
 .product-icon {
     display: flex;
     align-items: center;
     justify-content: center;
-    flex: 0 0 46px;
-    width: 46px;
-    height: 46px;
-    border-radius: 50%;
+    flex: 0 0 43px;
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
     background: linear-gradient(
         145deg,
         #0879ff,
         #0645c6
     );
-    box-shadow: 0 5px 13px rgba(8, 102, 237, 0.19);
+    box-shadow: 0 4px 11px rgba(8, 102, 237, .17);
 }
 
 .product-icon svg {
-    width: 24px;
-    height: 24px;
+    width: 23px;
+    height: 23px;
     fill: none;
     stroke: #ffffff;
     stroke-width: 1.8;
@@ -302,34 +304,35 @@
     min-width: 0;
     margin: 0;
     color: var(--products-navy);
-    font-size: clamp(16px, 1.35vw, 20px);
+    font-size: clamp(16px, 1.25vw, 19px);
     font-weight: 800;
-    line-height: 1.2;
-    letter-spacing: -0.4px;
+    line-height: 1.3;
+    letter-spacing: -.35px;
 }
 
-/* Product descriptions */
+/* =========================================================
+   11. PRODUCT DESCRIPTION
+========================================================= */
 .product-content p {
-    width: 100%;
-    max-width: none;
-    margin: 0 0 16px;
+    margin: 0 0 22px;
     color: var(--products-text);
-    font-size: clamp(13px, 1vw, 14px);
-    font-weight: 500;
-    line-height: 1.5;
+    font-size: 13px;
+    font-weight: 450;
+    line-height: 1.75;
 }
 
-/* =====================================================
-   09. EXPLORE MORE BUTTONS
-===================================================== */
+/* =========================================================
+   12. EXPLORE MORE BUTTON
+========================================================= */
 .product-button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     align-self: center;
-    gap: 11px;
-    min-height: 40px;
-    padding: 10px 20px;
+    gap: 10px;
+    min-height: 39px;
+    margin-top: auto;
+    padding: 9px 17px;
     border-radius: 30px;
     background: linear-gradient(
         110deg,
@@ -337,15 +340,15 @@
         #0754d4
     );
     color: #ffffff;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 800;
     text-decoration: none;
     white-space: nowrap;
-    box-shadow: 0 4px 11px rgba(7, 59, 155, 0.17);
+    box-shadow: 0 4px 11px rgba(7, 59, 155, .15);
     transition:
-        background 0.25s ease,
-        transform 0.25s ease,
-        box-shadow 0.25s ease;
+        background .25s ease,
+        transform .25s ease,
+        box-shadow .25s ease;
 }
 
 .product-button:hover {
@@ -355,33 +358,33 @@
         #0866ed
     );
     transform: translateY(-2px);
-    box-shadow: 0 7px 16px rgba(7, 59, 155, 0.24);
+    box-shadow: 0 7px 16px rgba(7, 59, 155, .22);
 }
 
 .product-button svg {
-    width: 17px;
-    height: 17px;
+    width: 16px;
+    height: 16px;
     fill: none;
     stroke: currentColor;
     stroke-width: 2;
     stroke-linecap: round;
     stroke-linejoin: round;
-    transition: transform 0.25s ease;
+    transition: transform .25s ease;
 }
 
 .product-button:hover svg {
     transform: translateX(4px);
 }
 
-/* =====================================================
-   10. TRUST STRIP
-===================================================== */
+/* =========================================================
+   13. TRUST STRIP
+========================================================= */
 .products-trust-strip {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     align-items: center;
-    margin-top: 26px;
-    padding: 18px 20px;
+    margin-top: 30px;
+    padding: 19px 20px;
     border: 1px solid #dce8ff;
     border-radius: 50px;
     background: linear-gradient(
@@ -389,7 +392,7 @@
         #e9f1ff,
         #dfeaff
     );
-    box-shadow: 0 4px 12px rgba(18, 65, 150, 0.05);
+    box-shadow: 0 4px 12px rgba(18, 65, 150, .05);
 }
 
 .trust-item {
@@ -402,21 +405,21 @@
 }
 
 .trust-item + .trust-item {
-    border-left: 2px solid #1647a5;
+    border-left: 1px solid #a9bee5;
 }
 
 .trust-icon {
     display: flex;
     align-items: center;
     justify-content: center;
-    flex: 0 0 44px;
-    width: 44px;
-    height: 44px;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
 }
 
 .trust-icon svg {
-    width: 42px;
-    height: 42px;
+    width: 38px;
+    height: 38px;
     fill: none;
     stroke: #0645a9;
     stroke-width: 1.9;
@@ -431,8 +434,7 @@
 .trust-item h4 {
     margin: 0 0 4px;
     color: var(--products-blue-dark);
-
-    font-size: clamp(13px, 1.05vw, 17px);
+    font-size: 14px;
     font-weight: 800;
     line-height: 1.2;
 }
@@ -440,206 +442,93 @@
 .trust-item p {
     margin: 0;
     color: var(--products-navy);
-
-    font-size: clamp(11px, 0.85vw, 14px);
+    font-size: 11px;
     font-weight: 500;
-    line-height: 1.35;
+    line-height: 1.4;
 }
 
-/* =====================================================
-   11. CURVED BOTTOM CORNER RIBBONS
-===================================================== */
-.products-corner {
-    position: absolute;
-    z-index: 0;
-    bottom: 0;
-    display: block;
-    width: 132px;
-    height: 143px;
-    pointer-events: none;
-}
+/* =========================================================
+   14. DARK THEME
+========================================================= */
 
-.products-corner-left {
-    left: 0;
-}
-
-.products-corner-right {
-    right: 0;
-    transform: scaleX(-1);
-}
-
-/* =====================================================
-   12. DARK THEME
-===================================================== */
-
-html[data-theme="dark"] .products,
-body[data-theme="dark"] .products {
+[data-theme="dark"] .products {
     --products-bg: #081326;
     --products-card: #101f38;
-    --products-text: #d5e2f8;
+    --products-text: #c5d4ed;
     --products-navy: #e5edff;
     --products-blue-dark: #75afff;
-    background: var(--products-bg);
+    --products-border: #263d60;
 }
 
-html[data-theme="dark"] .products-header-background,
-body[data-theme="dark"] .products-header-background {
+[data-theme="dark"] .products-header-background {
     background-image:
         linear-gradient(
             90deg,
             rgba(8, 19, 38, 1) 0%,
-            rgba(8, 19, 38, 0.95) 37%,
-            rgba(8, 19, 38, 0.68) 65%,
-            rgba(8, 19, 38, 0.3) 100%
+            rgba(8, 19, 38, .95) 37%,
+            rgba(8, 19, 38, .68) 65%,
+            rgba(8, 19, 38, .3) 100%
         ),
         url("/images/products/products-header-bg.webp");
 }
 
-html[data-theme="dark"] .product-card,
-body[data-theme="dark"] .product-card {
-    border-color: #263d60;
-}
-
-html[data-theme="dark"] .product-card:hover,
-body[data-theme="dark"] .product-card:hover {
-    border-color: #426da9;
-}
-
-html[data-theme="dark"] .product-content p,
-body[data-theme="dark"] .product-content p {
-    color: #c5d4ed;
-}
-
-html[data-theme="dark"] .products-eyebrow,
-body[data-theme="dark"] .products-eyebrow {
+[data-theme="dark"] .products-eyebrow {
     background: #152c50;
     color: #dce9ff;
 }
 
-html[data-theme="dark"] .products-trust-strip,
-body[data-theme="dark"] .products-trust-strip {
+[data-theme="dark"] .products-trust-strip {
     border-color: #263d60;
     background: #122541;
 }
 
-html[data-theme="dark"] .trust-item p,
-body[data-theme="dark"] .trust-item p {
+[data-theme="dark"] .trust-item p {
     color: #c5d4ed;
 }
 
-html[data-theme="dark"] .trust-icon svg,
-body[data-theme="dark"] .trust-icon svg {
+[data-theme="dark"] .trust-icon svg {
     stroke: #75afff;
 }
 
-html[data-theme="dark"] .products-header-message p,
-body[data-theme="dark"] .products-header-message p {
+[data-theme="dark"] .products-header-message p {
     color: #75afff;
 }
 
-/* =====================================================
-   13. TABLET RESPONSIVENESS
-===================================================== */
+/* =========================================================
+   15. TABLET
+========================================================= */
 
-@media (max-width: 1100px) {
+@media (max-width: 1050px) {
 
     .products-container {
-        width: calc(100% - 48px);
+        width: calc(100% - 60px);
     }
 
     .products-grid {
-        column-gap: 18px;
-        row-gap: 20px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 23px;
     }
 
-    .product-card {
-        grid-template-columns: 34% minmax(0, 1fr);
-        min-height: 220px;
-    }
-
-    .product-image,
-    .product-image img {
-        min-height: 220px;
+    .product-image {
+        flex-basis: 200px;
+        height: 200px;
+        min-height: 200px;
     }
 
     .product-content {
-        min-height: 220px;
-        padding: 14px 12px;
-    }
-
-    .product-heading {
-        gap: 9px;
-        margin-bottom: 10px;
-    }
-
-    .product-icon {
-        flex-basis: 40px;
-        width: 40px;
-        height: 40px;
-    }
-
-    .product-icon svg {
-        width: 21px;
-        height: 21px;
-    }
-
-    .product-content h3 {
-        font-size: 16px;
-    }
-
-    .product-content p {
-        font-size: 12px;
-        line-height: 1.45;
-    }
-
-    .product-button {
-        min-height: 36px;
-        padding: 8px 13px;
-        font-size: 11px;
-    }
-
-    .products-trust-strip {
-        padding: 16px 10px;
-    }
-
-    .trust-item {
-        gap: 8px;
-        padding: 0 9px;
-    }
-
-    .trust-icon {
-        flex-basis: 36px;
-        width: 36px;
-        height: 36px;
-    }
-
-    .trust-icon svg {
-        width: 34px;
-        height: 34px;
-    }
-
-    .trust-item h4 {
-        font-size: 13px;
-    }
-
-    .trust-item p {
-        font-size: 11px;
-    }
-
-    .products-corner {
-        width: 112px;
-        height: 121px;
+        padding: 20px;
     }
 }
 
-/* =====================================================
-   14. MOBILE AND SMALL TABLETS
-===================================================== */
+
+/* =========================================================
+   16. SMALL TABLET
+========================================================= */
 
 @media (max-width: 760px) {
 
     .products {
-        padding: 38px 0 32px;
+        padding: 40px 0 35px;
     }
 
     .products-container {
@@ -649,22 +538,8 @@ body[data-theme="dark"] .products-header-message p {
     .products-header {
         display: block;
         min-height: auto;
-        margin-bottom: 22px;
-        padding: 18px 5px 20px;
-    }
-
-    .products-header-background {
-        inset: 0;
-        opacity: 0.35;
-    }
-
-    .products-title {
-        font-size: clamp(32px, 7vw, 45px);
-        letter-spacing: -1px;
-    }
-
-    .products-description {
-        font-size: 15px;
+        margin-bottom: 25px;
+        padding: 15px 5px 20px;
     }
 
     .products-header-message {
@@ -672,45 +547,55 @@ body[data-theme="dark"] .products-header-message p {
     }
 
     .products-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 17px;
     }
 
-    .product-card {
-        grid-template-columns: 36% minmax(0, 1fr);
-        min-height: 205px;
-        border-radius: 17px;
-    }
-
-    .product-image,
-    .product-image img {
-        min-height: 205px;
+    .product-image {
+        flex-basis: 175px;
+        height: 175px;
+        min-height: 175px;
     }
 
     .product-content {
-        min-height: 205px;
-        padding: 15px;
+        padding: 16px;
+    }
+
+    .product-heading {
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .product-icon {
+        flex-basis: 37px;
+        width: 37px;
+        height: 37px;
+    }
+
+    .product-icon svg {
+        width: 20px;
+        height: 20px;
     }
 
     .product-content h3 {
-        font-size: 18px;
+        font-size: 15px;
     }
 
     .product-content p {
-        font-size: 13px;
-        line-height: 1.5;
+        font-size: 12px;
     }
 
     .products-trust-strip {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 18px 10px;
-        padding: 17px 12px;
-        border-radius: 24px;
+
+        padding: 18px;
+        border-radius: 22px;
     }
 
     .trust-item {
         justify-content: flex-start;
-        padding: 8px;
+        padding: 5px;
     }
 
     .trust-item + .trust-item {
@@ -718,156 +603,105 @@ body[data-theme="dark"] .products-header-message p {
     }
 
     .trust-item:nth-child(even) {
-        border-left: 1px solid #8daee8;
-    }
-
-    .trust-item h4 {
-        font-size: 13px;
-    }
-
-    .trust-item p {
-        font-size: 11px;
-    }
-
-    .products-corner {
-        width: 90px;
-        height: 98px;
+        border-left: 1px solid #a9bee5;
+        padding-left: 15px;
     }
 }
 
-/* =====================================================
-   15. SMALL MOBILE
-===================================================== */
+/* =========================================================
+   17. MOBILE
+========================================================= */
 
-@media (max-width: 480px) {
+@media (max-width: 560px) {
 
     .products-container {
-        width: calc(100% - 26px);
+        width: calc(100% - 30px);
     }
 
-    .products-title {
-        font-size: 31px;
-    }
-
-    .products-eyebrow {
-        gap: 9px;
-        font-size: 11px;
-        padding: 6px 13px;
-    }
-
-    .products-eyebrow span {
-        width: 19px;
+    .products-grid {
+        grid-template-columns: 1fr;
+        gap: 19px;
     }
 
     .product-card {
-        grid-template-columns: 36% minmax(0, 1fr);
-        min-height: 190px;
-        border-radius: 15px;
+        display: grid;
+        grid-template-columns: 37% minmax(0, 1fr);
     }
 
-    .product-image,
-    .product-image img {
-        min-height: 190px;
+    .product-image {
+        flex-basis: auto;
+        width: 100%;
+        height: 100%;
+        min-height: 210px;
     }
 
     .product-content {
-        min-height: 190px;
+        min-height: 210px;
+        padding: 16px;
+    }
+
+    .product-content h3 {
+        font-size: 16px;
+    }
+
+    .product-content p {
+        font-size: 12px;
+        line-height: 1.6;
+    }
+}
+
+/* =========================================================
+   18. VERY SMALL MOBILE
+========================================================= */
+
+@media (max-width: 380px) {
+
+    .products-container {
+        width: calc(100% - 24px);
+    }
+
+    .product-card {
+        grid-template-columns: 34% minmax(0, 1fr);
+    }
+
+    .product-content {
         padding: 12px;
     }
 
     .product-heading {
         gap: 8px;
-        margin-bottom: 9px;
     }
 
     .product-icon {
-        flex-basis: 36px;
-        width: 36px;
-        height: 36px;
+        flex-basis: 32px;
+        width: 32px;
+        height: 32px;
     }
 
     .product-icon svg {
-        width: 19px;
-        height: 19px;
+        width: 18px;
+        height: 18px;
     }
 
     .product-content h3 {
-        font-size: 15px;
-        line-height: 1.2;
+        font-size: 14px;
     }
 
     .product-content p {
-        font-size: 12px;
-        line-height: 1.4;
-        margin-bottom: 12px;
+        font-size: 11px;
     }
 
     .product-button {
-        min-height: 34px;
-        gap: 7px;
-        padding: 8px 12px;
-        font-size: 11px;
-    }
-
-    .product-button svg {
-        width: 14px;
-        height: 14px;
-    }
-
-    .products-trust-strip {
-        gap: 13px 7px;
-        padding: 13px 7px;
-    }
-
-    .trust-item {
-        gap: 6px;
-        padding: 5px;
-    }
-
-    .trust-icon {
-        flex-basis: 29px;
-        width: 29px;
-        height: 29px;
-    }
-
-    .trust-icon svg {
-        width: 27px;
-        height: 27px;
-    }
-
-    .trust-item h4 {
-        font-size: 11px;
-    }
-
-    .trust-item p {
+        min-height: 33px;
+        padding: 7px 11px;
         font-size: 10px;
     }
-
-    .products-corner {
-        width: 70px;
-        height: 76px;
-    }
 }
 
-/* =====================================================
-   16. ACCESSIBILITY
-===================================================== */
-
-@media (prefers-reduced-motion: reduce) {
-
-    .products *,
-    .products *::before,
-    .products *::after {
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        scroll-behavior: auto !important;
-    }
-}
-
-/* =====================================================
-   17. COMMUNICATION & ACCESSORIES IMAGE REFINEMENT
-===================================================== */
+/* =========================================================
+   19. COMMUNICATION & ACCESSORIES
+   PRESERVE ORIGINAL IMAGE PROPORTIONS
+========================================================= */
 
 #communication .product-image,
 #accessories .product-image {
@@ -876,12 +710,10 @@ body[data-theme="dark"] .products-header-message p {
 
 #communication .product-image img,
 #accessories .product-image img {
-    width: 100%;
-    height: 100%;
     object-fit: contain;
     object-position: center;
-    padding: 2px;
-    box-sizing: border-box;
+    padding: 5px;
+    transform: none;
 }
 
 #communication:hover .product-image img,
@@ -889,4 +721,17 @@ body[data-theme="dark"] .products-header-message p {
     transform: none;
 }
 
+/* =========================================================
+   20. ACCESSIBILITY
+========================================================= */
 
+@media (prefers-reduced-motion: reduce) {
+
+    .products *,
+    .products *::before,
+    .products *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}

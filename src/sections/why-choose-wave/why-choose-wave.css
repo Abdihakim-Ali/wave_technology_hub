@@ -1,669 +1,1621 @@
-/* ==========================================
-   SECTION FOUNDATION
-========================================== */
-
+/* =========================================================
+   01. THEME FOUNDATION
+========================================================= */
 .why-choose-wave {
-    --wcw-accent: #22d3ee;
-    --wcw-accent-strong: #06b6d4;
-    --wcw-purple: #a78bfa;
-    --wcw-border: rgba(148, 163, 184, 0.15);
-    --wcw-background: #080d18;
-    --wcw-surface: rgba(15, 23, 42, 0.72);
-    --wcw-surface-hover: rgba(17, 28, 49, 0.94);
-    --wcw-text: #f1f5f9;
-    --wcw-text-secondary: #94a3b8;
-    --wcw-text-muted: #64748b;
+    --wa-blue: #0866ed;
+    --wa-blue-light: #398dff;
+    --wa-blue-dark: #0749b5;
+    --wa-background: #ffffff;
+    --wa-surface: #f5f8fc;
+    --wa-heading: #10213d;
+    --wa-navy: #102653;
+    --wa-text: #58677f;
+    --wa-muted: #8794a7;
+    --wa-border: #e3eaf3;
+    --wa-icon-background: #edf4ff;
     position: relative;
     isolation: isolate;
     width: 100%;
-    padding: 110px 24px 100px;
+    max-width: 100%;
+    min-height: 780px;
+    box-sizing: border-box;
     overflow: hidden;
-    color: var(--wcw-text);
-    background: var(--wcw-background);
+    background: var(--wa-background);
+    color: var(--wa-heading);
     font-family: inherit;
-    scroll-margin-top: 90px;
+    transition:
+        background-color 0.35s ease,
+        color 0.35s ease;
 }
 
-/* ==========================================
-   BACKGROUND
-========================================= */
+.why-choose-wave *,
+.why-choose-wave *::before,
+.why-choose-wave *::after {
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   02. DARK THEME
+========================================================= */
+[data-theme="dark"] .why-choose-wave {
+    --wa-blue: #4d9aff;
+    --wa-blue-light: #78b4ff;
+    --wa-blue-dark: #2779e8;
+    --wa-background: #081326;
+    --wa-surface: #0e203a;
+    --wa-heading: #f2f7ff;
+    --wa-navy: #e8f2ff;
+    --wa-text: #c0cde0;
+    --wa-muted: #91a4c0;
+    --wa-border: rgba(100, 170, 255, 0.2);
+    --wa-icon-background: #142c4b;
+}
+
+
+/* =========================================================
+   03. FULL SECTION BACKGROUND IMAGE
+========================================================= */
 .why-choose-wave__background {
     position: absolute;
+    z-index: 0;
     inset: 0;
-    z-index: -1;
+    width: 100%;
+    height: 100%;
     overflow: hidden;
     pointer-events: none;
 }
 
-/* ==========================================
-   BACKGROUND GRID
-========================================== */
-.why-choose-wave__background-grid {
+.why-choose-wave__background img {
     position: absolute;
     inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    background-image:
-        linear-gradient(
-            rgba(148, 163, 184, 0.035) 1px,
-            transparent 1px
-        ),
-        linear-gradient(
-            90deg,
-            rgba(148, 163, 184, 0.035) 1px,
-            transparent 1px
-        );
-    background-size: 54px 54px;
-    mask-image: linear-gradient(
-        to bottom,
-        transparent,
-        black 15%,
-        black 85%,
-        transparent
-    );
-    -webkit-mask-image: linear-gradient(
-        to bottom,
-        transparent,
-        black 15%,
-        black 85%,
-        transparent
-    );
-}
-
-.why-choose-wave__glow {
-    position: absolute;
-    width: 420px;
-    height: 420px;
-    border-radius: 50%;
-    filter: blur(110px);
-    opacity: 0.12;
-}
-
-.why-choose-wave__glow--one {
-    top: 5%;
-    left: -180px;
-    background: var(--wcw-accent);
-}
-
-.why-choose-wave__glow--two {
-    right: -180px;
-    bottom: 0;
-    background: var(--wcw-purple);
-    opacity: 0.10;
-}
-
-/* ==========================================
-   MAIN CONTAINER
-========================================== */
-
-.why-choose-wave__container {
+    display: block;
     width: 100%;
-    max-width: 1240px;
-    margin: 0 auto;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: center right;
+    border: none;
+    border-radius: 0;
+    transform: none;
+    transition: none;
 }
 
-/* ==========================================
-   SECTION HEADER
-========================================== */
-.why-choose-wave__header {
-    position: relative;
+/* =========================================================
+   04. BACKGROUND OVERLAY
+========================================================= */
+.why-choose-wave__overlay {
+    position: absolute;
     z-index: 1;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.99) 0%,
+        rgba(255, 255, 255, 0.98) 26%,
+        rgba(255, 255, 255, 0.94) 42%,
+        rgba(255, 255, 255, 0.82) 56%,
+        rgba(255, 255, 255, 0.47) 72%,
+        rgba(255, 255, 255, 0.12) 88%,
+        rgba(255, 255, 255, 0.03) 100%
+    );
+}
+
+/* =========================================================
+   05. MAIN CONTAINER
+========================================================= */
+.why-choose-wave__container {
+    position: relative;
+    z-index: 2;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    width: 100%;
-    max-width: 790px;
-    margin: 0 auto 60px;
-    padding: 0;
-    text-align: center;
+    width: min(1380px, calc(100% - 100px));
+    min-height: 780px;
+    margin-inline: auto;
+    padding-top: 68px;
+    padding-bottom: 76px;
 }
 
+/* =========================================================
+   06. SECTION HEADER
+========================================================= */
+.why-choose-wave__header {
+    position: relative;
+    z-index: 2;
+    width: 66%;
+    max-width: 820px;
+}
+
+
+/* =========================================================
+   07. EYEBROW LABEL
+========================================================= */
 .why-choose-wave__eyebrow {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    gap: 15px;
-    margin-bottom: 23px;
-}
-
-.why-choose-wave__eyebrow-line {
-    display: block;
-    width: 28px;
-    height: 1px;
-    background: var(--wcw-accent);
-}
-
-.why-choose-wave__eyebrow-text {
-    color: var(--wcw-accent);
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.22em;
+    gap: 10px;
+    width: fit-content;
+    margin-bottom: 12px;
+    padding: 6px 15px;
+    border-radius: 30px;
+    background: #e4edff;
+    color: #073b9b;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.4;
+    letter-spacing: 1.8px;
     text-transform: uppercase;
 }
 
-.why-choose-wave__eyebrow-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--wcw-purple);
+.why-choose-wave__eyebrow::before {
+    content: "";
+    display: block;
+    width: 21px;
+    height: 2px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: var(--wa-blue);
 }
 
+/* =========================================================
+   08. MAIN HEADING
+========================================================= */
 .why-choose-wave__title {
+    display: block;
+    width: 100%;
+    max-width: 850px;
     margin: 0;
-    color: var(--wcw-text);
-    font-size: clamp(2.2rem, 5vw, 4rem);
-    font-weight: 750;
-    line-height: 1.12;
+    color: var(--wa-heading);
+    font-family: inherit;
+    font-size: clamp(2.3rem, 3vw, 3.45rem);
+    font-weight: 800;
+    line-height: 1.09;
+    letter-spacing: -0.06em;
+    white-space: normal;
+    overflow-wrap: normal;
+}
+
+.why-choose-wave__title span {
+    display: block;
+    color: var(--wa-blue);
+    font-weight: 800;
     letter-spacing: -0.055em;
 }
 
-.why-choose-wave__title-accent {
+/* =========================================================
+   09. SIGNATURE UNDERLINE
+========================================================= */
+
+.why-choose-wave__heading-line {
     display: block;
-    color: var(--wcw-accent);
+    width: 145px;
+    height: 4px;
+    margin: 13px 0 0;
+    padding: 0;
+    border: none;
+    border-radius: 10px;
     background: linear-gradient(
-        100deg,
-        #22d3ee 0%,
-        #67e8f9 45%,
-        #a78bfa 100%
+        90deg,
+        #073b9b,
+        #0866ed,
+        #64a9ff
     );
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
 }
 
-.why-choose-wave__description {
-    display: block;
-    width: 100%;
-    max-width: 650px;
-    margin: 24px auto 0;
-    color: var(--wcw-text-secondary);
-    font-size: 1rem;
-    line-height: 1.85;
-    font-weight: 400;
-    overflow-wrap: break-word;
+/* =========================================================
+   10. INTRODUCTION
+========================================================= */
+.why-choose-wave__introduction {
+    max-width: 570px;
+    margin: 14px 0 0;
+    color: var(--wa-text);
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 450;
+    line-height: 1.65;
+    letter-spacing: -0.01em;
+    text-wrap: pretty;
 }
 
-/* ==========================================
-   FEATURE GRID
-========================================== */
-.why-choose-wave__grid {
+/* =========================================================
+   11. FIVE PRINCIPLES CONTAINER
+========================================================= */
+.why-choose-wave__principles {
     position: relative;
-    z-index: 1;
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 24px;
-    align-items: stretch;
-    width: 100%;
-    margin: 0;
-}
-
-/* ==========================================
-   FEATURE CARDS
-========================================== */
-.why-choose-wave__card {
-    position: relative;
+    z-index: 2;
     display: flex;
     flex-direction: column;
+    width: 72%;
+    max-width: 980px;
     min-width: 0;
-    min-height: 340px;
-    padding: 27px 24px 22px;
-    overflow: hidden;
-    border: 1px solid var(--wcw-border);
-    border-radius: 18px;
-    background:
-        linear-gradient(
-            145deg,
-            rgba(30, 41, 59, 0.38),
-            rgba(15, 23, 42, 0.18)
-        ),
-        var(--wcw-surface);
-    box-shadow:
-        0 12px 35px rgba(0, 0, 0, 0.10),
-        inset 0 1px 0 rgba(255, 255, 255, 0.025);
-    transition:
-        transform 0.35s ease,
-        border-color 0.35s ease,
-        background-color 0.35s ease,
-        box-shadow 0.35s ease;
+    margin-top: 26px;
 }
 
-/* Subtle top accent */
-.why-choose-wave__card::before {
+/* =========================================================
+   12. PRINCIPLE ROW
+========================================================= */
+.why-choose-wave__principle {
+    position: relative;
+    display: grid;
+    grid-template-columns: 36px 1px 140px 1px minmax(0, 1fr);
+    align-items: center;
+    column-gap: 10px;
+    width: fit-content;
+    max-width: 100%;
+    min-width: 0;
+    padding-block: 9px;
+    border: none;
+    transition: background-color 0.35s ease;
+}
+
+.why-choose-wave__principle:first-child {
+    border-top: none;
+}
+
+.why-choose-wave__principle::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 1px;
+    background: var(--wa-border);
+    transition: background-color 0.35s ease;
+}
+
+.why-choose-wave__principle:first-child::before {
     content: "";
     position: absolute;
     top: 0;
-    left: 24px;
-    right: 24px;
-    height: 1px;
-    background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(34, 211, 238, 0.5),
-        transparent
-    );
-    opacity: 0.35;
-    pointer-events: none;
-}
-
-/* ==========================================
-   CARD HOVER
-   ONLY THE ENTIRE CARD MOVES
-========================================== */
-@media (hover: hover) and (pointer: fine) {
-    .why-choose-wave__card:hover {
-        transform: translateY(-6px);
-        border-color: rgba(34, 211, 238, 0.38);
-        background:
-            linear-gradient(
-                145deg,
-                rgba(30, 41, 59, 0.50),
-                rgba(15, 23, 42, 0.30)
-            ),
-            var(--wcw-surface-hover);
-        box-shadow:
-            0 28px 65px rgba(0, 0, 0, 0.25),
-            0 0 30px rgba(34, 211, 238, 0.055),
-            inset 0 1px 0 rgba(255, 255, 255, 0.04);
-    }
-
-}
-
-/* ==========================================
-   CARD TOP ROW
-========================================== */
-.why-choose-wave__card-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 35px;
-}
-
-.why-choose-wave__number {
-    color: var(--wcw-text-muted);
-    font-size: 0.77rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-}
-
-.why-choose-wave__card-indicator {
-    display: block;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--wcw-accent);
-    box-shadow:
-        0 0 12px rgba(34, 211, 238, 0.25);
-    opacity: 0.75;
-}
-
-/* ==========================================
-   FEATURE ICONS
-========================================== */
-.why-choose-wave__icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 58px;
-    height: 58px;
-    margin-bottom: 25px;
-    border: 1px solid;
-    border-radius: 15px;
-    flex-shrink: 0;
-}
-
-.why-choose-wave__icon svg {
-    display: block;
-    width: 27px;
-    height: 27px;
-}
-
-.why-choose-wave__icon--cyan {
-    color: var(--wcw-accent);
-    border-color: rgba(34, 211, 238, 0.20);
-    background:
-        linear-gradient(
-            145deg,
-            rgba(34, 211, 238, 0.12),
-            rgba(34, 211, 238, 0.025)
-        );
-}
-
-.why-choose-wave__icon--purple {
-    color: var(--wcw-purple);
-    border-color: rgba(167, 139, 250, 0.22);
-    background:
-        linear-gradient(
-            145deg,
-            rgba(167, 139, 250, 0.13),
-            rgba(167, 139, 250, 0.025)
-        );
-}
-
-/* ==========================================
-   CARD CONTENT
-========================================== */
-.why-choose-wave__card-title {
-    margin: 0 0 14px;
-    color: var(--wcw-text);
-    font-size: 1.12rem;
-    font-weight: 650;
-    line-height: 1.5;
-    letter-spacing: -0.025em;
-}
-
-.why-choose-wave__card-description {
-    margin: 0;
-    color: var(--wcw-text-secondary);
-    font-size: 0.88rem;
-    line-height: 1.85;
-    font-weight: 400;
-}
-
-/* ==========================================
-   CARD FOOTER
-========================================== */
-.why-choose-wave__card-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-top: auto;
-    padding-top: 28px;
-}
-
-.why-choose-wave__card-footer > span:first-child {
-    color: var(--wcw-text-muted);
-    font-size: 0.63rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-}
-
-.why-choose-wave__footer-mark {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 27px;
-    height: 27px;
-    border: 1px solid var(--wcw-border);
-    border-radius: 50%;
-    color: var(--wcw-accent);
-    font-size: 1rem;
-    line-height: 1;
-}
-
-/* ==========================================
-   CLOSING STATEMENT
-========================================== */
-.why-choose-wave__closing {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 35px;
+    left: 0;
     width: 100%;
-    margin: 45px 0 0;
-    padding: 34px 38px;
-    border: 1px solid var(--wcw-border);
-    border-radius: 20px;
-    background:
-        linear-gradient(
-            110deg,
-            rgba(34, 211, 238, 0.055),
-            rgba(167, 139, 250, 0.045)
-        ),
-        var(--wcw-surface);
+    height: 1px;
+    background: var(--wa-border);
 }
 
-.why-choose-wave__closing-content {
+/* =========================================================
+   13. PRINCIPLE NUMBERING
+========================================================= */
+.why-choose-wave__number {
+    display: block;
+    color: var(--wa-blue);
+    font-family: inherit;
+    font-size: 1.6rem;
+    font-weight: 650;
+    line-height: 1;
+    letter-spacing: -0.08em;
+    font-variant-numeric: tabular-nums;
+    transition: color 0.35s ease;
+}
+
+/* =========================================================
+   14. VERTICAL DIVIDERS
+========================================================= */
+.why-choose-wave__divider,
+.why-choose-wave__definition-divider {
+    display: block;
+    width: 1px;
+    height: 38px;
+    background: var(--wa-border);
+    transition: background-color 0.35s ease;
+}
+
+/* =========================================================
+   15. PRINCIPLE HEADING
+========================================================= */
+.why-choose-wave__principle-heading {
+    display: flex;
+    align-items: center;
+    gap: 9px;
     min-width: 0;
 }
 
-.why-choose-wave__closing-label {
+.why-choose-wave__principle-heading svg {
     display: block;
-    margin-bottom: 13px;
-    color: var(--wcw-accent);
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 0.17em;
-}
-
-.why-choose-wave__closing-title {
-    margin: 0;
-    color: var(--wcw-text);
-    font-size: clamp(1.45rem, 3vw, 2.15rem);
-    font-weight: 700;
-    line-height: 1.4;
-    letter-spacing: -0.04em;
-}
-
-.why-choose-wave__closing-title span {
-    color: var(--wcw-accent);
-}
-
-/* ==========================================
-   CALL TO ACTION
-========================================== */
-.why-choose-wave__cta {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 13px;
-    min-height: 52px;
-    padding: 0 22px;
+    width: 26px;
+    height: 26px;
     flex-shrink: 0;
-    border: 1px solid rgba(34, 211, 238, 0.35);
-    border-radius: 10px;
-    color: #06131b;
-    background: var(--wcw-accent);
-    font-size: 0.87rem;
-    font-weight: 700;
-    text-decoration: none;
-    white-space: nowrap;
-    box-shadow:
-        0 8px 25px rgba(34, 211, 238, 0.10);
+    color: var(--wa-blue);
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
     transition:
-        background-color 0.25s ease,
-        border-color 0.25s ease,
-        box-shadow 0.25s ease;
+        color 0.35s ease,
+        transform 0.35s ease;
 }
 
-.why-choose-wave__cta svg {
-    width: 19px;
-    height: 19px;
+.why-choose-wave__principle-heading h3 {
+    margin: 0;
+    color: var(--wa-navy);
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 850;
+    line-height: 1.35;
+    letter-spacing: 0.035em;
+    text-transform: uppercase;
+    white-space: normal;
+    transition: color 0.35s ease;
+}
+
+/* =========================================================
+   16. PRINCIPLE DESCRIPTION
+========================================================= */
+.why-choose-wave__definition {
+    display: block;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    margin: 0;
+    color: var(--wa-text);
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 450;
+    line-height: 1.55;
+    letter-spacing: -0.006em;
+    text-align: left;
+    text-wrap: pretty;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
+    transition: color 0.35s ease;
+}
+
+/* =========================================================
+   17. PRINCIPLE INTERACTIONS
+========================================================= */
+.why-choose-wave__principle:hover
+.why-choose-wave__number {
+    color: var(--wa-blue-light);
+}
+
+.why-choose-wave__principle:hover
+.why-choose-wave__principle-heading svg {
+    color: var(--wa-blue-light);
+    transform: translateY(-2px);
+}
+
+.why-choose-wave__principle:hover
+.why-choose-wave__principle-heading h3 {
+    color: var(--wa-blue);
+}
+
+/* =========================================================
+   18. HEADQUARTERS CAPTION
+========================================================= */
+.why-choose-wave__headquarters-caption {
+    position: absolute;
+    z-index: 5;
+    right: 0;
+    bottom: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 13px;
+    width: fit-content;
+    max-width: 350px;
+    margin: 0;
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, 0.88);
+    border-right: 3px solid var(--wa-blue);
+    box-shadow: 0 5px 20px rgba(16, 33, 61, 0.08);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    text-align: right;
+    visibility: visible;
+    opacity: 1;
+}
+
+.why-choose-wave__caption-line {
+    display: block;
+    width: 30px;
+    height: 2px;
     flex-shrink: 0;
+    background: var(--wa-blue);
 }
 
-.why-choose-wave__cta:hover {
-    background: #67e8f9;
-    border-color: #67e8f9;
-    box-shadow:
-        0 10px 30px rgba(34, 211, 238, 0.18);
+.why-choose-wave__caption-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    visibility: visible;
+    opacity: 1;
 }
 
-.why-choose-wave__cta:focus-visible {
-    outline: 2px solid var(--wcw-purple);
-    outline-offset: 4px;
+.why-choose-wave__caption-title {
+    display: block;
+    color: #102653;
+    font-size: 0.72rem;
+    font-weight: 850;
+    line-height: 1.4;
+    letter-spacing: 0.12em;
+    visibility: visible;
+    opacity: 1;
 }
 
-/* ==========================================
-   LIGHT THEME
-========================================== */
-
-html[data-theme="light"] .why-choose-wave,
-body.light-mode .why-choose-wave,
-body.light-theme .why-choose-wave {
-    --wcw-background: #f7fafc;
-    --wcw-surface: rgba(255, 255, 255, 0.88);
-    --wcw-surface-hover: #ffffff;
-    --wcw-text: #0f172a;
-    --wcw-text-secondary: #526176;
-    --wcw-text-muted: #8491a4;
-    --wcw-border: rgba(15, 23, 42, 0.10);
-    background: var(--wcw-background);
+.why-choose-wave__caption-subtitle {
+    display: block;
+    color: #58677f;
+    font-size: 0.78rem;
+    font-weight: 500;
+    line-height: 1.5;
+    visibility: visible;
+    opacity: 1;
 }
 
-html[data-theme="light"] .why-choose-wave__background-grid,
-body.light-mode .why-choose-wave__background-grid,
-body.light-theme .why-choose-wave__background-grid {
+/* =========================================================
+   19. LARGE DESKTOP / QHD
+========================================================= */
+@media (min-width: 1600px) {
+
+    .why-choose-wave,
+    .why-choose-wave__container {
+        min-height: 820px;
+    }
+
+    .why-choose-wave__container {
+        padding-top: 82px;
+        padding-bottom: 90px;
+    }
+
+    .why-choose-wave__header {
+        width: 64%;
+        max-width: 900px;
+    }
+
+    .why-choose-wave__title {
+        font-size: clamp(3rem, 3.1vw, 3.8rem);
+    }
+
+    .why-choose-wave__principles {
+        width: 70%;
+        max-width: 1080px;
+        margin-top: 30px;
+    }
+
+    .why-choose-wave__principle {
+        grid-template-columns: 40px 1px 155px 1px minmax(0, 1fr);
+        column-gap: 12px;
+        padding-block: 11px;
+    }
+
+    .why-choose-wave__number {
+        font-size: 1.75rem;
+    }
+
+    .why-choose-wave__principle-heading svg {
+        width: 28px;
+        height: 28px;
+    }
+
+    .why-choose-wave__principle-heading h3 {
+        font-size: 0.82rem;
+    }
+
+    .why-choose-wave__definition {
+        font-size: 0.83rem;
+        line-height: 1.6;
+    }
+}
+
+/* =========================================================
+   20. LAPTOP
+========================================================= */
+@media (max-width: 1100px) and (min-width: 851px) {
+
+    .why-choose-wave,
+    .why-choose-wave__container {
+        min-height: 740px;
+    }
+
+    .why-choose-wave__container {
+        padding-top: 62px;
+        padding-bottom: 72px;
+    }
+
+    .why-choose-wave__header {
+        width: 72%;
+    }
+
+    .why-choose-wave__title {
+        font-size: clamp(2.2rem, 3.2vw, 3rem);
+    }
+
+    .why-choose-wave__principles {
+        width: 82%;
+        max-width: 850px;
+        margin-top: 25px;
+    }
+
+    .why-choose-wave__principle {
+        grid-template-columns: 32px 1px 112px 1px minmax(0, 1fr);
+        column-gap: 8px;
+        padding-block: 9px;
+    }
+
+    .why-choose-wave__number {
+        font-size: 1.45rem;
+    }
+
+    .why-choose-wave__principle-heading {
+        gap: 7px;
+    }
+
+    .why-choose-wave__principle-heading svg {
+        width: 22px;
+        height: 22px;
+    }
+
+    .why-choose-wave__principle-heading h3 {
+        font-size: 0.66rem;
+        letter-spacing: 0.015em;
+    }
+
+    .why-choose-wave__definition {
+        font-size: 0.74rem;
+        line-height: 1.55;
+    }
+
+    .why-choose-wave__divider,
+    .why-choose-wave__definition-divider {
+        height: 34px;
+    }
+
+    .why-choose-wave__overlay {
+        background: linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.99) 0%,
+            rgba(255, 255, 255, 0.97) 35%,
+            rgba(255, 255, 255, 0.86) 56%,
+            rgba(255, 255, 255, 0.48) 78%,
+            rgba(255, 255, 255, 0.15) 100%
+        );
+    }
+}
+
+/* =========================================================
+   21. TABLET
+========================================================= */
+
+@media (max-width: 850px) {
+
+    .why-choose-wave,
+    .why-choose-wave__container {
+        min-height: auto;
+    }
+
+    .why-choose-wave__container {
+        padding-top: 62px;
+        padding-bottom: 58px;
+    }
+
+    .why-choose-wave__header,
+    .why-choose-wave__principles {
+        width: 100%;
+        max-width: 720px;
+    }
+
+    .why-choose-wave__title {
+        font-size: clamp(2.5rem, 5.8vw, 3.6rem);
+    }
+
+    .why-choose-wave__principles {
+        margin-top: 27px;
+    }
+
+    .why-choose-wave__principle {
+        grid-template-columns: 38px 1px 150px 1px minmax(0, 1fr);
+        column-gap: 12px;
+        padding-block: 11px;
+    }
+
+    .why-choose-wave__principle-heading h3 {
+        font-size: 0.78rem;
+    }
+
+    .why-choose-wave__definition {
+        width: 100%;
+        max-width: none;
+        font-size: 0.81rem;
+        line-height: 1.6;
+    }
+
+    .why-choose-wave__headquarters-caption {
+        position: relative;
+        right: auto;
+        bottom: auto;
+        align-self: flex-end;
+        margin-top: 24px;
+    }
+
+    .why-choose-wave__overlay {
+        background: linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.98) 0%,
+            rgba(255, 255, 255, 0.95) 55%,
+            rgba(255, 255, 255, 0.80) 100%
+        );
+    }
+}
+
+/* =========================================================
+   22. MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .why-choose-wave__container {
+        padding-top: 52px;
+        padding-bottom: 48px;
+    }
+
+    .why-choose-wave__background img {
+        object-position: 68% center;
+    }
+
+    .why-choose-wave__overlay {
+        background: linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0.97) 0%,
+            rgba(255, 255, 255, 0.94) 65%,
+            rgba(255, 255, 255, 0.90) 100%
+        );
+    }
+
+    .why-choose-wave__eyebrow {
+        gap: 9px;
+        margin-bottom: 12px;
+        padding: 6px 12px;
+        font-size: 10px;
+        letter-spacing: 1.5px;
+    }
+
+    .why-choose-wave__eyebrow::before {
+        width: 18px;
+    }
+
+    .why-choose-wave__title {
+        font-size: clamp(2.15rem, 8.5vw, 3rem);
+        line-height: 1.08;
+        letter-spacing: -0.06em;
+    }
+
+    .why-choose-wave__heading-line {
+        width: 120px;
+        height: 4px;
+        margin-top: 12px;
+    }
+
+    .why-choose-wave__introduction {
+        margin-top: 14px;
+        font-size: 0.87rem;
+        line-height: 1.7;
+    }
+
+    .why-choose-wave__principles {
+        width: 100%;
+        margin-top: 24px;
+    }
+
+    .why-choose-wave__principle {
+        grid-template-columns: 36px 1px minmax(0, 1fr);
+        column-gap: 12px;
+        row-gap: 8px;
+        width: 100%;
+        padding-block: 13px;
+    }
+
+    .why-choose-wave__number {
+        grid-column: 1;
+        grid-row: 1 / 3;
+        align-self: start;
+        padding-top: 2px;
+        font-size: 1.5rem;
+    }
+
+    .why-choose-wave__divider {
+        grid-column: 2;
+        grid-row: 1 / 3;
+        align-self: stretch;
+        height: auto;
+        min-height: 52px;
+    }
+
+    .why-choose-wave__principle-heading {
+        grid-column: 3;
+        grid-row: 1;
+        gap: 9px;
+    }
+
+    .why-choose-wave__principle-heading svg {
+        width: 24px;
+        height: 24px;
+    }
+
+    .why-choose-wave__principle-heading h3 {
+        font-size: 0.79rem;
+    }
+
+    .why-choose-wave__definition-divider {
+        display: none;
+    }
+
+    .why-choose-wave__definition {
+        grid-column: 3;
+        grid-row: 2;
+        width: 100%;
+        max-width: none;
+        font-size: 0.81rem;
+        line-height: 1.6;
+    }
+
+    .why-choose-wave__headquarters-caption {
+        position: relative;
+        right: auto;
+        bottom: auto;
+        align-self: flex-end;
+        gap: 10px;
+        margin-top: 22px;
+        padding: 10px 12px;
+    }
+
+    .why-choose-wave__caption-title {
+        font-size: 0.66rem;
+    }
+
+    .why-choose-wave__caption-subtitle {
+        font-size: 0.72rem;
+    }
+}
+
+/* =========================================================
+   23. SMALL MOBILE
+========================================================= */
+
+@media (max-width: 380px) {
+
+    .why-choose-wave__title {
+        font-size: 2.1rem;
+    }
+
+    .why-choose-wave__principle {
+        column-gap: 10px;
+    }
+
+    .why-choose-wave__principle-heading {
+        gap: 8px;
+    }
+
+    .why-choose-wave__principle-heading h3 {
+        font-size: 0.75rem;
+    }
+
+    .why-choose-wave__definition {
+        font-size: 0.78rem;
+    }
+}
+
+
+/* =========================================================
+   24. DARK MODE DETAILS
+========================================================= */
+
+[data-theme="dark"] .why-choose-wave__overlay {
+    background: linear-gradient(
+        90deg,
+        rgba(8, 19, 38, 0.99) 0%,
+        rgba(8, 19, 38, 0.97) 27%,
+        rgba(8, 19, 38, 0.93) 43%,
+        rgba(8, 19, 38, 0.82) 58%,
+        rgba(8, 19, 38, 0.48) 77%,
+        rgba(8, 19, 38, 0.18) 100%
+    );
+}
+
+[data-theme="dark"] .why-choose-wave__eyebrow {
+    background: rgba(0, 126, 255, 0.16);
+    color: #e8f2ff;
+}
+
+[data-theme="dark"] .why-choose-wave__eyebrow::before {
+    background: #21c4ff;
+}
+
+[data-theme="dark"] .why-choose-wave__heading-line {
+    background: linear-gradient(
+        90deg,
+        #0755df,
+        #078bff,
+        #21c4ff
+    );
+}
+
+[data-theme="dark"] .why-choose-wave__headquarters-caption {
+    background: rgba(8, 19, 38, 0.90);
+    border-right-color: #4d9aff;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+[data-theme="dark"] .why-choose-wave__caption-title {
+    color: #f2f7ff;
+}
+
+[data-theme="dark"] .why-choose-wave__caption-subtitle {
+    color: #c0cde0;
+}
+
+@media (max-width: 850px) {
+
+    [data-theme="dark"] .why-choose-wave__overlay {
+        background: linear-gradient(
+            90deg,
+            rgba(8, 19, 38, 0.98) 0%,
+            rgba(8, 19, 38, 0.95) 55%,
+            rgba(8, 19, 38, 0.82) 100%
+        );
+    }
+}
+
+@media (max-width: 600px) {
+
+    [data-theme="dark"] .why-choose-wave__overlay {
+        background: linear-gradient(
+            180deg,
+            rgba(8, 19, 38, 0.97) 0%,
+            rgba(8, 19, 38, 0.95) 65%,
+            rgba(8, 19, 38, 0.91) 100%
+        );
+    }
+}
+
+/* =========================================================
+   25. ACCESSIBILITY — REDUCED MOTION
+========================================================= */
+@media (prefers-reduced-motion: reduce) {
+    .why-choose-wave *,
+    .why-choose-wave *::before,
+    .why-choose-wave *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+
+
+/* =========================================================
+   END — PART 1
+========================================================= */
+
+
+/* =========================================================
+   WAVE TECHNOLOGY HUB
+   PART 2: BEYOND TODAY'S TECHNOLOGY
+========================================================= */
+
+
+/* =========================================================
+   01. DESIGN FOUNDATION
+========================================================= */
+
+.why-choose-wave__future {
+    --future-blue-dark: #031638;
+    --future-blue: #061d50;
+    --future-blue-mid: #082c70;
+    --future-blue-light: #0866ed;
+    --future-cyan: #078cff;
+    --future-cyan-light: #35aaff;
+    --future-yellow: #ffd21c;
+    --future-white: #ffffff;
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    min-height: 390px;
+    padding: 48px 0 105px;
+    overflow: hidden;
+    color: var(--future-white);
+    border-radius: 20px 20px 0 0;
+    background:
+        radial-gradient(
+            ellipse at 42% 50%,
+            rgba(0, 105, 255, 0.18) 0%,
+            transparent 42%
+        ),
+        radial-gradient(
+            ellipse at 90% 10%,
+            rgba(0, 120, 255, 0.12) 0%,
+            transparent 45%
+        ),
+        linear-gradient(
+            110deg,
+            #031638 0%,
+            #061d50 48%,
+            #031638 100%
+        );
+}
+
+/* =========================================================
+   02. BACKGROUND ATMOSPHERE
+========================================================= */
+.why-choose-wave__future-atmosphere {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background:
+        radial-gradient(
+            circle at 48% 50%,
+            rgba(0, 130, 255, 0.13),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 80% 75%,
+            rgba(0, 100, 255, 0.07),
+            transparent 38%
+        );
+}
+
+.why-choose-wave__future::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -220px;
+    right: -160px;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(0, 145, 255, 0.12),
+        transparent 70%
+    );
+    pointer-events: none;
+}
+
+.why-choose-wave__future::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    opacity: 0.08;
     background-image:
         linear-gradient(
-            rgba(15, 23, 42, 0.035) 1px,
+            rgba(100, 180, 255, 0.10) 1px,
             transparent 1px
         ),
         linear-gradient(
             90deg,
-            rgba(15, 23, 42, 0.035) 1px,
+            rgba(100, 180, 255, 0.10) 1px,
             transparent 1px
         );
+    background-size: 76px 76px;
+    mask-image: linear-gradient(
+        to bottom,
+        transparent,
+        black 25%,
+        black 75%,
+        transparent
+    );
+    pointer-events: none;
 }
 
-html[data-theme="light"] .why-choose-wave__card,
-body.light-mode .why-choose-wave__card,
-body.light-theme .why-choose-wave__card {
-    background:
-        linear-gradient(
-            145deg,
-            rgba(255, 255, 255, 0.96),
-            rgba(248, 250, 252, 0.92)
+/* =========================================================
+   03. MAIN THREE-COLUMN COMPOSITION
+========================================================= */
+
+.why-choose-wave__future-container {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.15fr)
+        minmax(0, 0.85fr)
+        minmax(0, 1.55fr);
+    align-items: center;
+    gap: clamp(12px, 1.5vw, 24px);
+    width: min(1380px, calc(100% - 100px));
+    margin-inline: auto;
+}
+
+/* =========================================================
+   04. LEFT INTRODUCTION
+========================================================= */
+.why-choose-wave__future-content {
+    position: relative;
+    z-index: 3;
+    min-width: 0;
+    max-width: 510px;
+}
+
+.why-choose-wave__future-intro {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+/* =========================================================
+   05. EYEBROW
+========================================================= */
+.why-choose-wave__future-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 17px;
+    color: #42aaff;
+    font-size: 0.76rem;
+    font-weight: 800;
+    line-height: 1.4;
+    letter-spacing: 0.035em;
+    text-transform: uppercase;
+}
+
+.why-choose-wave__future-eyebrow::before {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 4px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: #168cff;
+}
+
+
+/* =========================================================
+   06. MAIN HEADING
+========================================================= */
+
+.why-choose-wave__future-title {
+    max-width: 520px;
+    margin: 0;
+    color: var(--future-white);
+    font-size: clamp(2.6rem, 5.2vw, 4.4rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.055em;
+    text-wrap: balance;
+}
+
+.why-choose-wave__future-title span {
+    display: block;
+    margin-top: 3px;
+    color: #168cff;
+    font-weight: 800;
+    letter-spacing: -0.055em;
+}
+
+/* =========================================================
+   07. DESCRIPTION
+========================================================= */
+.why-choose-wave__future-description {
+    max-width: 490px;
+    margin: 17px 0 0;
+    color: rgba(255, 255, 255, 0.91);
+    font-size: clamp(0.86rem, 1.05vw, 1rem);
+    font-weight: 400;
+    line-height: 1.55;
+    letter-spacing: -0.01em;
+    text-wrap: pretty;
+}
+
+/* =========================================================
+   08. CENTRE GLOBE
+========================================================= */
+.why-choose-wave__globe {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    isolation: isolate;
+}
+
+.why-choose-wave__globe-halo {
+    position: absolute;
+    z-index: -1;
+    top: 50%;
+    left: 50%;
+    width: 110%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(0, 135, 255, 0.27) 0%,
+        rgba(0, 95, 220, 0.12) 42%,
+        transparent 72%
+    );
+    filter: blur(24px);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+/* =========================================================
+   09. GLOBE IMAGE
+========================================================= */
+.why-choose-wave__globe img {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 135%;
+    max-width: 440px;
+    height: auto;
+    object-fit: contain;
+    object-position: center;
+    mix-blend-mode: screen;
+    filter:
+        saturate(1.12)
+        contrast(1.06)
+        drop-shadow(
+            0 12px 32px rgba(0, 130, 255, 0.20)
         );
-    box-shadow:
-        0 10px 30px rgba(15, 23, 42, 0.035),
-        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    animation: wave-future-globe-float 8s ease-in-out infinite;
 }
 
-html[data-theme="light"] .why-choose-wave__card::before,
-body.light-mode .why-choose-wave__card::before,
-body.light-theme .why-choose-wave__card::before {
-    opacity: 0.6;
+/* =========================================================
+   10. GLOBE ANIMATION
+======================================================== */
+@keyframes wave-future-globe-float {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-7px);
+    }
 }
 
-html[data-theme="light"] .why-choose-wave__card:hover,
-body.light-mode .why-choose-wave__card:hover,
-body.light-theme .why-choose-wave__card:hover {
-    background: #ffffff;
-    border-color: rgba(8, 145, 178, 0.35);
-    box-shadow:
-        0 25px 55px rgba(15, 23, 42, 0.09),
-        0 0 25px rgba(8, 145, 178, 0.035);
+/* =========================================================
+   11. RIGHT TECHNOLOGY PILLARS
+========================================================= */
+.why-choose-wave__future-themes {
+    position: relative;
+    z-index: 3;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    min-width: 0;
 }
 
-html[data-theme="light"] .why-choose-wave__closing,
-body.light-mode .why-choose-wave__closing,
-body.light-theme .why-choose-wave__closing {
-    background:
-        linear-gradient(
-            110deg,
-            rgba(8, 145, 178, 0.055),
-            rgba(139, 92, 246, 0.04)
-        ),
-        #ffffff;
-    box-shadow:
-        0 12px 35px rgba(15, 23, 42, 0.035);
+/* =========================================================
+   12. INDIVIDUAL TECHNOLOGY PILLAR
+========================================================= */
+.why-choose-wave__theme {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    padding: 5px 22px 5px;
+    border-left: 1px solid rgba(65, 151, 255, 0.75);
+    transition: background 0.3s ease;
 }
 
-html[data-theme="light"] .why-choose-wave__cta,
-body.light-mode .why-choose-wave__cta,
-body.light-theme .why-choose-wave__cta {
-    color: #ffffff;
-    background: #0891b2;
-    border-color: #0891b2;
-    box-shadow:
-        0 8px 20px rgba(8, 145, 178, 0.12);
+.why-choose-wave__theme:first-child {
+    border-left: none;
 }
 
-html[data-theme="light"] .why-choose-wave__cta:hover,
-body.light-mode .why-choose-wave__cta:hover,
-body.light-theme .why-choose-wave__cta:hover {
-    background: #0e7490;
-    border-color: #0e7490;
+/* =========================================================
+   13. PILLAR ICONS
+========================================================= */
+.why-choose-wave__theme-icon {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 62px;
+    height: 62px;
+    margin-bottom: 12px;
+    flex-shrink: 0;
+    color: #078cff;
 }
 
-/* ==========================================
-   RESPONSIVE: LARGE TABLETS
-========================================== */
+.why-choose-wave__theme-icon svg {
+    display: block;
+    width: 55px;
+    height: 55px;
+    overflow: visible;
+}
 
-/* TABLETS */
+/* =========================================================
+   14. PILLAR TEXT
+========================================================= */
 
-@media (max-width: 1100px) {
-    .why-choose-wave__grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 20px;
+.why-choose-wave__theme-copy {
+    min-width: 0;
+}
+
+.why-choose-wave__theme-copy h3 {
+    max-width: 180px;
+    margin: 0;
+    color: var(--future-white);
+    font-size: clamp(0.98rem, 1.15vw, 1.22rem);
+    font-weight: 750;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+}
+
+.why-choose-wave__theme-copy p {
+    max-width: 185px;
+    margin: 12px 0 0;
+    color: rgba(255, 255, 255, 0.88);
+    font-size: clamp(0.75rem, 0.85vw, 0.88rem);
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+/* =========================================================
+   15. HOVER EFFECT
+========================================================= */
+.why-choose-wave__theme:hover
+.why-choose-wave__theme-icon {
+    color: #42b5ff;
+    transform: translateY(-3px);
+}
+
+.why-choose-wave__theme-icon {
+    transition:
+        color 0.3s ease,
+        transform 0.3s ease;
+}
+
+/* =========================================================
+   16. BOTTOM TRANSITION
+========================================================= */
+.why-choose-wave__future-transition {
+    position: absolute;
+    z-index: 5;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 105px;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.why-choose-wave__future-transition svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.why-choose-wave__transition-blue {
+    fill: #0754c7;
+}
+
+.why-choose-wave__transition-yellow {
+    fill: var(--future-yellow);
+}
+
+.why-choose-wave__transition-white {
+    fill: #ffffff;
+}
+
+/* =========================================================
+   17. LARGE DESKTOP
+========================================================= */
+@media (min-width: 1600px) {
+    .why-choose-wave__future {
+        min-height: 410px;
+        padding-top: 55px;
+    }
+
+    .why-choose-wave__future-container {
+        gap: 28px;
+    }
+
+    .why-choose-wave__globe img {
+        max-width: 490px;
+    }
+
+    .why-choose-wave__theme {
+        padding-inline: 26px;
+    }
+}
+
+/* =========================================================
+   18. LAPTOP
+========================================================= */
+@media (max-width: 1200px) {
+
+    .why-choose-wave__future {
+        padding-top: 55px;
+        padding-bottom: 115px;
+    }
+
+    .why-choose-wave__future-container {
+        grid-template-columns:
+            minmax(0, 1.05fr)
+            minmax(0, 0.8fr)
+            minmax(0, 1.55fr);
+        gap: 15px;
+    }
+
+    .why-choose-wave__future-title {
+        font-size: clamp(2.2rem, 3.6vw, 3rem);
+    }
+
+    .why-choose-wave__globe img {
+        width: 140%;
+        max-width: 380px;
+    }
+
+    .why-choose-wave__theme {
+        padding-inline: 14px;
+    }
+
+    .why-choose-wave__theme-icon svg {
+        width: 46px;
+        height: 46px;
+    }
+
+    .why-choose-wave__theme-copy h3 {
+        font-size: 0.96rem;
+    }
+}
+
+/* =========================================================
+   19. TABLET
+========================================================= */
+@media (max-width: 850px) {
+    .why-choose-wave__future {
+        min-height: auto;
+        padding-top: 65px;
+        padding-bottom: 145px;
+    }
+
+    .why-choose-wave__future-container {
+        grid-template-columns:
+            minmax(0, 1fr)
+            minmax(0, 0.85fr);
+        gap: 25px;
+    }
+
+    .why-choose-wave__future-content {
+        grid-column: 1 / -1;
+        max-width: 650px;
+    }
+
+    .why-choose-wave__future-title {
+        font-size: clamp(2.8rem, 6vw, 3.8rem);
+    }
+
+    .why-choose-wave__future-description {
+        max-width: 590px;
+    }
+
+    .why-choose-wave__globe {
+        grid-column: 1;
+    }
+
+    .why-choose-wave__globe img {
+        width: 115%;
+        max-width: 440px;
+    }
+
+    .why-choose-wave__future-themes {
+        grid-column: 2;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .why-choose-wave__theme {
+        display: grid;
+        grid-template-columns: 48px minmax(0, 1fr);
+        align-items: center;
+        gap: 12px;
+        padding: 15px 0;
+        border-left: none;
+        border-bottom: 1px solid rgba(65, 151, 255, 0.35);
+    }
+
+    .why-choose-wave__theme:first-child {
+        border-top: 1px solid rgba(65, 151, 255, 0.35);
+    }
+
+    .why-choose-wave__theme-icon {
+        width: 45px;
+        height: 45px;
+        margin: 0;
+    }
+
+    .why-choose-wave__theme-icon svg {
+        width: 40px;
+        height: 40px;
+    }
+
+    .why-choose-wave__theme-copy h3 {
+        font-size: 0.95rem;
+    }
+
+    .why-choose-wave__theme-copy p {
+        margin-top: 5px;
+        font-size: 0.78rem;
+    }
+}
+
+/* =========================================================
+   20. MOBILE
+======================================================== */
+@media (max-width: 600px) {
+
+    .why-choose-wave__future {
+        min-height: auto;
+        padding-top: 55px;
+        padding-bottom: 120px;
+        border-radius: 16px 16px 0 0;
+    }
+
+    .why-choose-wave__future-container {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 25px;
+    }
+
+    .why-choose-wave__future-content,
+    .why-choose-wave__globe,
+    .why-choose-wave__future-themes {
+        grid-column: 1;
+    }
+
+    .why-choose-wave__future-eyebrow {
+        margin-bottom: 16px;
+        font-size: 0.68rem;
+        letter-spacing: 0.04em;
+    }
+
+    .why-choose-wave__future-eyebrow::before {
+        width: 40px;
+    }
+
+    .why-choose-wave__future-title {
+        font-size: clamp(2.35rem, 10vw, 3.2rem);
+        line-height: 1.06;
+    }
+
+    .why-choose-wave__future-description {
+        margin-top: 15px;
+        font-size: 0.9rem;
+        line-height: 1.65;
+    }
+
+    .why-choose-wave__globe {
+        width: 100%;
+        max-width: 390px;
+        margin-inline: auto;
+    }
+
+    .why-choose-wave__globe img {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .why-choose-wave__future-themes {
+        grid-template-columns: minmax(0, 1fr);
+        margin-top: 5px;
+    }
+
+    .why-choose-wave__theme {
+        grid-template-columns: 54px minmax(0, 1fr);
+        gap: 14px;
+        padding: 17px 0;
+    }
+
+    .why-choose-wave__theme-icon {
+        width: 50px;
+        height: 50px;
+    }
+
+    .why-choose-wave__theme-icon svg {
+        width: 43px;
+        height: 43px;
+    }
+
+    .why-choose-wave__theme-copy h3 {
+        max-width: none;
+        font-size: 1.05rem;
+    }
+
+    .why-choose-wave__theme-copy p {
+        max-width: none;
+        margin-top: 6px;
+        font-size: 0.83rem;
+    }
+
+    .why-choose-wave__future-transition {
+        height: 80px;
+    }
+}
+
+/* =========================================================
+   21. SMALL MOBILE
+========================================================= */
+
+@media (max-width: 380px) {
+
+    .why-choose-wave__future-title {
+        font-size: 2.2rem;
+    }
+
+    .why-choose-wave__future-eyebrow {
+        font-size: 0.62rem;
+    }
+
+    .why-choose-wave__theme {
+        grid-template-columns: 46px minmax(0, 1fr);
+        gap: 11px;
+    }
+
+    .why-choose-wave__theme-icon {
+        width: 43px;
+        height: 43px;
+    }
+
+    .why-choose-wave__theme-icon svg {
+        width: 38px;
+        height: 38px;
+    }
+}
+
+/* =========================================================
+   22. ACCESSIBILITY
+========================================================= */
+@media (prefers-reduced-motion: reduce) {
+    .why-choose-wave__globe img {
+        animation: none;
+    }
+
+    .why-choose-wave__theme,
+    .why-choose-wave__theme-icon {
+        transition: none;
+    }
+}
+
+/* =========================================================
+   END OF PART 2
+========================================================= */
+
+/* =========================================================
+   23. SHARED HORIZONTAL MARGIN ALIGNMENT
+   MATCHES THE PRODUCTS SECTION
+========================================================= */
+
+/* DESKTOP: ABOVE 1050px */
+.why-choose-wave__container,
+.why-choose-wave__future-container {
+    width: min(1380px, calc(100% - 100px));
+    margin-inline: auto;
+}
+
+/* LAPTOP */
+@media (max-width: 1050px) {
+    .why-choose-wave__container,
+    .why-choose-wave__future-container {
+        width: calc(100% - 60px);
+    }
+}
+
+/* TABLET */
+@media (max-width: 760px) {
+
+    .why-choose-wave__container,
+    .why-choose-wave__future-container {
+        width: calc(100% - 36px);
     }
 }
 
 /* MOBILE */
+@media (max-width: 560px) {
 
-@media (max-width: 520px) {
-    .why-choose-wave__grid {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 16px;
-    }
-    .why-choose-wave__header {
-        margin-bottom: 35px;
-    }
-    .why-choose-wave__closing {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 24px;
-        margin-top: 30px;
-        padding: 23px;
+    .why-choose-wave__container,
+    .why-choose-wave__future-container {
+        width: calc(100% - 30px);
     }
 }
 
-/* ==========================================
-   RESPONSIVE: TABLETS
-========================================== */
-@media (max-width: 768px) {
+/* SMALL MOBILE */
+@media (max-width: 380px) {
 
-    .why-choose-wave {
-        padding: 80px 20px 75px;
+    .why-choose-wave__container,
+    .why-choose-wave__future-container {
+        width: calc(100% - 24px);
     }
-    .why-choose-wave__header {
-        margin-bottom: 45px;
-    }
-    .why-choose-wave__title {
-        font-size: clamp(2rem, 6vw, 3rem);
-    }
-    .why-choose-wave__description {
-        font-size: 0.94rem;
-        line-height: 1.8;
-    }
-    .why-choose-wave__grid {
-        gap: 15px;
-    }
-    .why-choose-wave__card {
-        min-height: 320px;
-        padding: 23px 20px 20px;
-    }
-    .why-choose-wave__card-title {
-        font-size: 1.05rem;
-    }
-    .why-choose-wave__card-description {
-        font-size: 0.85rem;
-    }
-    .why-choose-wave__closing {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 25px;
-        margin-top: 30px;
-        padding: 28px;
-    }
-
-}
-
-/* ==========================================
-   ACCESSIBILITY: REDUCED MOTION
-========================================== */
-
-@media (prefers-reduced-motion: reduce) {
-
-    .why-choose-wave__card,
-    .why-choose-wave__cta {
-        transition: none;
-    }
-    .why-choose-wave__card:hover {
-        transform: none;
-    }
-
 }

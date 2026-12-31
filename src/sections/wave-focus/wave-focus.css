@@ -1,33 +1,22 @@
 /* =========================================================
-   01. COLOUR SYSTEM & SECTION FOUNDATION
+   01. SECTION FOUNDATION
 ========================================================= */
 .wave-focus {
-    /* BRAND COLOURS */
-    --wf-blue: #1685ff;
-    --wf-blue-light: #75afff;
-    --wf-blue-dark: #0866ed;
+    --wf-blue: #0866ed;
+    --wf-blue-light: #2d8bff;
+    --wf-blue-dark: #073b9b;
     --wf-navy: #071c54;
-    --wf-text: #f1f5ff;
-    --wf-background: transparent;
-    --wf-surface: #ffffff;
-    --wf-secondary-text: #ffffff;
+    --wf-heading: #f4f7ff;
+    --wf-text: #e5edff;
     --wf-muted: #c5d4ed;
-    --wf-border: rgba(197, 220, 255, 0.22);
-    /* GRADIENT */
-    --wf-gradient: linear-gradient(
-        to bottom right,
-        #962cc8 0%,
-        #f94788 38%,
-        #fe7657 68%,
-        #ffc604 100%
-    );
+    --wf-border: rgba(197, 220, 255, 0.24);
     position: relative;
     isolation: isolate;
     display: flex;
     align-items: center;
     width: 100%;
     min-height: 680px;
-    padding: 90px 0;
+    padding: clamp(85px, 8vw, 115px) 0;
     overflow: hidden;
     background: transparent;
     color: var(--wf-text);
@@ -36,16 +25,15 @@
 /* =========================================================
    02. DARK THEME
 ========================================================= */
-html[data-theme="dark"] .wave-focus,
-body[data-theme="dark"] .wave-focus {
-    --wf-blue: #75afff;
-    --wf-blue-light: #9bc6ff;
-    --wf-blue-dark: #75afff;
+[data-theme="dark"] .wave-focus {
+    --wf-blue: #4d9cff;
+    --wf-blue-light: #75b5ff;
+    --wf-blue-dark: #277de5;
     --wf-navy: #e5edff;
+    --wf-heading: #f4f7ff;
     --wf-text: #d5e2f8;
-    --wf-surface: #101f38;
-    --wf-muted: #91a6c7;
-    --wf-border: rgba(117, 175, 255, 0.22);
+    --wf-muted: #a8bad5;
+    --wf-border: rgba(117, 175, 255, 0.25);
 }
 
 /* =========================================================
@@ -66,51 +54,52 @@ body[data-theme="dark"] .wave-focus {
     height: 100%;
     object-fit: cover;
     object-position: center center;
-
-    /* Preserve original image appearance. */
-    filter: none;
     opacity: 1;
+    filter: none;
     transform: none;
 }
 
 /* =========================================================
-   04. BACKGROUND OVERLAY
+   04. LIGHT THEME OVERLAY
 ========================================================= */
 .wave-focus-overlay {
     position: absolute;
     inset: 0;
     z-index: 1;
     pointer-events: none;
-    background: linear-gradient(
-        90deg,
-        rgba(190, 207, 232, 0.12) 0%,
-        rgba(190, 207, 232, 0.10) 30%,
-        rgba(190, 207, 232, 0.07) 48%,
-        rgba(190, 207, 232, 0.03) 65%,
-        transparent 75%
-    );
-}
-
-/* DARK THEME OVERLAY */
-html[data-theme="dark"] .wave-focus-overlay,
-body[data-theme="dark"] .wave-focus-overlay {
-    background: linear-gradient(
-        90deg,
-        rgba(8, 19, 38, 0.94) 0%,
-        rgba(8, 19, 38, 0.85) 30%,
-        rgba(8, 19, 38, 0.65) 48%,
-        rgba(8, 19, 38, 0.25) 65%,
-        transparent 75%
-    );
+    background:
+        linear-gradient(
+            90deg,
+            rgba(5, 19, 48, 0.88) 0%,
+            rgba(5, 19, 48, 0.79) 35%,
+            rgba(5, 19, 48, 0.61) 58%,
+            rgba(5, 19, 48, 0.27) 78%,
+            rgba(5, 19, 48, 0.12) 100%
+        );
 }
 
 /* =========================================================
-   05. MAIN CONTAINER
+   05. DARK THEME OVERLAY
+========================================================= */
+[data-theme="dark"] .wave-focus-overlay {
+    background:
+        linear-gradient(
+            90deg,
+            rgba(4, 13, 29, 0.96) 0%,
+            rgba(4, 13, 29, 0.88) 35%,
+            rgba(4, 13, 29, 0.72) 58%,
+            rgba(4, 13, 29, 0.42) 78%,
+            rgba(4, 13, 29, 0.22) 100%
+        );
+}
+
+/* =========================================================
+   06. MAIN CONTAINER
 ========================================================= */
 .wave-focus-container {
     position: relative;
     z-index: 2;
-    width: min(1440px, calc(100% - 80px));
+    width: min(1380px, calc(100% - 100px));
     margin: 0 auto;
 }
 
@@ -118,99 +107,135 @@ body[data-theme="dark"] .wave-focus-overlay {
     max-width: 850px;
 }
 
-/* =========================================================
-   06. INTRODUCTION / EYEBROW
-========================================================= */
 .wave-focus-header {
-    max-width: 760px;
+    max-width: 780px;
 }
 
+/* =========================================================
+   07. EYEBROW BADGE
+========================================================= */
 .wave-focus-eyebrow {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
     width: fit-content;
-    margin-bottom: 25px;
-    color: #d5e5ff;
+    margin-bottom: 24px;
+    padding: 8px 17px;
+    border: 1px solid rgba(255, 255, 255, 0.20);
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.10);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #e6f0ff;
     font-family: var(--font-body);
     font-size: 11px;
     font-weight: 800;
-    letter-spacing: 2.5px;
-    text-transform: uppercase;
+    letter-spacing: 2px;
+    line-height: 1.4;
 }
 
 .wave-focus-eyebrow-line {
-    width: 35px;
-    height: 3px;
+    display: block;
+    width: 23px;
+    height: 2px;
     flex-shrink: 0;
     border-radius: 10px;
-    background: var(--wf-blue);
+    background: var(--wf-blue-light);
 }
 
 /* =========================================================
-   07. MAIN HEADING
+   08. MAIN HEADING
 ========================================================= */
 .wave-focus-title {
     max-width: 740px;
     margin: 0;
-    color: #f4f7ff;
+    color: var(--wf-heading);
     font-family: var(--font-heading);
-    font-size: clamp(40px, 4.3vw, 62px);
+    font-size: clamp(42px, 4.5vw, 64px);
     font-weight: 800;
-    line-height: 1.13;
-    letter-spacing: -2px;
+    line-height: 1.12;
+    letter-spacing: -2.5px;
 }
 
 .wave-focus-title span {
     display: block;
     margin-top: 5px;
-    background-image: var(--wf-gradient);
-    background-clip: text;
-    -webkit-background-clip: text;
-    color: transparent;
-    -webkit-text-fill-color: transparent;
+    color: #75afff;
     font-family: var(--font-jost, var(--font-heading));
     font-weight: 700;
+    letter-spacing: -2px;
 }
 
 /* =========================================================
-   08. DESCRIPTION
+   09. HEADING ACCENT
+========================================================= */
+.wave-focus-heading-line {
+    display: block;
+    width: 165px;
+    height: 5px;
+    margin: 19px 0 0;
+    border-radius: 10px;
+    background: linear-gradient(
+        90deg,
+        #073b9b,
+        #0866ed,
+        #64a9ff
+    );
+}
+
+/* =========================================================
+   10. DESCRIPTION
 ========================================================= */
 .wave-focus-description {
     max-width: 650px;
-    margin: 24px 0 0;
-    color: #ffffff;
+    margin: 23px 0 0;
+    color: #e3ebf9;
     font-family: var(--font-body);
     font-size: 15px;
     font-weight: 400;
-    line-height: 1.9;
+    line-height: 1.85;
+    letter-spacing: 0.05px;
 }
 
 /* =========================================================
-   09. FOCUS AREAS
+   11. FOCUS AREAS LAYOUT
 ========================================================= */
 .wave-focus-areas {
     display: flex;
     align-items: center;
-    gap: 25px;
-    margin-top: 45px;
+    gap: 27px;
+    width: fit-content;
+    max-width: 100%;
+    margin-top: 43px;
 }
 
+/* =========================================================
+   12. INDIVIDUAL FOCUS AREA
+========================================================= */
 .wave-focus-area {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 13px;
     min-width: 0;
 }
 
+.wave-focus-area-content {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+/* =========================================================
+   13. FOCUS AREA ICONS
+========================================================= */
 .wave-focus-icon {
     display: flex;
     align-items: center;
     justify-content: center;
-    flex: 0 0 40px;
-    width: 40px;
-    height: 40px;
-    color: var(--wf-blue);
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    color: #75afff;
     transition:
         color 0.3s ease,
         transform 0.3s ease;
@@ -222,109 +247,142 @@ body[data-theme="dark"] .wave-focus-overlay {
     height: 100%;
 }
 
+/* =========================================================
+   14. FOCUS AREA TITLES
+========================================================= */
 .wave-focus-area h3 {
     margin: 0;
-    color: #e5edff;
+    color: #f1f5ff;
     font-family: var(--font-body);
     font-size: 11px;
     font-weight: 800;
-    letter-spacing: 1.4px;
+    letter-spacing: 1.35px;
+    line-height: 1.4;
     white-space: nowrap;
 }
 
 /* =========================================================
-   10. FOCUS AREA DIVIDERS
+   15. FOCUS AREA DESCRIPTIONS
 ========================================================= */
-.wave-focus-divider {
-    width: 2px;
-    height: 27px;
-    flex-shrink: 0;
-    border-radius: 10px;
-    background: rgba(197, 220, 255, 0.28);
+.wave-focus-area-content p {
+    margin: 0;
+    color: #bdcce3;
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.2px;
+    line-height: 1.5;
+    white-space: nowrap;
 }
 
 /* =========================================================
-   11. CLOSING STATEMENT
+   16. FOCUS AREA DIVIDERS
+========================================================= */
+.wave-focus-divider {
+    display: block;
+    width: 1px;
+    height: 39px;
+    flex-shrink: 0;
+    background: rgba(197, 220, 255, 0.30);
+}
+
+/* =========================================================
+   17. CLOSING STATEMENT
 ========================================================= */
 .wave-focus-footer {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 17px;
     width: fit-content;
-    margin-top: 42px;
-    padding-top: 20px;
+    margin-top: 40px;
+    padding-top: 19px;
     border-top: 1px solid var(--wf-border);
 }
 
 .wave-focus-footer-symbol {
-    color: var(--wf-blue);
+    color: #75afff;
     font-family: var(--font-body);
-    font-size: 22px;
+    font-size: 21px;
     font-weight: 800;
     letter-spacing: 2px;
 }
 
 .wave-focus-footer p {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    gap: 10px;
+    flex-wrap: wrap;
+    gap: 11px;
     margin: 0;
-    color: #ffffff;
+    color: #f2f6ff;
     font-family: var(--font-jost, var(--font-heading));
-    font-size: clamp(13px, 1.1vw, 15px);
+    font-size: 13px;
     font-weight: 700;
-    letter-spacing: 2.5px;
-    line-height: 1.8;
+    letter-spacing: 2px;
+    line-height: 1.7;
 }
 
 .wave-focus-footer p span {
-    background: linear-gradient(
-        110deg,
-        #962cc8 0%,
-        #f94788 45%,
-        #fe7657 100%
-    );
-    background-clip: text;
-    -webkit-background-clip: text;
-    color: transparent;
-    -webkit-text-fill-color: transparent;
+    color: inherit;
+}
+
+.wave-focus-footer p span:not(:last-child)::after {
+    content: "";
+    display: inline-block;
+    width: 4px;
+    height: 4px;
+    margin: 0 0 3px 11px;
+    border-radius: 50%;
+    background: #75afff;
 }
 
 /* =========================================================
-   12. HOVER INTERACTIONS
+   18. HOVER INTERACTIONS
 ========================================================= */
 @media (hover: hover) and (pointer: fine) {
     .wave-focus-area:hover .wave-focus-icon {
-        transform: translateY(-4px);
+        color: #a6ceff;
+        transform: translateY(-3px);
     }
 }
 
 /* =========================================================
-   13. TABLET RESPONSIVENESS
+   19. LARGE DESKTOP
 ========================================================= */
+@media (min-width: 1600px) {
 
-@media (max-width: 900px) {
-    .wave-focus {
-        min-height: 620px;
-        padding: 80px 0;
+    .wave-focus-content {
+        max-width: 900px;
     }
+}
+
+/* =========================================================
+   20. TABLET AND LAPTOP
+========================================================= */
+@media (max-width: 1050px) {
 
     .wave-focus-container {
-        width: calc(100% - 48px);
+        width: calc(100% - 60px);
+    }
+}
+
+@media (max-width: 1000px) {
+
+    .wave-focus {
+        min-height: 640px;
+        padding: 85px 0;
     }
 
     .wave-focus-content {
-        max-width: 100%;
+        max-width: 760px;
     }
 
     .wave-focus-title {
-        font-size: clamp(38px, 5.5vw, 52px);
+        font-size: clamp(40px, 5.5vw, 56px);
     }
 
     .wave-focus-areas {
-        gap: 20px;
-        flex-wrap: wrap;
+        gap: 19px;
+        margin-top: 38px;
     }
 
     .wave-focus-icon {
@@ -333,18 +391,45 @@ body[data-theme="dark"] .wave-focus-overlay {
         height: 38px;
     }
 
-    .wave-focus-area h3 {
-        font-size: 11px;
+    .wave-focus-area {
+        gap: 10px;
     }
 }
 
 /* =========================================================
-   14. MOBILE RESPONSIVENESS
+   21. TABLET PORTRAIT
+========================================================= */
+@media (max-width: 760px) {
+
+    .wave-focus {
+        min-height: auto;
+        padding: 80px 0;
+    }
+
+    .wave-focus-container {
+        width: calc(100% - 36px);
+    }
+
+    .wave-focus-content {
+        max-width: 100%;
+    }
+
+    .wave-focus-header {
+        max-width: 650px;
+    }
+
+    .wave-focus-areas {
+        flex-wrap: wrap;
+        row-gap: 22px;
+    }
+}
+
+/* =========================================================
+   22. MOBILE
 ========================================================= */
 @media (max-width: 600px) {
 
     .wave-focus {
-        min-height: auto;
         padding: 75px 0;
     }
 
@@ -352,31 +437,64 @@ body[data-theme="dark"] .wave-focus-overlay {
         object-position: 65% center;
     }
 
+    .wave-focus-overlay {
+        background: linear-gradient(
+            90deg,
+            rgba(5, 19, 48, 0.93) 0%,
+            rgba(5, 19, 48, 0.87) 55%,
+            rgba(5, 19, 48, 0.72) 100%
+        );
+    }
+
+    [data-theme="dark"] .wave-focus-overlay {
+        background: linear-gradient(
+            90deg,
+            rgba(4, 13, 29, 0.97) 0%,
+            rgba(4, 13, 29, 0.91) 55%,
+            rgba(4, 13, 29, 0.82) 100%
+        );
+    }
+
     .wave-focus-container {
-        width: calc(100% - 36px);
+        width: calc(100% - 30px);
     }
 
     .wave-focus-eyebrow {
+        gap: 10px;
+        margin-bottom: 21px;
+        padding: 7px 14px;
         font-size: 10px;
-        letter-spacing: 1.8px;
+        letter-spacing: 1.6px;
     }
 
     .wave-focus-title {
-        font-size: clamp(32px, 8.5vw, 43px);
-        letter-spacing: -1px;
+        font-size: clamp(34px, 8.5vw, 46px);
+        line-height: 1.16;
+        letter-spacing: -1.5px;
+    }
+
+    .wave-focus-title span {
+        margin-top: 3px;
+        letter-spacing: -1.4px;
+    }
+
+    .wave-focus-heading-line {
+        width: 125px;
+        height: 4px;
+        margin-top: 16px;
     }
 
     .wave-focus-description {
-        margin-top: 17px;
+        margin-top: 19px;
         font-size: 13px;
-        line-height: 1.8;
+        line-height: 1.85;
     }
 
     .wave-focus-areas {
         flex-direction: column;
         align-items: flex-start;
-        gap: 22px;
-        margin-top: 35px;
+        gap: 21px;
+        margin-top: 34px;
     }
 
     .wave-focus-area {
@@ -390,7 +508,12 @@ body[data-theme="dark"] .wave-focus-overlay {
     }
 
     .wave-focus-area h3 {
-        font-size: 12px;
+        font-size: 11px;
+        letter-spacing: 1.3px;
+    }
+
+    .wave-focus-area-content p {
+        font-size: 10px;
     }
 
     .wave-focus-divider {
@@ -399,29 +522,36 @@ body[data-theme="dark"] .wave-focus-overlay {
 
     .wave-focus-footer {
         gap: 12px;
-        margin-top: 36px;
-        padding-top: 20px;
+        margin-top: 34px;
+        padding-top: 18px;
+    }
+
+    .wave-focus-footer-symbol {
+        font-size: 19px;
     }
 
     .wave-focus-footer p {
-        font-size: 10px;
-        letter-spacing: 1.2px;
         gap: 7px;
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .wave-focus-footer p span:not(:last-child)::after {
+        margin-left: 7px;
     }
 }
 
 /* =========================================================
-   15. SMALL MOBILE SCREENS
+   23. SMALL MOBILE
 ========================================================= */
 @media (max-width: 380px) {
 
     .wave-focus-container {
-        width: calc(100% - 28px);
-
+        width: calc(100% - 24px);
     }
 
     .wave-focus-title {
-        font-size: 30px;
+        font-size: 32px;
     }
 
     .wave-focus-description {
@@ -430,15 +560,14 @@ body[data-theme="dark"] .wave-focus-overlay {
 
     .wave-focus-footer p {
         font-size: 9px;
-        letter-spacing: 1px;
+        letter-spacing: 0.8px;
     }
 }
 
 /* =========================================================
-   16. ACCESSIBILITY
+   24. ACCESSIBILITY
 ========================================================= */
 @media (prefers-reduced-motion: reduce) {
-    .wave-focus,
     .wave-focus-icon {
         transition: none;
     }
